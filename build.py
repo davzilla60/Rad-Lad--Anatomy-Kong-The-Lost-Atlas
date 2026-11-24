@@ -23,7 +23,8 @@ VIDEO = CINE / "theft_of_the_atlas_game.mp4"     # made by cinematic/anim/encode
 # with the right video type). If it can't load, the game plays the code-drawn
 # cinematic instead. The preview build uses the local file.
 VIDEO_URL = ("https://cdn.jsdelivr.net/gh/davzilla60/Rad-Lad--Anatomy-Kong-The-Lost-Atlas@main/"
-             "cinematic/anim/theft_of_the_atlas_game.mp4")
+             "cinematic/anim/{}")
+FILMS = {"f": CINE / "theft_of_the_atlas_f.mp4", "m": CINE / "theft_of_the_atlas_m.mp4"}   # made by anim/encode3d.py
 
 
 def data_uri(p):
@@ -38,8 +39,14 @@ def main():
     for f in sorted((A / "sprites").glob("*.png")):
         assets[f.stem] = ref(f)
     timing = "null"
-    if VIDEO.exists() and (CINE / "timing.json").exists():
-        assets["cine_video"] = VIDEO.relative_to(ROOT).as_posix() if preview else VIDEO_URL
+    films = {k: f for k, f in FILMS.items() if f.exists()}
+    link = lambda f: f.relative_to(ROOT).as_posix() if preview else VIDEO_URL.format(f.name)
+    if (films or VIDEO.exists()) and (CINE / "timing.json").exists():
+        if len(films) == 2:
+            for k, f in films.items():
+                assets["cine_video_" + k] = link(f)
+        else:
+            assets["cine_video"] = link(VIDEO)
         timing = json.dumps(json.loads((CINE / "timing.json").read_text(encoding="utf-8")))
     src = (ROOT / "game.html").read_text(encoding="utf-8")
     out = src.replace("/*__ASSETS__*/{}", json.dumps(assets)).replace("/*__CINE_TIMING__*/null", timing)

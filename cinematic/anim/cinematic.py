@@ -101,6 +101,11 @@ def seg(t, t0, t1):
     return ease((t - t0) / (t1 - t0)) if t1 > t0 else float(t >= t1)
 
 
+def take(t, a, b, r=.4):
+    """0 -> 1 from a, back to 0 from b: a pose taken up and let go, eased both ways."""
+    return seg(t, a, a + r) - seg(t, b, b + r)
+
+
 def lerp(a, b, k):
     return a + (b - a) * k
 
@@ -199,7 +204,7 @@ DOC_P = {
 HERO_P = {
     'stand': REL,
     'point': merge(REL, arm(G, 80, 30, 10, curl=60), {f'index.0{i}.{G}': (0, 0, 0) for i in (1, 2, 3)}),
-    'shield': merge(REL, arm(O, 105, 18, 105, curl=30), arm(G, 30, 60, 40), {'spine': (-12, 0, 0), 'head': (8, 0, 0)}),
+    'shield': merge(REL, arm(O, 105, 18, 105, curl=30), arm(G, 50, 12, 80),{'spine': (-12, 0, 0), 'head': (8, 0, 0)}),
     'hold_page': merge(REL, arm('L', 38, 22, 72, curl=10), arm('R', 38, 22, 72, curl=10), {'head': (14, 0, 0)}),
     'fists': merge(REL, arm('L', 10, 40, 60, curl=80), arm('R', 10, 40, 60, curl=80)),
 }
@@ -320,6 +325,17 @@ DOC_NEAR = V(1.05, 37.45, 0)              # Doc steps up to the radiographer
 PORTAL_C = V(-0.2, 38.6, 1.25)
 STONE = vault.STONE
 HERO_STONE = V(-1.05, 37.55, 0)
+RUN_PATH = [V(0.2, 33.2, 0), V(1.05, 34.9, 0), HERO_SPOT]   # straight; the middle point only splits it
+
+
+def hero_run(t):
+    """Where the radiographer is on her run in (38-41 s): (location, yaw, distance covered)."""
+    a, b, c = RUN_PATH
+    l1, l2 = (b - a).length, (c - b).length
+    d = clamp((t - 38.0) / 3.0) * (l1 + l2)
+    loc = a.lerp(b, d / l1) if d < l1 else b.lerp(c, (d - l1) / l2)
+    turn = clamp((d - l1 + 0.6) / 1.2)            # rounds the corner over the last and first 0.6 m
+    return loc, ang_lerp(yaw_to(a, b), yaw_to(b, c), ease(turn)), d
 
 
 def apply(S, t):
@@ -388,17 +404,17 @@ def apply(S, t):
             p = DOC_P['hold']
         else:
             yaw = face_hero
-            p = DOC_P['present'] if 51.5 <= t < 55.0 else DOC_P['hold']
+            p = mix(DOC_P['hold'], DOC_P['present'], take(t, 51.5, 54.6))
         if 43.6 <= t:
             yaw = ang_lerp(face_ped, face_hero, seg(t, 43.6, 44.8))
-        if 55.0 <= t < 65.0:                   # the book opens; pages rise and orbit
+        if 55.0 <= t < 75.6:                   # the book opens; pages rise and orbit, then the burst
             p = mix(DOC_P['hold'], DOC_P['wave'], seg(t, 55.0, 55.8))
-        elif 65.0 <= t < 75.6:
-            p = mix(DOC_P['wave'], DOC_P['flick'], seg(t, 64.6, 65.1))
-        elif 75.6 <= t < 77.0:                 # brushes off his coat
-            p = DOC_P['brush'] if int((t - 75.6) * 5) % 2 == 0 else DOC_P['brush2']
-        elif 81.1 <= t < 83.4:
-            p = DOC_P['wave']
+            p = mix(p, DOC_P['flick'], seg(t, 64.6, 65.1))
+        elif 75.6 <= t < 77.6:                 # brushes off his coat
+            b = mix(DOC_P['brush'], DOC_P['brush2'], .5 - .5 * math.cos((t - 75.6) * 2.5 * 2 * math.pi))
+            p = mix(mix(DOC_P['flick'], b, seg(t, 75.6, 76.1)), DOC_P['hold'], seg(t, 77.0, 77.6))
+        elif 81.1 <= t < 83.8:
+            p = mix(DOC_P['hold'], DOC_P['wave'], take(t, 81.1, 83.4))
         if 95.2 <= t:                          # walks up to the radiographer
             k = clamp((t - 95.2) / 1.8)
             loc = vlerp(DOC_PED, DOC_NEAR, k)
@@ -409,11 +425,11 @@ def apply(S, t):
             elif t < 103.0:
                 p = mix(DOC_P['hold'], DOC_P['lean'], seg(t, 100.4, 101.0))
         if 103.0 <= t:
-            p = DOC_P['hold']
-            if 105.5 <= t < 107.0:
-                p = DOC_P['laugh']
-            elif 109.1 <= t < 111.0:
-                p = DOC_P['adjust']
+            p = mix(DOC_P['lean'], DOC_P['hold'], seg(t, 103.0, 103.5))
+            if 105.5 <= t < 107.4:
+                p = mix(p, DOC_P['laugh'], take(t, 105.5, 107.0))
+            elif 109.1 <= t < 111.4:
+                p = mix(p, DOC_P['adjust'], take(t, 109.1, 111.0))
             elif 114.7 <= t:
                 p = mix(DOC_P['hold'], DOC_P['finger'], seg(t, 114.7, 115.4))
             # backs towards the portal, still facing the radiographer
@@ -433,25 +449,23 @@ def apply(S, t):
     show(S.parts['doc'], 13.9 <= t < 119.9)
     # ------------------------------------------------ the radiographer
     hp, hloc, hyaw = HERO_P['stand'], HERO_SPOT.copy(), yaw_to(HERO_SPOT, DOC_PED)
-    if t < 41.0:                               # runs in
-        a = V(0.2, 33.2, 0)
+    if t < 41.0:                               # runs in: down the corridor, through the door, to her mark
+        hloc, hyaw, _ = hero_run(t)
         k = clamp((t - 38.0) / 3.0)
-        hloc = vlerp(a, HERO_SPOT, k)
         ph = (t - 38.0) * 1.5
         hp = walk(ph, run=True) if k < 1 else HERO_P['stand']
         hloc.z += bob(ph, run=True) if k < 1 else 0
-        hyaw = yaw_to(a, HERO_SPOT)
-    elif t < 43.6:
-        hp = mix(HERO_P['stand'], HERO_P['point'], seg(t, 41.1, 41.6))
-    elif 56.8 <= t < 65.6:                     # the wind pushes her back
-        hp = mix(HERO_P['stand'], HERO_P['shield'], seg(t, 56.8, 57.6))
+    elif t < 44.1:
+        hp = mix(HERO_P['stand'], HERO_P['point'], take(t, 41.1, 43.6, .5))
+    elif 56.8 <= t < 66.4:                     # the wind pushes her back
+        hp = mix(HERO_P['stand'], HERO_P['shield'], take(t, 56.8, 65.6, .8))
         hloc = HERO_SPOT + vlerp(V(0, 0, 0), V(0.35, -0.35, 0), seg(t, 57.0, 60.0))
-    elif 65.6 <= t < 103.0:
+    elif 66.4 <= t < 103.0:
         hloc = HERO_SPOT + V(0.35, -0.35, 0)
-        hp = HERO_P['fists'] if 96.0 <= t else HERO_P['stand']
+        hp = mix(HERO_P['stand'], HERO_P['fists'], seg(t, 96.0, 96.6))
     elif 103.0 <= t < 121.6:
         hloc = HERO_SPOT + V(0.35, -0.35, 0)
-        hp = HERO_P['point'] if 103.6 <= t < 105.6 else HERO_P['fists']
+        hp = mix(HERO_P['fists'], HERO_P['point'], take(t, 103.4, 105.4, .4))
         hyaw = yaw_to(hloc, DOC_NEAR if t < 119 else PORTAL_C)
     elif t >= 121.6:                           # walks to the stone, takes the last page
         a = HERO_SPOT + V(0.35, -0.35, 0)
@@ -719,4 +733,5 @@ def main():
             print(f'FRAME {f}', flush=True)
 
 
-main()
+if __name__ == '__main__':
+    main()

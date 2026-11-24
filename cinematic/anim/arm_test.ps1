@@ -1,0 +1,6 @@
+$b = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+$a = "C:\Users\davzi\Downloads\Knee CT\anatomy-kong\cinematic\anim"
+& $b --background --python "$a\film3d.py" -- --who f --mixamo --out frames_armtest --frames 912-991,1358-1392,1546-1608,2304-2400,2592-2664,3029-3072 *> "$a\arm_test_f.log"
+& $b --background --python "$a\film3d.py" -- --who m --mixamo --clip *> "$a\clip_m2.log"
+& $b --background --python "$a\film3d.py" -- --who m --mixamo --out frames_armtest --frames 912-991,2304-2400,3029-3072 *> "$a\arm_test_m.log"
+Set-Content -Path "$a\arm_test_done.txt" -Value "done"

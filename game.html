@@ -212,6 +212,10 @@ html,body{background:#0d0a14;height:100%}
   #ak .ach-wrap.is-playing .ach-text,#ak .ach-wrap.is-playing .ach-share{animation-duration:.01s;animation-delay:0s}
   #ak .hint.on{animation:none}
 }
+.t-pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 10px}
+.t-pick span{width:100%;text-align:center;font-size:.9em;opacity:.85}
+.t-pick .btn[aria-pressed="false"]{opacity:.55}
+.t-pick .btn[aria-pressed="true"]{outline:2px solid #ffd070;outline-offset:1px}
 </style>
 </head>
 <body>
@@ -270,6 +274,7 @@ html,body{background:#0d0a14;height:100%}
         <h1>ANATOMY<br>KONG</h1>
         <div class="t-sub">THE LOST ATLAS</div>
         <div class="t-world">WORLD 1 &middot; BONE ISLAND</div>
+        <div class="t-pick" role="group" aria-label="Choose your radiographer"><span>Play as</span><button class="btn" id="pickF" aria-pressed="true">Female radiographer</button><button class="btn" id="pickM" aria-pressed="false">Male radiographer</button></div>
         <div class="t-btns"><button class="btn pri" id="tStart" disabled>Loading&hellip;</button></div>
         <p class="t-keys" id="tKeys"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> run &middot; <kbd>Z</kbd>/<kbd>Space</kbd> jump &middot; <kbd>X</kbd>/<kbd>Shift</kbd> roll<br><kbd>&uarr;</kbd> <kbd>&darr;</kbd> climb vines &middot; <kbd>&uarr;</kbd> read a plinth<br>Bump into an enemy and it quizzes you: answer right to defeat it.</p>
       </div></div>
@@ -1680,7 +1685,7 @@ function videoCutscene(){
     VIDC = { skip:function(){ finish("skipped"); } };
     v.onerror = function(){ finish("fail"); };
     v.onended = function(){ finish("ended"); };
-    v.src = ASSETS.cine_video;
+    v.src = ASSETS["cine_video_" + HERO_PICK] || ASSETS.cine_video;
     S.mode = "video"; S.fade = S.fadeTo = 1; $("bSkip").hidden = false;
     v.classList.add("on");
     var pr = v.play(); if (pr && pr.catch) pr.catch(function(){ finish("fail"); });
@@ -1703,7 +1708,7 @@ function videoCutscene(){
   });
 }
 async function introCutscene(){
-  if (ASSETS.cine_video && CINE_TIMING){
+  if ((ASSETS.cine_video || ASSETS["cine_video_" + HERO_PICK]) && CINE_TIMING){
     var r = await videoCutscene();
     if (r !== "fail"){ S.seenIntro = true; return r === "skipped"; }
   }
@@ -2123,6 +2128,15 @@ function showTitle(){
   hint(""); newRun(); S.cam = 0; S.fadeTo = .2; $("title").classList.add("on"); $("bMenu").hidden = true;
   setTimeout(function(){ $("tStart").focus({ preventScroll:true }); }, 30);
 }
+var HERO_PICK = "f";
+function pickHero(k){
+  if (k !== HERO_PICK) S.seenIntro = false;          // each radiographer has their own opening
+  HERO_PICK = k;
+  $("pickF").setAttribute("aria-pressed", k === "f");
+  $("pickM").setAttribute("aria-pressed", k === "m");
+}
+$("pickF").onclick = function(){ pickHero("f"); };
+$("pickM").onclick = function(){ pickHero("m"); };
 $("tStart").onclick = startGame;
 $("bSkip").onclick = skipCut;
 $("eAgain").onclick = startGame;

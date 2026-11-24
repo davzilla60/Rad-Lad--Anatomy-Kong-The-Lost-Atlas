@@ -6,3 +6,23 @@ cinematic/anim/frames/
 cinematic/anim/stills/
 cinematic/anim/render.log
 cinematic/anim/*_1080p.mp4
+cinematic/lib/sky_paint.npy
+cinematic/anim/stills3d/
+cinematic/anim/frames3d/
+cinematic/anim/look_test/
+# render working files: frames, stills, logs, test clips, backups
+cinematic/anim/frames_*/
+cinematic/anim/stills_mixamo/
+cinematic/anim/*.log
+cinematic/anim/*.log.mbtree
+cinematic/anim/*_done.txt
+cinematic/anim/clip_*.txt
+cinematic/anim/*_test*.mp4
+cinematic/anim/*_compare_*.mp4
+cinematic/anim/*_pre_mixamo.mp4
+cinematic/anim/film3d_before_book.py
+cinematic/anim/timing_before_mixamo.json
+cinematic/lib/sky_paint_v1.*
+# the source Tripo meshes are large: only the rigged exports are used
+cinematic/tripo/*/*.glb
+cinematic/mixamo/candidates/

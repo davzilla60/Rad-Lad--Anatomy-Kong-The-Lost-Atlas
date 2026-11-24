@@ -1,0 +1,6 @@
+$b = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+$a = "C:\Users\davzi\Downloads\Knee CT\anatomy-kong\cinematic\anim"
+& $b --background --python "$a\film3d.py" -- --who f --mixamo --clip *> "$a\clip_f4.log"
+& $b --background --python "$a\film3d.py" -- --who m --mixamo --clip *> "$a\clip_m4.log"
+& $b --background --python "$a\film3d.py" -- --who f --mixamo --out frames_smooth --frames 984-1056,1320-1608,1788-1872,2280-2568 *> "$a\smooth_test_f.log"
+Set-Content -Path "$a\smooth_test_done.txt" -Value "done"

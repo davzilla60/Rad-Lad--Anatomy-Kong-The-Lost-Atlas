@@ -1,0 +1,5 @@
+$b = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+$a = "C:\Users\davzi\Downloads\Knee CT\anatomy-kong\cinematic\anim"
+& $b --background --python "$a\film3d.py" -- --who f --mixamo --out frames_booktest --redo --frames 636-720,1315-1392,1546-1589,3029-3120 *> "$a\book_test_f.log"
+& $b --background --python "$a\film3d.py" -- --who m --mixamo --out frames_booktest --redo --frames 3029-3120 *> "$a\book_test_m.log"
+Set-Content -Path "$a\book_test_done.txt" -Value "done"
