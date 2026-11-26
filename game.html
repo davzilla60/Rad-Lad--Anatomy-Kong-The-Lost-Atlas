@@ -242,7 +242,7 @@ html,body{background:#0d0a14;height:100%}
         <div class="dlg-body"><b id="dlgName"></b><p id="dlgText"></p></div>
         <span class="dlg-more" aria-hidden="true">&#9660;</span>
       </div>
-      <video class="cinevid" id="cineVid" muted playsinline preload="auto" aria-label="Opening cinematic: The Theft of the Atlas"></video>
+      <video class="cinevid" id="cineVid" playsinline preload="auto" aria-label="Opening cinematic: The Theft of the Atlas"></video>
       <div class="cinetitle" id="cineTitle"><b>ANATOMY KONG</b><small>THE LOST ATLAS</small></div>
       <div class="sub" id="sub" aria-live="polite"><b id="subName"></b><span id="subText"></span></div>
       <button class="skip" id="bSkip" hidden>Skip &#9656;&#9656;</button>
@@ -1686,9 +1686,14 @@ function videoCutscene(){
     v.onerror = function(){ finish("fail"); };
     v.onended = function(){ finish("ended"); };
     v.src = ASSETS["cine_video_" + HERO_PICK] || ASSETS.cine_video;
+    v.muted = !SFX.on; v.volume = 1;                      // the film carries the voices
     S.mode = "video"; S.fade = S.fadeTo = 1; $("bSkip").hidden = false;
     v.classList.add("on");
-    var pr = v.play(); if (pr && pr.catch) pr.catch(function(){ finish("fail"); });
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function(){               // a browser that won't play sound yet: play it silent
+      if (v.muted){ finish("fail"); return; }
+      v.muted = true; var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){ finish("fail"); });
+    });
     (function tick(){
       if (done) return;
       var ct = v.currentTime, L = null, C = null;
@@ -2185,7 +2190,7 @@ cv.addEventListener("pointerdown", function(){ SFX.ensure(); if (S.dlg) dlgAdvan
   btn($("padA"), "jump"); btn($("padB"), "roll");
 })();
 
-$("bSound").onclick = function(){ SFX.on = !SFX.on; save("sound", SFX.on); if (!SFX.on) MUS.drone(false); this.setAttribute("aria-pressed", SFX.on ? "true" : "false"); if (SFX.on) SFX.play("select"); };
+$("bSound").onclick = function(){ SFX.on = !SFX.on; save("sound", SFX.on); $("cineVid").muted = !SFX.on; if (!SFX.on) MUS.drone(false); this.setAttribute("aria-pressed", SFX.on ? "true" : "false"); if (SFX.on) SFX.play("select"); };
 $("bSound").setAttribute("aria-pressed", SFX.on ? "true" : "false");
 $("achReplay").onclick = function(){ if ($("ach")._m) toast($("ach")._m); };
 $("achClose").onclick = function(){ $("ach").classList.remove("on", "is-playing"); };

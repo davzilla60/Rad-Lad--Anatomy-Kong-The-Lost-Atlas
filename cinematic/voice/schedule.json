@@ -1,0 +1,426 @@
+{
+ "knots": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   24.0,
+   24.0
+  ],
+  [
+   30.6,
+   30.6
+  ],
+  [
+   36.0,
+   36.0
+  ],
+  [
+   41.4,
+   41.4
+  ],
+  [
+   45.2,
+   45.2
+  ],
+  [
+   47.9,
+   48.439
+  ],
+  [
+   51.5,
+   52.699
+  ],
+  [
+   60.0,
+   61.199
+  ],
+  [
+   62.2,
+   63.399
+  ],
+  [
+   77.0,
+   78.199
+  ],
+  [
+   81.1,
+   84.085
+  ],
+  [
+   83.7,
+   87.13799999999999
+  ],
+  [
+   86.8,
+   90.93399999999998
+  ],
+  [
+   90.0,
+   95.24099999999999
+  ],
+  [
+   95.2,
+   101.79599999999999
+  ],
+  [
+   95.25,
+   101.84599999999999
+  ],
+  [
+   96.4,
+   102.996
+  ],
+  [
+   97.0,
+   103.59599999999999
+  ],
+  [
+   98.6,
+   105.95599999999999
+  ],
+  [
+   100.7,
+   108.591
+  ],
+  [
+   103.6,
+   111.83
+  ],
+  [
+   105.5,
+   114.21
+  ],
+  [
+   107.0,
+   116.148
+  ],
+  [
+   109.1,
+   118.24799999999999
+  ],
+  [
+   111.6,
+   121.579
+  ],
+  [
+   111.8,
+   123.54299999999999
+  ],
+  [
+   114.7,
+   126.443
+  ],
+  [
+   114.8,
+   126.54299999999999
+  ],
+  [
+   119.1,
+   132.305
+  ],
+  [
+   128.6,
+   141.805
+  ],
+  [
+   135.0,
+   148.205
+  ]
+ ],
+ "lines": [
+  {
+   "t0": 24.0,
+   "t1": 27.0,
+   "who": "doc",
+   "text": "[calm, menacing] At last... the Atlas of Anatomy.",
+   "ids": {
+    "doc": "doc_00"
+   },
+   "dur": 2.926,
+   "start": 24.0,
+   "end": 26.926000000000002
+  },
+  {
+   "t0": 30.6,
+   "t1": 34.4,
+   "who": "doc",
+   "text": "[amused] Centuries of knowledge... and they kept it locked away in a basement.",
+   "ids": {
+    "doc": "doc_01"
+   },
+   "dur": 5.062,
+   "start": 30.6,
+   "end": 35.662
+  },
+  {
+   "t0": 36.0,
+   "t1": 38.0,
+   "who": "doc",
+   "text": "[calm, menacing] How terribly unimaginative.",
+   "ids": {
+    "doc": "doc_02"
+   },
+   "dur": 1.858,
+   "start": 36.0,
+   "end": 37.858
+  },
+  {
+   "t0": 41.4,
+   "t1": 43.4,
+   "who": "hero",
+   "text": "[shouting, urgent] Stop! Put that book back!",
+   "ids": {
+    "f": "herof_03",
+    "m": "herom_03"
+   },
+   "dur": 2.08,
+   "start": 41.4,
+   "end": 43.48
+  },
+  {
+   "t0": 45.2,
+   "t1": 47.6,
+   "who": "doc",
+   "text": "[amused] Oh, I'm afraid you're a little late.",
+   "ids": {
+    "doc": "doc_04"
+   },
+   "dur": 3.019,
+   "start": 45.2,
+   "end": 48.219
+  },
+  {
+   "t0": 47.9,
+   "t1": 51.2,
+   "who": "doc",
+   "text": "[calm, menacing] Although, I must admit... I'm impressed you made it this far.",
+   "ids": {
+    "doc": "doc_05"
+   },
+   "dur": 4.04,
+   "start": 48.439,
+   "end": 52.479
+  },
+  {
+   "t0": 51.5,
+   "t1": 55.0,
+   "who": "doc",
+   "text": "[amused] Unfortunately, our little tour of the vault has reached its conclusion.",
+   "ids": {
+    "doc": "doc_06"
+   },
+   "dur": 4.83,
+   "start": 52.699,
+   "end": 57.528999999999996
+  },
+  {
+   "t0": 60.0,
+   "t1": 61.8,
+   "who": "hero",
+   "text": "[shocked, panicked, shouting] What are you doing?!",
+   "ids": {
+    "f": "herof_07",
+    "m": "herom_07"
+   },
+   "dur": 1.12,
+   "start": 61.199,
+   "end": 62.318999999999996
+  },
+  {
+   "t0": 62.2,
+   "t1": 64.8,
+   "who": "doc",
+   "text": "[triumphant] Oh, merely reorganising the curriculum!",
+   "ids": {
+    "doc": "doc_08"
+   },
+   "dur": 2.833,
+   "start": 63.399,
+   "end": 66.232
+  },
+  {
+   "t0": 77.0,
+   "t1": 80.8,
+   "who": "doc",
+   "text": "[amused] And there we have it. A rather comprehensive redistribution of anatomical knowledge.",
+   "ids": {
+    "doc": "doc_09"
+   },
+   "dur": 5.666,
+   "start": 78.199,
+   "end": 83.865
+  },
+  {
+   "t0": 81.1,
+   "t1": 83.4,
+   "who": "doc",
+   "text": "[calm, menacing] The pages are now scattered across Anatomia.",
+   "ids": {
+    "doc": "doc_10"
+   },
+   "dur": 2.833,
+   "start": 84.085,
+   "end": 86.91799999999999
+  },
+  {
+   "t0": 83.7,
+   "t1": 86.4,
+   "who": "doc",
+   "text": "[amused] Of course, I haven't left them entirely unattended.",
+   "ids": {
+    "doc": "doc_11"
+   },
+   "dur": 3.576,
+   "start": 87.13799999999999,
+   "end": 90.71399999999998
+  },
+  {
+   "t0": 86.8,
+   "t1": 89.8,
+   "who": "doc",
+   "text": "[calm, menacing] Each of my lieutenants has been entrusted with a collection of pages.",
+   "ids": {
+    "doc": "doc_12"
+   },
+   "dur": 4.087,
+   "start": 90.93399999999998,
+   "end": 95.02099999999999
+  },
+  {
+   "t0": 90.0,
+   "t1": 95.0,
+   "who": "doc",
+   "text": "[amused] The bones, the muscles, the vessels, the brain... and all those wonderfully complicated organs.",
+   "ids": {
+    "doc": "doc_13"
+   },
+   "dur": 6.455,
+   "start": 95.24099999999999,
+   "end": 101.69599999999998
+  },
+  {
+   "t0": 96.4,
+   "t1": 98.4,
+   "who": "doc",
+   "text": "[calm, menacing] So, if you wish to reclaim the Atlas...",
+   "ids": {
+    "doc": "doc_14"
+   },
+   "dur": 2.74,
+   "start": 102.996,
+   "end": 105.73599999999999
+  },
+  {
+   "t0": 98.6,
+   "t1": 100.4,
+   "who": "doc",
+   "text": "[calm, menacing] You'll have to find my lieutenants...",
+   "ids": {
+    "doc": "doc_15"
+   },
+   "dur": 2.415,
+   "start": 105.95599999999999,
+   "end": 108.371
+  },
+  {
+   "t0": 100.7,
+   "t1": 103.0,
+   "who": "doc",
+   "text": "[calm, menacing] ...and defeat every last one of them.",
+   "ids": {
+    "doc": "doc_16"
+   },
+   "dur": 3.019,
+   "start": 108.591,
+   "end": 111.61
+  },
+  {
+   "t0": 103.6,
+   "t1": 105.5,
+   "who": "hero",
+   "text": "[angry, defiant] You're not getting away with this!",
+   "ids": {
+    "f": "herof_17",
+    "m": "herom_17"
+   },
+   "dur": 2.16,
+   "start": 111.83,
+   "end": 113.99
+  },
+  {
+   "t0": 105.5,
+   "t1": 107.3,
+   "who": "doc",
+   "text": "Ha! Ha ha ha ha!",
+   "ids": {
+    "doc": "doc_laugh"
+   },
+   "dur": 1.718,
+   "start": 114.21,
+   "end": 115.928
+  },
+  {
+   "t0": 107.0,
+   "t1": 108.9,
+   "who": "doc",
+   "text": "[amused] My dear radiographer...",
+   "ids": {
+    "doc": "doc_18"
+   },
+   "dur": 1.533,
+   "start": 116.148,
+   "end": 117.681
+  },
+  {
+   "t0": 109.1,
+   "t1": 111.4,
+   "who": "doc",
+   "text": "[calm, menacing] You spend your days looking inside people.",
+   "ids": {
+    "doc": "doc_19"
+   },
+   "dur": 3.111,
+   "start": 118.24799999999999,
+   "end": 121.359
+  },
+  {
+   "t0": 111.6,
+   "t1": 114.4,
+   "who": "doc",
+   "text": "[triumphant] Let's see how well you actually know what's in there.",
+   "ids": {
+    "doc": "doc_20"
+   },
+   "dur": 4.644,
+   "start": 121.579,
+   "end": 126.223
+  },
+  {
+   "t0": 114.7,
+   "t1": 118.9,
+   "who": "doc",
+   "text": "[amused] Oh, and do try not to break anything. The skeleton is rather difficult to put back together.",
+   "ids": {
+    "doc": "doc_21"
+   },
+   "dur": 5.712,
+   "start": 126.443,
+   "end": 132.155
+  },
+  {
+   "t0": 128.6,
+   "t1": 131.4,
+   "who": "hero",
+   "text": "[sighs] [wry, tired] Well... this is going to be a long shift.",
+   "ids": {
+    "f": "herof_22",
+    "m": "herom_22"
+   },
+   "dur": 5.92,
+   "start": 141.805,
+   "end": 147.725
+  }
+ ]
+}

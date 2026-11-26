@@ -25,6 +25,8 @@ import mixamo_clip             # noqa: E402
 import hands                   # noqa: E402
 import atlas3d                 # noqa: E402
 import portal3d                # noqa: E402
+import faces                   # noqa: E402
+import timeline as TL          # noqa: E402
 import glob                    # noqa: E402
 
 argv = C.argv
@@ -106,7 +108,8 @@ def mixamo_layers(ch, values, t):
         return 0.0 if n in ('Neck', 'Head') else 1.0
 
     offset = 1.7 if who == 'doc' else 0.0
-    layers = [(CLIPS['Breathing Idle'], t + offset, idle_w)]
+    tn = STATE.get('tn', t)                        # gestures keep real time where the action is stretched
+    layers = [(CLIPS['Breathing Idle'], tn + offset, idle_w)]
     line = line_now(who, t)
     if line:
         env = min(1.0, (t - line[0]) / .3, (line[1] - t) / .3)
@@ -115,7 +118,7 @@ def mixamo_layers(ch, values, t):
             if is_arm(n):
                 return env if free[side(n)] else 0.0
             return env * .45 if 'Spine' in n else 0.0
-        layers.append((CLIPS['Talking'], t - line[0] + (3.0 if who == 'doc' else 6.0), talk_w))
+        layers.append((CLIPS['Talking'], tn - TL.new_of(line[0]) + (3.0 if who == 'doc' else 6.0), talk_w))
     for a, b, name, start, parts in WALKS[who]:
         if a <= t < b + .3:
             env = min(1.0, (t - a) / .2, (b + .3 - t) / .3)
@@ -161,7 +164,8 @@ def pose(ch, values):
     if speaking(ch['who'], t):                     # no mouth yet: let the head carry the delivery
         values = dict(values)
         x, y, z = values.get('head', (0, 0, 0))
-        values['head'] = (x + 2.6 * math.sin(t * 5.3) + 1.4 * math.sin(t * 8.1), y + 3 * math.sin(t * 1.7), z)
+        tn = STATE.get('tn', t)
+        values['head'] = (x + 2.6 * math.sin(tn * 5.3) + 1.4 * math.sin(tn * 8.1), y + 3 * math.sin(tn * 1.7), z)
     if MIXAMO and not ch.get('small'):
         values = dict(values)
         x, y, z = values.get('head', (0, 0, 0))
@@ -210,16 +214,69 @@ def smooth_pose(ch):
         clear_torso(ch)
 
 
-def gather_samples(S, t):
+def gather_samples(S, tn):
     acc = {}
     for dt, w in KERNEL:
-        ts = min(max(t + dt, 0.0), 134.99)
-        STATE['t'], STATE['rec'] = ts, {}
+        sn = min(max(tn + dt, 0.0), TL.length() - .01)
+        ts = TL.old_of(sn)
+        STATE['t'], STATE['tn'], STATE['rec'] = ts, sn, {}
         C.apply(S, ts)
         for who, qs in STATE['rec'].items():
             acc.setdefault(who, []).append((w, qs))
     STATE['rec'] = None
     STATE['acc'] = acc
+
+
+# ------------------------------------------------------------------ faces
+def voice_timing():
+    """Move the line windows, Doc's laugh and the lieutenants' entrances onto the voices.
+
+    C.LINES are rewritten (in old time) to where each take actually plays, so the
+    talking gestures and moods follow the audio; each lieutenant steps out on its word."""
+    if not TL.LINES:
+        return
+    by_t0 = {round(r['t0'], 3): r for r in TL.LINES}
+    for i, (t0, t1, who, text, mood) in enumerate(C.LINES):
+        r = by_t0.get(round(t0, 3))
+        if r:
+            C.LINES[i] = (TL.old_of(r['start']), TL.old_of(r['end']), who, text, mood)
+    for r in TL.LINES:
+        if r['ids'].get('doc', '').endswith('laugh'):
+            a = TL.old_of(r['start']) - .1
+            ACTS['doc'][:] = [(a, a + 1.8, 'Laughing', 3.2)]
+    for ln in faces.SYNC.get(WHO, []):
+        s = ''.join(ln['chars']).lower()
+        if 'bones' in s and 'organs' in s:
+            words = []
+            for wd in ('bones', 'muscles', 'vessels', 'brain', 'organs'):
+                k = s.index(wd)
+                words.append(TL.old_of(ln['start'] + ln['t0'][k]))
+            C.LIEUT_WORDS[:] = words
+            print('LIEUT_WORDS', [round(w, 2) for w in words], flush=True)
+
+
+def face(ch, who, t, expr):
+    """Mouth from the voice, brows and smile from the line's mood, blinks."""
+    fc = ch.get('face3d')
+    if fc is None:
+        return
+    mood = faces.MOODS.get(expr, faces.MOODS['neutral'])
+    rec = STATE.get('rec')
+    if rec is not None:                            # a sample a moment away: moods ease, not cut
+        rec['mood_' + who] = mood
+        return
+    acc = STATE.get('acc', {}).get('mood_' + who) or []
+    if acc:
+        tot = 1.0 + sum(w for w, _ in acc)
+        mood = tuple((m + sum(w * s[i] for w, s in acc)) / tot for i, m in enumerate(mood))
+    tn = STATE.get('tn', t)
+    if ch.get('small'):
+        fc.set(mood=mood)
+        return
+    o, wd = faces.speech(WHO, who, tn)
+    if expr == 'shouting':
+        o = min(1.0, o * 1.3)
+    fc.set(open_=o, wide=wd, jaw=o * .9, blink=faces.blink_at(1 if who == 'doc' else 2, tn), mood=mood)
 
 
 # ------------------------------------------------------------------ fingers
@@ -379,7 +436,7 @@ def bone_tail(ch, name):
 
 C.W, C.H = W, H
 C.place, C.pose, C.bone_head, C.bone_tail = place, pose, bone_head, bone_tail
-C.face = lambda *a: None
+C.face = lambda ch, who, t, expr: face(ch, who, t, expr)
 _walk, _bob = C.walk, C.bob
 
 
@@ -529,6 +586,9 @@ def build():
     haze_box('CorridorHaze', 3.6, 18.0, 32.5, 5.2, bpy.data.materials['TombHaze'])
     restyle_portal(S)
     S.portal3d = portal3d.Portal(S.portal, S.portal['root'].users_collection[0])
+    S.doc['face3d'] = faces.Face(S.doc['rig'], 'dr_dissection', 'doc')
+    S.hero['face3d'] = faces.Face(S.hero['rig'], f'radiographer_{WHO}', 'hero')
+    voice_timing()
     S.book =atlas3d.Book(S.v['atlas'].users_collection[0], S.v['M'])
     S.flutter = atlas3d.Flutter(S.pages['obs'])
     for ch_ in (S.doc, S.hero):
@@ -561,11 +621,13 @@ def build():
     return S
 
 
-def apply(S, t):
+def apply(S, tn):
+    """Set the scene for film time tn (the voiced clock); the action runs on old time."""
     STATE['acc'] = {}
     if SMOOTH:
-        gather_samples(S, t)
-    STATE['t'] = t
+        gather_samples(S, tn)
+    t = TL.old_of(tn)
+    STATE['t'], STATE['tn'] = t, tn
     C.apply(S, t)
     STATE['acc'] = {}
     # the banded light shapes come back on through the timeline: real light does this job now
@@ -585,7 +647,7 @@ def apply(S, t):
     S.page_glow.default_value = 2.2 if sky else 0.0
     S.portal_w.default_value = t * .55
     S.portal['light'].data.energy *= .3 * (1 + .18 * math.sin(t * 9.1) + .1 * math.sin(t * 23.7))
-    S.portal3d.update(t)
+    S.portal3d.update(STATE['tn'])
     S.v['spill'].hide_render = True
     open_k = C.seg(t, 12.0, 14.6)
     S.door_spill.data.energy = 2600 * open_k

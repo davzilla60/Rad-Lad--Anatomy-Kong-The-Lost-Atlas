@@ -1,142 +1,142 @@
 {
  "fps": 12,
- "length": 135.0,
+ "length": 148.205,
  "lines": [
   {
    "t0": 24.0,
-   "t1": 27.0,
+   "t1": 26.926,
    "who": "doc",
    "text": "At last... the Atlas of Anatomy."
   },
   {
    "t0": 30.6,
-   "t1": 34.4,
+   "t1": 35.662,
    "who": "doc",
    "text": "Centuries of knowledge... and they kept it locked away in a basement."
   },
   {
    "t0": 36.0,
-   "t1": 38.0,
+   "t1": 37.858,
    "who": "doc",
    "text": "How terribly unimaginative."
   },
   {
    "t0": 41.4,
-   "t1": 43.4,
+   "t1": 43.48,
    "who": "hero",
    "text": "Stop! Put that book back!"
   },
   {
    "t0": 45.2,
-   "t1": 47.6,
+   "t1": 48.219,
    "who": "doc",
    "text": "Oh, I'm afraid you're a little late."
   },
   {
-   "t0": 47.9,
-   "t1": 51.2,
+   "t0": 48.439,
+   "t1": 52.479,
    "who": "doc",
    "text": "Although, I must admit... I'm impressed you made it this far."
   },
   {
-   "t0": 51.5,
-   "t1": 55.0,
+   "t0": 52.699,
+   "t1": 57.529,
    "who": "doc",
    "text": "Unfortunately, our little tour of the vault has reached its conclusion."
   },
   {
-   "t0": 60.0,
-   "t1": 61.8,
+   "t0": 61.199,
+   "t1": 62.319,
    "who": "hero",
    "text": "What are you doing?!"
   },
   {
-   "t0": 62.2,
-   "t1": 64.8,
+   "t0": 63.399,
+   "t1": 66.232,
    "who": "doc",
    "text": "Oh, merely reorganising the curriculum!"
   },
   {
-   "t0": 77.0,
-   "t1": 80.8,
+   "t0": 78.199,
+   "t1": 83.865,
    "who": "doc",
    "text": "And there we have it. A rather comprehensive redistribution of anatomical knowledge."
   },
   {
-   "t0": 81.1,
-   "t1": 83.4,
+   "t0": 84.085,
+   "t1": 86.918,
    "who": "doc",
    "text": "The pages are now scattered across Anatomia."
   },
   {
-   "t0": 83.7,
-   "t1": 86.4,
+   "t0": 87.138,
+   "t1": 90.714,
    "who": "doc",
    "text": "Of course, I haven't left them entirely unattended."
   },
   {
-   "t0": 86.8,
-   "t1": 89.8,
+   "t0": 90.934,
+   "t1": 95.021,
    "who": "doc",
    "text": "Each of my lieutenants has been entrusted with a collection of pages."
   },
   {
-   "t0": 90.0,
-   "t1": 95.0,
+   "t0": 95.241,
+   "t1": 101.696,
    "who": "doc",
    "text": "The bones, the muscles, the vessels, the brain... and all those wonderfully complicated organs."
   },
   {
-   "t0": 96.4,
-   "t1": 98.4,
+   "t0": 102.996,
+   "t1": 105.736,
    "who": "doc",
    "text": "So, if you wish to reclaim the Atlas..."
   },
   {
-   "t0": 98.6,
-   "t1": 100.4,
+   "t0": 105.956,
+   "t1": 108.371,
    "who": "doc",
    "text": "You'll have to find my lieutenants..."
   },
   {
-   "t0": 100.7,
-   "t1": 103.0,
+   "t0": 108.591,
+   "t1": 111.61,
    "who": "doc",
    "text": "...and defeat every last one of them."
   },
   {
-   "t0": 103.6,
-   "t1": 105.5,
+   "t0": 111.83,
+   "t1": 113.99,
    "who": "hero",
    "text": "You're not getting away with this!"
   },
   {
-   "t0": 107.0,
-   "t1": 108.9,
+   "t0": 116.148,
+   "t1": 117.681,
    "who": "doc",
    "text": "My dear radiographer..."
   },
   {
-   "t0": 109.1,
-   "t1": 111.4,
+   "t0": 118.248,
+   "t1": 121.359,
    "who": "doc",
    "text": "You spend your days looking inside people."
   },
   {
-   "t0": 111.6,
-   "t1": 114.4,
+   "t0": 121.579,
+   "t1": 126.223,
    "who": "doc",
    "text": "Let's see how well you actually know what's in there."
   },
   {
-   "t0": 114.7,
-   "t1": 118.9,
+   "t0": 126.443,
+   "t1": 132.155,
    "who": "doc",
    "text": "Oh, and do try not to break anything. The skeleton is rather difficult to put back together."
   },
   {
-   "t0": 128.6,
-   "t1": 131.4,
+   "t0": 141.805,
+   "t1": 147.725,
    "who": "hero",
    "text": "Well... this is going to be a long shift."
   }
@@ -222,91 +222,91 @@
    "sfx": "step"
   },
   {
-   "t": 55.2,
+   "t": 56.399,
    "sfx": "magic"
   },
   {
-   "t": 57.0,
+   "t": 58.199,
    "sfx": "wind"
   },
   {
-   "t": 65.0,
+   "t": 66.199,
    "sfx": "burst"
   },
   {
-   "t": 67.2,
+   "t": 68.399,
    "sfx": "wind"
   },
   {
-   "t": 75.4,
+   "t": 76.599,
    "sfx": "dust"
   },
   {
-   "t": 90.3,
+   "t": 95.427,
    "sfx": "cp"
   },
   {
-   "t": 91.1,
+   "t": 96.263,
    "sfx": "cp"
   },
   {
-   "t": 91.9,
+   "t": 97.087,
    "sfx": "cp"
   },
   {
-   "t": 92.7,
+   "t": 97.83,
    "sfx": "cp"
   },
   {
-   "t": 94.1,
+   "t": 100.802,
    "sfx": "cp"
   },
   {
-   "t": 103.0,
+   "t": 111.16,
    "sfx": "portal"
   },
   {
-   "t": 105.6,
+   "t": 114.339,
    "sfx": "laugh"
   },
   {
-   "t": 119.2,
+   "t": 132.405,
    "sfx": "implode"
   },
   {
-   "t": 120.0,
+   "t": 133.205,
    "sfx": "drone_off"
   },
   {
-   "t": 121.75,
+   "t": 134.955,
    "sfx": "step"
   },
   {
-   "t": 122.408,
+   "t": 135.613,
    "sfx": "step"
   },
   {
-   "t": 123.025,
+   "t": 136.23,
    "sfx": "step"
   },
   {
-   "t": 123.592,
+   "t": 136.797,
    "sfx": "step"
   },
   {
-   "t": 124.217,
+   "t": 137.422,
    "sfx": "step"
   },
   {
-   "t": 124.6,
+   "t": 137.805,
    "sfx": "flutter"
   },
   {
-   "t": 126.6,
+   "t": 139.805,
    "sfx": "page"
   },
   {
-   "t": 133.4,
+   "t": 146.605,
    "sfx": "flourish"
   }
  ]

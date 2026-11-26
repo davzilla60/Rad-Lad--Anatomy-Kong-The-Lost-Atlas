@@ -26,3 +26,9 @@ cinematic/lib/sky_paint_v1.*
 # the source Tripo meshes are large: only the rigged exports are used
 cinematic/tripo/*/*.glb
 cinematic/mixamo/candidates/
+
+# ElevenLabs API key (local only)
+.elevenlabs_key
+
+# rebuilt by cinematic/voice/mix.py (already inside the films)
+cinematic/voice/out/*.wav
