@@ -1,0 +1,323 @@
+{
+ "length": 143.83,
+ "beats": {
+  "arrive": 4.6,
+  "stop": 7.0,
+  "unhook": 7.0,
+  "sip": 36.295,
+  "mug": 36.395,
+  "mug_end": 39.995000000000005,
+  "lower": 39.69500000000001,
+  "rehook": 43.71999999999999,
+  "point": 48.177,
+  "scene8": 77.231,
+  "tap": 99.325,
+  "freeze": 99.675,
+  "panel_up": 100.22500000000001,
+  "look_ui": 103.61999999999999,
+  "wink": 136.82,
+  "panel_down": 137.72,
+  "end_lines": 141.23,
+  "fade_out": 142.63000000000002
+ },
+ "lines": [
+  {
+   "n": 0,
+   "who": "jasper",
+   "where": "body",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j78_00"
+   },
+   "text": "Ahhh, Fossil Falls! Magnificent, isn't it? Would you believe this island grew around the remains of a single individual?",
+   "start": 8.6,
+   "end": 19.869
+  },
+  {
+   "n": 1,
+   "who": "hero",
+   "where": "body",
+   "mood": "shocked",
+   "ids": {
+    "f": "j78hf_01",
+    "m": "j78hm_01"
+   },
+   "text": "Wait. That was actually a person?",
+   "start": 20.169,
+   "end": 23.049
+  },
+  {
+   "n": 2,
+   "who": "jasper",
+   "where": "body",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j78_02"
+   },
+   "text": "Oh, indeed. Quite a remarkable fellow. Shoes must have been a nightmare.",
+   "start": 23.349,
+   "end": 30.026
+  },
+  {
+   "n": 3,
+   "who": "hero",
+   "where": "body",
+   "mood": "neutral",
+   "ids": {
+    "f": "j78hf_03",
+    "m": "j78hm_03"
+   },
+   "text": "Did the giant have a name?",
+   "start": 30.326,
+   "end": 32.086
+  },
+  {
+   "n": 4,
+   "who": "jasper",
+   "where": "body",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j78_04"
+   },
+   "text": "A name? Certainly! His name was...",
+   "start": 32.386,
+   "end": 36.545
+  },
+  {
+   "n": 5,
+   "who": "jasper",
+   "where": "body",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j78_05"
+   },
+   "text": "...and quite the fascinating history he had, too!",
+   "start": 40.145,
+   "end": 43.12
+  },
+  {
+   "n": 6,
+   "who": "hero",
+   "where": "body",
+   "mood": "shocked",
+   "ids": {
+    "f": "j78hf_06",
+    "m": "j78hm_06"
+   },
+   "text": "Sorry, what was his\u2014",
+   "start": 43.42,
+   "end": 45.18
+  },
+  {
+   "n": 7,
+   "who": "jasper",
+   "where": "body",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j78_07"
+   },
+   "text": "BUT! Enough ancient history for one day!",
+   "start": 44.88,
+   "end": 48.077
+  },
+  {
+   "n": 8,
+   "who": "jasper",
+   "where": "body",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j78_08"
+   },
+   "text": "There's a whole island waiting for you, pages to recover, and a woman named Katrina Stone who knows this place better than anyone.",
+   "start": 49.577,
+   "end": 60.849
+  },
+  {
+   "n": 9,
+   "who": "hero",
+   "where": "body",
+   "mood": "determined",
+   "ids": {
+    "f": "j78hf_09",
+    "m": "j78hm_09"
+   },
+   "text": "Hang on, I\u2014",
+   "start": 61.149,
+   "end": 62.429
+  },
+  {
+   "n": 10,
+   "who": "jasper",
+   "where": "body",
+   "mood": "wry",
+   "ids": {
+    "jasper": "j78_10"
+   },
+   "text": "Stubborn as a rock, that one! Mind your manners, keep your eyes open, and whatever you do, don't go poking about in places marked 'danger.' Usually a clue, that.",
+   "start": 62.179,
+   "end": 76.931
+  },
+  {
+   "n": 11,
+   "who": "jasper",
+   "where": "body",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j78_11"
+   },
+   "text": "Well now, I reckon you're ready to head off on your own.",
+   "start": 78.531,
+   "end": 82.173
+  },
+  {
+   "n": 12,
+   "who": "hero",
+   "where": "body",
+   "mood": "shocked",
+   "ids": {
+    "f": "j78hf_12",
+    "m": "j78hm_12"
+   },
+   "text": "You're not coming with me?",
+   "start": 82.473,
+   "end": 84.313
+  },
+  {
+   "n": 13,
+   "who": "jasper",
+   "where": "body",
+   "mood": "wry",
+   "ids": {
+    "jasper": "j78_13"
+   },
+   "text": "Oh, I'd go with ya, but I can't move around these levels as well as I used to.",
+   "start": 84.613,
+   "end": 90.325
+  },
+  {
+   "n": 14,
+   "who": "hero",
+   "where": "body",
+   "mood": "shocked",
+   "ids": {
+    "f": "j78hf_14",
+    "m": "j78hm_14"
+   },
+   "text": "These levels?",
+   "start": 90.625,
+   "end": 92.565
+  },
+  {
+   "n": 15,
+   "who": "jasper",
+   "where": "body",
+   "mood": "wry",
+   "ids": {
+    "jasper": "j78_15"
+   },
+   "text": "Never you mind that! But I know a trick. See, I can talk to you...",
+   "start": 92.865,
+   "end": 99.175
+  },
+  {
+   "n": 16,
+   "who": "jasper",
+   "where": "panel",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j78_16"
+   },
+   "text": "...like THIS!",
+   "start": 101.875,
+   "end": 103.52
+  },
+  {
+   "n": 17,
+   "who": "hero",
+   "where": "body",
+   "mood": "shocked",
+   "ids": {
+    "f": "j78hf_17",
+    "m": "j78hm_17"
+   },
+   "text": "Jasper? Where are you?",
+   "start": 104.82,
+   "end": 107.22
+  },
+  {
+   "n": 18,
+   "who": "jasper",
+   "where": "panel",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j78_18"
+   },
+   "text": "Right down here, of course! No climbing, no running, and not a single step for these poor old knees.",
+   "start": 107.52,
+   "end": 117.018
+  },
+  {
+   "n": 19,
+   "who": "hero",
+   "where": "body",
+   "mood": "shocked",
+   "ids": {
+    "f": "j78hf_19",
+    "m": "j78hm_19"
+   },
+   "text": "How are you doing that?",
+   "start": 117.318,
+   "end": 119.078
+  },
+  {
+   "n": 20,
+   "who": "jasper",
+   "where": "panel",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j78_20"
+   },
+   "text": "Oh, an old trick. I'll pop in if you need a hint, or if I happen to have something useful to say. Which is often!",
+   "start": 119.378,
+   "end": 127.69
+  },
+  {
+   "n": 21,
+   "who": "hero",
+   "where": "body",
+   "mood": "determined",
+   "ids": {
+    "f": "j78hf_21",
+    "m": "j78hm_21"
+   },
+   "text": "And what about the giant's\u2014",
+   "start": 127.99,
+   "end": 130.23
+  },
+  {
+   "n": 22,
+   "who": "jasper",
+   "where": "panel",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j78_22"
+   },
+   "text": "Right! Onward to Fossil Falls! You'll want to start looking for Katrina. Off you go!",
+   "start": 129.93,
+   "end": 136.67
+  },
+  {
+   "n": 23,
+   "who": "hero",
+   "where": "body",
+   "mood": "wry",
+   "ids": {
+    "f": "j78hf_23",
+    "m": "j78hm_23"
+   },
+   "text": "...He really doesn't like questions, does he?",
+   "start": 138.67,
+   "end": 141.23
+  }
+ ]
+}

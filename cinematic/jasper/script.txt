@@ -1,0 +1,122 @@
+[Title] ANATOMY KONG
+[Subtitle] THE LOST ANATOMY  |  COMPLETE TUTORIAL CUTSCENE & GAMEPLAY SCRIPT
+[ProductionNote] CHAPTER 0  ·  A HELPING HAND
+[ProductionNote] Jasper introduction • movement and jumping • Atlas page collection • anatomy puzzle • danger • Fossil Fails reveal • remote animated portrait
+[ProductionNote] Narrative continuity: Begins directly after Dr Dissection disappears through his purple portal in the finished introduction. Jasper is secretly Rad-Lad, but neither the radiographer nor the player is told. One muffled mug gag only.
+[Heading1] Scene 1 — The stranger with a walking stick
+[ProductionNote] Cinematic | Approx. 70–90 seconds | Location: Vault exit / path to Fossil Fails
+[StageDirection] FADE IN from the introduction cutscene. The purple portal is gone. The radiographer stands among drifting dust and the last faint magical sparks. A single Atlas page flutters down. The radiographer catches it, glances at the empty sky, then sighs.
+[Dialogue] RADIOGRAPHER :: Well... this is going to be a very long shift.
+[StageDirection] TAP. TAP. TAP. An old wooden walking stick can be heard approaching. The camera pans toward a winding path. JASPER, white-haired, smiling, spectacles perched on his nose, shuffles into view. He carries his walking stick and a small mug attached to his belt.
+[Dialogue] JASPER ::   [muttering, catching his breath]Oh, good heavens... These pixels don’t move as well as they used to!
+[Dialogue] RADIOGRAPHER :: Your... pixels?
+[Dialogue] JASPER :: Hmm? Oh! Did I say pixels? I meant joints! These joints don’t move as well as they used to. Terrible things, joints.
+[StageDirection] Jasper stretches his back, gives an exaggerated little groan, then straightens with surprising cheer.
+[Dialogue] JASPER :: Anyway! Jasper’s the name. A pleasure to make your acquaintance! And you must be the radiographer.
+[Dialogue] RADIOGRAPHER :: How did you know that?
+[Dialogue] JASPER :: Scrubs, an anatomical page, and the look of someone who’s just been handed far more work than they’re paid for. Elementary, really.
+[StageDirection] Jasper peers at the page in the radiographer’s hand.
+[Dialogue] JASPER :: Oh dear. Let me guess: tall fellow, glasses, laboratory coat, and a rather unhealthy love of hearing himself talk?
+[Dialogue] RADIOGRAPHER :: Dr Dissection. You know him?
+[Dialogue] JASPER :: Oh, I know of him. Charming manners... right up until he ruins your day.
+[Dialogue] RADIOGRAPHER :: He scattered the Atlas pages everywhere. I have to get them back.
+[Dialogue] JASPER :: Then an old fellow might be able to lend a hand. Come along! Let’s get you moving.
+[StageDirection] CAMERA TRANSITION: Pull back to standard side-on 2.5D gameplay view. Jasper takes up position just ahead of the player.
+[UICue] ON-SCREEN TITLE: CHAPTER 0 — A HELPING HAND
+[Heading1] Scene 2 — Finding your feet
+[ProductionNote] Playable tutorial | Objective: MOVE
+[UICue] CONTROL PROMPT: MOVE — Show current keyboard/controller mapping, not hard-coded keys.
+[Dialogue] JASPER :: First things first! Let’s see if you can find your feet. Come over here, would you?
+[StageDirection] The player moves along a safe, level path toward Jasper. Jasper follows their motion with his head.
+[Dialogue] JASPER ::   [on reaching him]There we are! Much better than my first attempt this morning. Took me three tries just to get out of bed!
+[Dialogue] JASPER ::   [optional if player walks away]Ah, off exploring already? Sensible! Though I’m rather more over here.
+[Heading1] Scene 3 — The fallen tree
+[ProductionNote] Playable tutorial | Objective: JUMP
+[StageDirection] A fallen tree blocks the main path. A short, less obvious route curves behind it, accessible to Jasper.
+[Dialogue] JASPER :: Ah, a fallen tree. Nature’s way of saying, “Not today.”
+[Dialogue] JASPER :: Now, if I were forty years younger, I’d leap right over that. But you look suitably spring-loaded. Go on!
+[UICue] CONTROL PROMPT: JUMP — Jump over the fallen tree.
+[StageDirection] Player jumps. Jasper calmly emerges from the shorter side path and is somehow already on the other side.
+[Dialogue] JASPER :: Wonderful! Excellent clearance. Your knees will thank you later.
+[Dialogue] RADIOGRAPHER :: Hang on. Why didn’t I just go around it?
+[Dialogue] JASPER ::   [glances briefly at camera]Because then you wouldn’t have learned to jump, would you?
+[Dialogue] RADIOGRAPHER :: ...Right.
+[Heading1] Scene 4 — The first missing page
+[ProductionNote] Playable tutorial | Objective: COLLECT
+[StageDirection] A loose Atlas page hovers above a low stone pedestal, glowing faintly gold. A page icon pulses once to draw attention.
+[Dialogue] JASPER :: Oho! What’s that? Looks suspiciously like something you’ve misplaced.
+[Dialogue] RADIOGRAPHER :: One of the Atlas pages!
+[Dialogue] JASPER :: Go on, then. Best pick it up before it develops a mind of its own.
+[UICue] OBJECTIVE: Collect the Atlas page. PAGE COLLECTED: Skeletal Anatomy — 1.
+[StageDirection] Page folds into a small swirl of light and is added to the player’s inventory. An unobtrusive collection sound plays.
+[Dialogue] JASPER :: Splendid! One down, and... well, let’s not dwell on how many are left.
+[Dialogue] RADIOGRAPHER :: How many are left?
+[Dialogue] JASPER :: Enough to keep you occupied. Possibly until retirement.
+[Heading1] Scene 5 — A little anatomy goes a long way
+[ProductionNote] Playable tutorial | Objective: ANSWER A QUESTION
+[StageDirection] The path ends at a stone door bearing a carved anatomical diagram. Four small symbols glow around its centre.
+[Dialogue] JASPER :: Now then. Anatomia has a rather unusual way of opening doors. A bit of anatomical knowledge goes a long way around here.
+[Dialogue] RADIOGRAPHER :: A quiz? On a door?
+[Dialogue] JASPER :: Cheaper than hiring a locksmith, I suppose.
+[UICue] SAMPLE QUESTION: Which bone is commonly called the collarbone?
+[UICue] CHOICES: A Scapula  |  B Clavicle [CORRECT]  |  C Sternum  |  D Humerus
+[Dialogue] JASPER ::   [optional incorrect response]Have another look. No need to rush.
+[StageDirection] On correct answer, the door’s symbols illuminate and stone segments withdraw.
+[Dialogue] JASPER :: Ha! Knew you were the right person for this. Remember, a good radiographer doesn’t just recognise a picture. They understand what they’re looking at.
+[Heading1] Scene 6 — Watch your step
+[ProductionNote] Playable tutorial | Objective: AVOID A HAZARD
+[StageDirection] In the next clearing, a comic-looking animated skeleton patrols a small section of the path. It is non-graphic and clearly telegraphs its motion.
+[Dialogue] RADIOGRAPHER :: Is that skeleton... walking?
+[Dialogue] JASPER :: Excellent observation! I can see those years of training have served you well.
+[Dialogue] RADIOGRAPHER :: That’s not what I meant.
+[Dialogue] JASPER :: Best avoid its path, then. I’d hate for us to start the adventure with an unnecessary fracture.
+[UICue] OBJECTIVE: Time your movement or jump over the skeleton’s patrol.
+[Dialogue] JASPER ::   [optional if player takes damage]Oof! Let’s try keeping the bones on the *inside*, shall we?
+[Dialogue] JASPER ::   [on success]Very good! Sometimes the wisest tactic is simply not being where the trouble is.
+[Heading1] Scene 7 — The giant of Fossil Fails
+[ProductionNote] Cinematic | Approx. 60–75 seconds | Tutorial overlook
+[StageDirection] The path opens onto a grassy ridge. Camera sweeps across Fossil Fails: colossal ribs curving out of the hills, a valley lined with vertebrae and the immense skull in the distance. Jasper looks out with fond recognition. He unhooks his mug.
+[Dialogue] JASPER :: Ahhh, Fossil Fails! Magnificent, isn’t it? Would you believe this island grew around the remains of a single individual?
+[Dialogue] RADIOGRAPHER :: Wait. That was actually a person?
+[Dialogue] JASPER :: Oh, indeed. Quite a remarkable fellow. Shoes must have been a nightmare.
+[Dialogue] RADIOGRAPHER :: Did the giant have a name?
+[Dialogue] JASPER :: A name? Certainly! His name was—
+[StageDirection] SINGLE MUG GAG: Exactly as he reaches the name, Jasper takes a leisurely sip. The actual name is completely unintelligible behind the mug. Do NOT record or subtitle the real name. Play a deliberately muffled “mmph-rmmph-mmph” sound. He lowers the mug as if nothing happened.
+[Dialogue] JASPER :: —and quite the fascinating history he had, too!
+[Dialogue] RADIOGRAPHER :: Sorry, what was his—
+[Dialogue] JASPER ::   [brightly interrupts]BUT! Enough ancient history for one day!
+[StageDirection] Jasper decisively points down the path with his walking stick before the radiographer can ask a follow-up.
+[Dialogue] JASPER :: There’s a whole island waiting for you, pages to recover, and a woman named Katrina Stone who knows this place better than anyone.
+[Dialogue] RADIOGRAPHER :: Hang on, I—
+[Dialogue] JASPER :: Stubborn as a rock, that one! Mind your manners, keep your eyes open, and whatever you do, don’t go poking about in places marked “danger.” Usually a clue, that.
+[StageDirection] The radiographer starts to speak again; Jasper quickly pivots to his next topic. No second drinking gag, no other interruption to the giant’s name.
+[Heading1] Scene 8 — Jasper’s little trick
+[ProductionNote] Cinematic with UI reveal | Approx. 70–90 seconds | Final tutorial beat
+[Dialogue] JASPER :: Well now, I reckon you’re ready to head off on your own.
+[Dialogue] RADIOGRAPHER :: You’re not coming with me?
+[Dialogue] JASPER :: Oh, I’d go with ya, but I can’t move around these levels as well as I used to.
+[Dialogue] RADIOGRAPHER :: These levels?
+[Dialogue] JASPER :: Never you mind that! But I know a trick. See, I can talk to you...
+[StageDirection] Jasper taps the end of his walking stick against the ground. A small golden spark rings out. His physical figure freezes in a cheerful pose for just a moment as the camera remains on the radiographer.
+[UICue] UI ANIMATION: A dialogue panel slides UP from the bottom edge of the screen. Jasper’s animated 3D head-and-shoulders portrait appears on the LEFT. The portrait is fully voiced and mouth-synced; it blinks, raises its brows and speaks in sync with the audio. Do not show a static portrait.
+[Dialogue] JASPER — IN PORTRAIT ::   [delighted, portrait leans toward viewer]...like THIS!
+[StageDirection] The radiographer looks at the UI’s apparent position, then around the world, puzzled. Jasper’s physical character no longer needs to walk after this moment.
+[Dialogue] RADIOGRAPHER :: Jasper? Where are you?
+[Dialogue] JASPER — IN PORTRAIT :: Right down here, of course! No climbing, no running, and not a single step for these poor old knees.
+[Dialogue] RADIOGRAPHER :: How are you doing that?
+[Dialogue] JASPER — IN PORTRAIT :: Oh, an old trick. I’ll pop in if you need a hint, or if I happen to have something useful to say. Which is often!
+[Dialogue] RADIOGRAPHER :: And what about the giant’s—
+[Dialogue] JASPER — IN PORTRAIT :: Right! Onward to Fossil Fails! You’ll want to start looking for Katrina. Off you go!
+[StageDirection] Jasper’s portrait glances at the camera, winks, and the dialogue panel slides neatly downward out of view.
+[Dialogue] RADIOGRAPHER ::   [quietly]...He really doesn’t like questions, does he?
+[UICue] UI TITLE: TUTORIAL COMPLETE
+[UICue] UI TITLE: WORLD 1 — FOSSIL FAILS UNLOCKED
+[StageDirection] The player regains control, facing the main path into World 1. Ambient music rises. END SCENE.
+[Heading1] Implementation notes — dialogue & animation
+[ProductionNote] For Unity Timeline, UI, and ElevenLabs production
+[ProductionNote] Voice: Jasper — The Country Craftsman (current preferred ElevenLabs voice). Female radiographer — Amelia; male radiographer — Johnny Kid. All protagonist dialogue should be recorded in both variants; swap the selected voice without rewriting the scene.
+[ProductionNote] Playback split: Scenes 1, 7 and 8 are skippable cinematics; Scenes 2–6 are playable with short contextual spoken lines. On repeated failed attempts, suppress repeated voiced hints or apply a cooldown.
+[ProductionNote] UI portrait: 3D Jasper head and shoulders displayed via a dedicated camera to Render Texture in a bottom dialogue panel. Mouth blend shapes/audio lip-sync; blink, brow, chuckle and wink expressions. Portrait can animate while gameplay continues for ordinary hints.
+[ProductionNote] The mug joke occurs exactly once. Never reveal the giant’s name in captions, audio filenames shown to players or an accessible dialogue log; use “[speech muffled by drinking]” instead. Jasper immediately redirects the conversation.
+[ProductionNote] Fourth-wall beats: “pixels,” “levels,” and the bottom-screen reveal are intentional. Jasper is secretly Rad-Lad, but this remains subtext; avoid showing explicit identity emblems or explanatory dialogue in this tutorial.
+[ProductionNote] Suggested later reuse: on entering a new region, on discovering a hidden area, before an unfamiliar mechanic, and when the player requests a hint. Avoid intrusive or excessive interruptions.

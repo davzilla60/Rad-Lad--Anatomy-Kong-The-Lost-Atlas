@@ -77,6 +77,7 @@ WALKS = {
 ACTS = {'doc': [(105.4, 107.2, 'Laughing', 3.2)], 'hero': [(119.0, 121.5, 'Surprised', 0.0)]}
 # the idle leans the spine back a little: tip the head forward to keep the eyeline level
 HEAD_FIX = {'doc': 4.2, 'f': 2.5, 'm': 4.7}
+BLINK_SEED = {'doc': 1, 'hero': 2}
 def load_clips():
     for f in glob.glob(os.path.join(HERE, '..', 'mixamo', '*.fbx')):
         c = mixamo_clip.Clip(f)
@@ -134,6 +135,8 @@ def mixamo_layers(ch, values, t):
             def walk_w(n, env=env, parts=parts):
                 if parts == 'legs' and (is_arm(n) or 'Spine' in n):
                     return 0.0
+                if parts == 'not_right' and is_arm(n) and side(n) == 'R':      # that hand holds a cane
+                    return 0.0
                 if book and is_arm(n) and side(n) == C.G:
                     return 0.0
                 return env
@@ -169,7 +172,7 @@ def pose(ch, values):
     if MIXAMO and not ch.get('small'):
         values = dict(values)
         x, y, z = values.get('head', (0, 0, 0))
-        values['head'] = (x + HEAD_FIX['doc' if ch['who'] == 'doc' else WHO], y, z)
+        values['head'] = (x + HEAD_FIX.get(ch['who'], HEAD_FIX[WHO]), y, z)
         mixamo_clip.pose_layered(ch['rig'], values, mixamo_layers(ch, values, t))
     else:
         ch['rig'].pose(values, keep_on_floor=not ch.get('small'))
@@ -276,7 +279,7 @@ def face(ch, who, t, expr):
     o, wd = faces.speech(WHO, who, tn)
     if expr == 'shouting':
         o = min(1.0, o * 1.3)
-    fc.set(open_=o, wide=wd, jaw=o * .9, blink=faces.blink_at(1 if who == 'doc' else 2, tn), mood=mood)
+    fc.set(open_=o, wide=wd, jaw=o * .9, blink=faces.blink_at(BLINK_SEED.get(who, 2), tn), mood=mood)
 
 
 # ------------------------------------------------------------------ fingers
@@ -981,4 +984,5 @@ def main():
                 print(f'FRAME {f}', flush=True)
 
 
-main()
+if __name__ == '__main__':
+    main()

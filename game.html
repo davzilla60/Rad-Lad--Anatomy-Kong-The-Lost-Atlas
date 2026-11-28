@@ -60,6 +60,16 @@ html,body{background:#0d0a14;height:100%}
   background:var(--panel);border:2px solid var(--frame);border-radius:calc(var(--u)*2);color:var(--gold);
   font-family:var(--pix);font-weight:600;font-size:max(12px,calc(var(--u)*6));white-space:nowrap;display:none;z-index:5;pointer-events:none}
 #ak .hint.on{display:block;animation:ak-pulse 2s ease-in-out infinite}
+/* tutorial control prompt: the action and the keys/buttons that do it, for whatever was used last */
+#ak .prompt{position:absolute;left:50%;top:calc(var(--u)*5);transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--u)*2.5);
+  padding:calc(var(--u)*2) calc(var(--u)*5);background:var(--panel);border:2px solid var(--gold);border-radius:calc(var(--u)*2.5);
+  font-family:var(--pix);color:var(--ink);white-space:nowrap;z-index:6;pointer-events:none;box-shadow:0 calc(var(--u)*1) 0 #2a1404}
+#ak .prompt.on{display:flex;animation:ak-pop .4s cubic-bezier(.34,1.5,.64,1)}
+#ak .prompt b{color:var(--gold);font-weight:700;font-size:max(13px,calc(var(--u)*6.6));letter-spacing:1px}
+#ak .prompt small{font-size:max(11px,calc(var(--u)*5.2));opacity:.9}
+#ak .prompt kbd{display:inline-block;min-width:1.6em;text-align:center;padding:0 .35em;border-radius:4px;background:#f3e2b3;color:#2a1404;
+  font:700 max(11px,calc(var(--u)*5.4)) var(--pix);box-shadow:0 2px 0 #8a6420}
+#ak .prompt i{font-style:normal;opacity:.7;font-size:max(10px,calc(var(--u)*4.6))}
 @keyframes ak-pulse{50%{opacity:.65}}
 
 #ak .banner{position:absolute;left:0;right:0;top:22%;text-align:center;display:none;z-index:15;pointer-events:none;font-family:var(--pix)}
@@ -81,6 +91,7 @@ html,body{background:#0d0a14;height:100%}
 #ak .sub b{display:block;font-weight:700;font-size:max(11px,calc(var(--u)*5.4));letter-spacing:1px;text-shadow:0 1px 0 #000}
 #ak .sub span{font-size:max(14px,calc(var(--u)*7.6));color:#fff;text-shadow:0 2px 0 #000,0 0 8px #000}
 #ak .sub.cap span{color:var(--gold);font-weight:700}
+#ak .sub.top{bottom:auto;top:calc(var(--u)*3);right:20%}     /* while a film shows its own dialogue panel at the bottom */
 #ak .cinevid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;background:#000;display:none;z-index:4}
 #ak .cinevid.on{display:block}
 #ak .cinetitle{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:5;background:#000;font-family:var(--pix);text-align:center;opacity:0;transition:opacity .8s}
@@ -95,6 +106,13 @@ html,body{background:#0d0a14;height:100%}
 #ak #dlgText{min-height:2.7em;white-space:pre-wrap;font-size:max(14px,calc(var(--u)*7.4));line-height:1.3}
 #ak .dlg-more{position:absolute;right:calc(var(--u)*5);bottom:calc(var(--u)*3);color:var(--gold);font-size:max(10px,calc(var(--u)*5));display:none;animation:ak-bob .6s steps(2) infinite}
 #ak .dlg.done .dlg-more{display:block}
+/* a spoken line during play: smaller, below the characters' feet, and it doesn't take the controls */
+#ak .dlg.bark{bottom:calc(var(--u)*2.5);padding:calc(var(--u)*2.2) calc(var(--u)*3.5);gap:calc(var(--u)*3.5);align-items:center;cursor:default;pointer-events:none;
+  left:calc(var(--u)*10);right:calc(var(--u)*10);animation:ak-up .3s ease-out}
+#ak .dlg.bark #dlgPort{width:calc(var(--u)*24);height:calc(var(--u)*24)}
+#ak .dlg.bark #dlgName{margin-bottom:calc(var(--u)*1);font-size:max(11px,calc(var(--u)*5.2))}
+#ak .dlg.bark #dlgText{min-height:0;font-size:max(12px,calc(var(--u)*6));line-height:1.25}
+@keyframes ak-up{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
 @keyframes ak-bob{50%{transform:translateY(3px)}}
 
 /* cards: quiz + level end */
@@ -235,6 +253,7 @@ html,body{background:#0d0a14;height:100%}
     <div class="stage" id="stage">
       <canvas id="cv" width="1152" height="672" role="img" aria-label="Game view: a jungle island of bones"></canvas>
       <div class="hint" id="hint"></div>
+      <div class="prompt" id="prompt" role="status"></div>
       <div class="banner" id="banner"><b id="bannerT"></b><small id="bannerS"></small></div>
 
       <div class="dlg" id="dlg" role="dialog" aria-live="polite">
@@ -265,7 +284,7 @@ html,body{background:#0d0a14;height:100%}
         <div class="sub" id="eSub"></div>
         <div class="stats" id="eStats"></div>
         <div class="emarks" id="eMarks"></div>
-        <p class="next">More of Bone Island is still being charted. Level 2 is coming soon.</p>
+        <p class="next">More of Fossil Falls is still being charted. Level 2 is coming soon.</p>
         <div class="row"><button class="btn" id="eTitle">Title screen</button><button class="btn pri" id="eAgain">Play again &#9654;</button></div>
       </div></div>
 
@@ -273,7 +292,7 @@ html,body{background:#0d0a14;height:100%}
         <div class="t-kick">RAD-LAD PRESENTS</div>
         <h1>ANATOMY<br>KONG</h1>
         <div class="t-sub">THE LOST ATLAS</div>
-        <div class="t-world">WORLD 1 &middot; BONE ISLAND</div>
+        <div class="t-world">WORLD 1 &middot; FOSSIL FALLS</div>
         <div class="t-pick" role="group" aria-label="Choose your radiographer"><span>Play as</span><button class="btn" id="pickF" aria-pressed="true">Female radiographer</button><button class="btn" id="pickM" aria-pressed="false">Male radiographer</button></div>
         <div class="t-btns"><button class="btn pri" id="tStart" disabled>Loading&hellip;</button></div>
         <p class="t-keys" id="tKeys"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> run &middot; <kbd>Z</kbd>/<kbd>Space</kbd> jump &middot; <kbd>X</kbd>/<kbd>Shift</kbd> roll<br><kbd>&uarr;</kbd> <kbd>&darr;</kbd> climb vines &middot; <kbd>&uarr;</kbd> read a plinth<br>Bump into an enemy and it quizzes you: answer right to defeat it.</p>
@@ -311,6 +330,9 @@ html,body{background:#0d0a14;height:100%}
 "use strict";
 var ASSETS = /*__ASSETS__*/{};
 var CINE_TIMING = /*__CINE_TIMING__*/null;
+var TUT1_TIMING = /*__TUT1_TIMING__*/null;     // tutorial Scene 1 (Jasper), cinematic/anim/timing_j1.json
+var TUT78_TIMING = /*__TUT78_TIMING__*/null;   // tutorial Scenes 7-8 (the overlook), cinematic/anim/timing_j78.json
+var TUT_VOICE = /*__TUT_VOICE__*/null;         // tutorial lines: where each sits in assets/audio/tut_voice_<g>.mp3 (cinematic/voice/tut_pack.py)
 
 // The world runs in 16 px tiles on a 384x224 view; everything is drawn at RS x that
 // resolution, so art can carry half-pixel detail like the concept sprites.
@@ -384,7 +406,8 @@ var SFX = {
       case "burst":  this.noise(.7, .5); T(200, 1600, .45, "sine", .07); [784, 988, 1175, 1568].forEach(function(f, i){ T(f, f, .3, "square", .035, .1 + i * .06); }); break;
       case "portal": T(70, 260, 1.5, "sawtooth", .03); T(110, 420, 1.5, "sine", .05); break;
       case "implode":T(1000, 50, .65, "sine", .09); this.noise(.45, .45, .5); break;
-      case "step":   this.noise(.05, .32); T(150, 90, .05, "triangle", .06); break;
+      case "step":   this.noise(.04, .14); break;     // a soft scuff: no pitched tone (it read as a grunt under speech)
+      case "tap":    T(820, 520, .05, "triangle", .09); T(1640, 1100, .03, "sine", .03); this.noise(.025, .18); break;   // a walking stick on stone
       case "dust":   this.noise(.3, .1); this.noise(.2, .08, .25); break;
       case "flutter":[0, .08, .16, .3, .38].forEach(function(d){ SFX.noise(.04, .14, d); }); break;
       case "whoosh": T(300, 900, .18, "sine", .025); break;
@@ -407,6 +430,37 @@ var MUS = { n:null,
       var os = a.createOscillator(), gg = a.createGain(); os.type = o[1]; os.frequency.value = o[0]; gg.gain.value = o[2]; os.connect(gg); gg.connect(f); os.start(t); return os; });
     var lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = .07; lg.gain.value = 170; lfo.connect(lg); lg.connect(f.frequency); lfo.start(t); oscs.push(lfo);
     this.n = { out:out, oscs:oscs };
+  },
+  // the tutorial's music (assets/audio/tut_music.mp3, a seamless loop): quiet, and quieter still under speech
+  LEVEL:.25, buf:null, src:null, g:null, want:false, loading:false,
+  track: function(on){
+    var a = SFX.ctx, m = this;
+    if (!on){ m.want = false;
+      if (m.src){ var s = m.src, g = m.g, t0 = a.currentTime; m.src = m.g = null;
+        g.gain.cancelScheduledValues(t0); g.gain.setValueAtTime(Math.max(.0001, g.gain.value), t0);
+        g.gain.exponentialRampToValueAtTime(.0001, t0 + 1.5); s.stop(t0 + 1.6); }
+      return; }
+    m.want = true;
+    if (m.src || !SFX.on || !SFX.ensure() || !ASSETS.tut_music) return;
+    a = SFX.ctx;
+    if (!m.buf){
+      if (!m.loading && window.fetch){ m.loading = true;
+        fetch(ASSETS.tut_music).then(function(r){ return r.arrayBuffer(); })
+          .then(function(b){ return new Promise(function(ok, no){ a.decodeAudioData(b, ok, no); }); })
+          .then(function(buf){ m.buf = buf; m.loading = false; if (m.want) m.track(true); })
+          .catch(function(){ m.loading = false; }); }
+      return; }
+    var src = a.createBufferSource(), g = a.createGain(), t = a.currentTime;
+    src.buffer = m.buf; src.loop = true;                 // skip any encoder padding at the ends
+    src.loopStart = .025; src.loopEnd = m.buf.duration - .025;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(S.bark ? m.LEVEL * .5 : m.LEVEL, t + 2.5);
+    src.connect(g); g.connect(a.destination); src.start(t, .025);
+    m.src = src; m.g = g;
+  },
+  duck: function(on){
+    if (!this.g) return; var a = SFX.ctx, t = a.currentTime, g = this.g.gain;
+    g.cancelScheduledValues(t); g.setValueAtTime(Math.max(.0001, g.value), t);
+    g.linearRampToValueAtTime(on ? this.LEVEL * .5 : this.LEVEL, t + (on ? .25 : .8));
   },
   flourish: function(){
     if (!SFX.on || !SFX.ensure()) return; var T = SFX.tone.bind(SFX);
@@ -486,6 +540,34 @@ function crabSpr(f){
     var cy = f ? 3 : 4.5;
     ell(x, 2, cy, 2.4, 2, lin(x, 0, cy - 2, 0, cy + 2, [[0, "#ffa070"], [1, "#c04a20"]])); ell(x, 18, cy, 2.4, 2, lin(x, 0, cy - 2, 0, cy + 2, [[0, "#ffa070"], [1, "#c04a20"]]));
     x.fillStyle = "#3a1a10"; x.fillRect(.5, cy - .3, 2, .6); x.fillRect(17.5, cy - .3, 2, .6);
+  });
+}
+// the tutorial's walking skeleton: comic, harmless-looking, with a big telegraphing stride (4 frames)
+function skelSpr(f){
+  var ph = f * Math.PI / 2, sw = Math.sin(ph), lift = Math.max(0, Math.cos(ph));
+  return paint(20, 30, function(x){
+    var b = BONE, bw = 1.7, hipY = 18, hx = 10;
+    function limb(pts, w){ strokeP(x, pts, BONED, (w || bw) + .6); strokeP(x, pts, b, w || bw); }
+    // back leg and arm first, darker
+    limb([[hx - .5, hipY], [hx - 1 - sw * 3.5, hipY + 5.5], [hx - 1 - sw * 4.5, 28.5]], 1.5);
+    limb([[hx + 1, 9.5], [hx + 1 + sw * 3, 13.5], [hx + 2 + sw * 4.5, 16.5]], 1.3);
+    // spine, ribs, pelvis
+    strokeP(x, [[hx, 9], [hx + .6, 13], [hx, hipY]], b, 1.6);
+    for (var i = 0; i < 4; i++){ x.beginPath(); x.ellipse(hx + .6, 10.6 + i * 1.7, 3.6 - i * .3, 1.1, 0, Math.PI * .15, Math.PI * 1.15); x.strokeStyle = b; x.lineWidth = .9; x.stroke(); }
+    ell(x, hx, hipY, 3.4, 1.8, b); ell(x, hx - 1, hipY + .2, 1, .7, BONED);
+    // front leg (lifts as it swings) and front arm
+    limb([[hx + .5, hipY], [hx + 1 + sw * 3.5, hipY + 5 - lift * 1.5], [hx + 1.5 + sw * 4.5, 28.5 - lift * 2]], 1.7);
+    ell(x, hx + 3 + sw * 4.5, 28.6 - lift * 2, 2.2, .9, b);
+    ell(x, hx + sw * -4.5 + 1, 28.8, 2, .8, BONED);
+    limb([[hx + .5, 9.5], [hx - sw * 3, 13.5], [hx - .5 - sw * 4.5, 16.8]], 1.5);
+    // a big goofy skull, leaning forward, jaw flapping
+    var jaw = f % 2 ? 1.2 : .3;
+    ell(x, hx + 2.5, 4.6, 5, 4.5, lin(x, 0, 0, 0, 9, [[0, BONEL], [.6, b], [1, BONED]]));
+    x.fillStyle = b; x.fillRect(hx + 1, 6.5 + jaw, 6, 2); ell(x, hx + 4, 8.6 + jaw, 3, 1.1, b);
+    ell(x, hx + 3.2, 4.4, 1.5, 1.7, "#2a2018"); ell(x, hx + 6.2, 4.6, 1.1, 1.5, "#2a2018");
+    ell(x, hx + 3.5, 4, .5, .5, "#ffe08a"); ell(x, hx + 6.3, 4.2, .4, .4, "#ffe08a");
+    poly(x, [[hx + 5.2, 6], [hx + 4.6, 7.2], [hx + 5.8, 7.2]], "#2a2018");
+    x.fillStyle = "#2a2018"; for (i = 0; i < 4; i++) x.fillRect(hx + 2.4 + i * 1.3, 7.4 + jaw * .5, .5, 1);
   });
 }
 function batSpr(f){
@@ -736,15 +818,26 @@ async function buildSprites(){
   SPR.crab = [crabSpr(0), crabSpr(1)]; SPR.bat = [batSpr(0), batSpr(1)]; SPR.spiky = [spikySpr(0), spikySpr(1)];
   SPR.token = tokenSpr(); SPR.page = pageSpr(); SPR.lbOff = lightboxSpr(false); SPR.lbOn = lightboxSpr(true); SPR.plinth = plinthSpr(); SPR.plank = plankSpr();
   SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect();
+  SPR.skel = [0, 1, 2, 3].map(skelSpr);
+  // Jasper, rendered from his 3D model (cinematic/anim/jasper_sprites.py); a stand-in if the art is missing
+  SPR.jas = { walk:[], idle:[] };
+  if (ASSETS.jas_idle0){
+    for (var i = 0; i < 6; i++) SPR.jas.walk.push(await loadImg(ASSETS["jas_walk" + i]));
+    for (i = 0; i < 2; i++) SPR.jas.idle.push(await loadImg(ASSETS["jas_idle" + i]));
+  } else { SPR.jas.idle = [SPR.doc.stand, SPR.doc.stand]; SPR.jas.walk = SPR.doc.walk.concat(SPR.doc.walk, SPR.doc.walk); }
 }
 
 /* ======================================================================
-   LEVEL: World 1 Bone Island, Level 1 "Welcome to the Jungle"
+   LEVEL: World 1 Fossil Falls, Level 1 "Welcome to the Jungle"
    tiles: 0 air, 1 ground, 2 one-way log, 3 vine, 5 bone bridge (solid once rebuilt)
    ====================================================================== */
-var LV = { cols:172, rows:14, g:null, ents:[], name:"Welcome to the Jungle", world:"Bone Island" };
+var LV = { id:"1-1", cols:172, rows:14, g:null, ents:[], name:"Welcome to the Jungle", world:"Fossil Falls", pageTotal:2 };
 function lvSet(x, y, v){ if (x >= 0 && x < LV.cols && y >= 0 && y < LV.rows) LV.g[y * LV.cols + x] = v; }
-function buildLevel(){
+function lvEnt(kind, tx, ty, o){ var e = { kind:kind, x:tx * T + 8, y:ty * T + 16, alive:true, home:tx * T + 8, dir:-1, t:Math.random() * 6 }; for (var k in o || {}) e[k] = o[k]; LV.ents.push(e); return e; }
+function buildLevel(id){
+  id = id || "1-1";
+  if (id === "tut"){ buildTut(); return; }
+  LV.id = "1-1"; LV.cols = 172; LV.name = "Welcome to the Jungle"; LV.pageTotal = 2;
   LV.g = new Uint8Array(LV.cols * LV.rows); LV.ents = [];
   function G(x0, x1, h){ for (var x = x0; x <= x1; x++) for (var y = 14 - h; y < 14; y++) lvSet(x, y, 1); }
   function plat(x, y, n){ for (var i = 0; i < n; i++) lvSet(x + i, y, 2); }
@@ -784,14 +877,32 @@ function buildLevel(){
   LV.exitX = 165 * T + 8; LV.start = { x:3 * T, y:11 * T };
   LV.totalTok = LV.ents.filter(function(e){ return e.kind === "tok"; }).length;
 }
+/* ----------------------------------------------------------------------
+   TUTORIAL "A Helping Hand" (Jasper script, Scenes 2-6): the path from the
+   anatomy vault's door to the ridge above Fossil Falls.
+   tiles: 6 the carved stone door (solid until it is answered), 7 the fallen tree
+   ---------------------------------------------------------------------- */
+var TUTX = { jas0:12, tree:24, page:36, door:46, skel0:58, skel1:67, end:84 };
+function buildTut(){
+  LV.id = "tut"; LV.cols = 96; LV.name = "A Helping Hand"; LV.pageTotal = 1;
+  LV.g = new Uint8Array(LV.cols * LV.rows); LV.ents = []; LV.bx0 = 0; LV.bn = 0;
+  for (var x = 0; x < LV.cols; x++) for (var y = 11; y < 14; y++) lvSet(x, y, 1);
+  for (x = TUTX.tree; x <= TUTX.tree + 1; x++) for (y = 9; y <= 10; y++) lvSet(x, y, 7);   // the trunk, end-on
+  for (x = TUTX.door; x <= TUTX.door + 1; x++) for (y = 4; y <= 10; y++) lvSet(x, y, 6);   // the door slab
+  lvEnt("page", TUTX.page, 9, { id:"t1", y:9 * T + 13, wait:true });
+  lvEnt("door", TUTX.door, 10, { x:(TUTX.door + 1) * T });
+  lvEnt("skel", (TUTX.skel0 + TUTX.skel1) / 2, 10, { x0:TUTX.skel0 * T, x1:TUTX.skel1 * T, dir:1 });
+  LV.exitX = 1e9; LV.start = { x:3 * T + 4, y:11 * T }; LV.totalTok = 0;
+}
 function tileAt(tx, ty){
   if (tx < 0 || tx >= LV.cols) return 1;
   if (ty < 0 || ty >= LV.rows) return 0;
   var v = LV.g[ty * LV.cols + tx];
   if (v === 5) return tx - LV.bx0 < S.bridgeN ? 5 : 0;
+  if (v === 6) return S.doorK >= .999 ? 0 : 6;
   return v;
 }
-function solidAt(tx, ty){ return tileAt(tx, ty) === 1; }
+function solidAt(tx, ty){ var v = tileAt(tx, ty); return v === 1 || v === 6 || v === 7; }
 function topAt(tx, ty){ var v = tileAt(tx, ty); return v === 2 || v === 5; }
 
 /* ======================================================================
@@ -924,11 +1035,12 @@ function buildLevelArt(){
   x.scale(RS, RS); x.lineCap = "round"; x.lineJoin = "round";
   function P(px, py, w, h, col){ x.fillStyle = col; x.fillRect(px, py, w, h); }
   var depthCol = [["#9a6238", "#7a4a2a"], ["#7a4a2a", "#623a20"], ["#623a20", "#4e2e18"], ["#4e2e18", "#3e2412"]];
+  function ground(tx, ty){ return tileAt(tx, ty) === 1; }
   for (var ty = 0; ty < LV.rows; ty++) for (var tx = 0; tx < LV.cols; tx++){
     var v = LV.g[ty * LV.cols + tx], X = tx * T, Y = ty * T;
     if (v === 1){
-      var top = ty > 0 && !solidAt(tx, ty - 1), depth = 0;
-      for (var d = ty - 1; d >= 0 && solidAt(tx, d); d--) depth++;
+      var top = ty > 0 && !ground(tx, ty - 1), depth = 0;
+      for (var d = ty - 1; d >= 0 && ground(tx, d); d--) depth++;
       var dc = depthCol[Math.min(3, depth)];
       P(X, Y, T, T, lin(x, 0, Y, 0, Y + T, [[0, dc[0]], [1, dc[1]]]));
       for (var i = 0; i < 9; i++) ell(x, X + rnd() * 16, Y + rnd() * 16, .6 + rnd() * .8, .4 + rnd() * .5, rnd() < .5 ? "rgba(40,20,8,.45)" : "rgba(200,140,90,.3)");
@@ -966,7 +1078,8 @@ function buildLevelArt(){
   var rs = mulberry(9);
   for (var tx2 = 0; tx2 < LV.cols; tx2++){
     for (var ty2 = 1; ty2 < LV.rows; ty2++){
-      if (!solidAt(tx2, ty2) || solidAt(tx2, ty2 - 1)) continue;
+      if (!ground(tx2, ty2) || solidAt(tx2, ty2 - 1)) continue;
+      if (LV.id === "tut" && (tx2 < 5 || Math.abs(tx2 - TUTX.page) < 2)) break;     // keep the vault step and the pedestal clear
       var gy = ty2 * T, gx2 = tx2 * T, roll = rs();
       if (roll < .14){ // fern bush
         for (var f = 0; f < 5; f++){ var a = -Math.PI + .3 + f * .62; ell(x, gx2 + 8 + Math.cos(a) * 5, gy - 2 + Math.sin(a) * 4, 4.5, 1.8, f % 2 ? "#2e8a3a" : "#46a848", a); }
@@ -982,6 +1095,7 @@ function buildLevelArt(){
       break;
     }
   }
+  if (LV.id === "tut"){ tutDecor(x, rnd); LVC = c; return; }
   // start sign
   var s0 = 2 * T;
   x.fillStyle = lin(x, s0 + 7, 0, s0 + 10, 0, [[0, "#9a6232"], [1, "#5a3418"]]); x.fillRect(s0 + 7, 9 * T + 6, 3, 26);
@@ -1001,6 +1115,61 @@ function buildLevelArt(){
   // bridge posts either side of the gap
   [80 * T + 10, 93 * T].forEach(function(bx){ x.fillStyle = lin(x, bx, 0, bx + 4, 0, [[0, "#b07840"], [1, "#5a3418"]]); x.fillRect(bx, 9 * T + 4, 4, 28); ell(x, bx + 2, 9 * T + 4, 2.4, 1.2, "#d8a868"); });
   LVC = c;
+}
+// the tutorial's fixed scenery, baked into the level canvas: the vault's door in the cliff,
+// the fallen tree (end-on, its trunk running back into the jungle), the page's pedestal,
+// the door's gateposts and the grassy ridge with its signpost
+function tutDecor(x, rnd){
+  var gy = 11 * T;
+  // the vault: a cliff of dressed stone with the round gold door rolled aside
+  x.fillStyle = lin(x, 0, 40, 0, gy, [[0, "#6a6070"], [1, "#3e3644"]]); x.fillRect(0, 34, 60, gy - 34);
+  for (var r = 0; r < 9; r++) for (var c2 = 0; c2 < 5; c2++){
+    var bx = c2 * 13 - (r % 2) * 6, by = 34 + r * 16;
+    x.fillStyle = r % 3 === c2 % 3 ? "rgba(255,255,255,.06)" : "rgba(0,0,0,.08)"; x.fillRect(bx + 1, by + 1, 12, 14);
+    x.fillStyle = "rgba(20,14,24,.55)"; x.fillRect(bx, by, 13, 1); x.fillRect(bx, by, 1, 16);
+  }
+  poly(x, [[60, 34], [66, 40], [66, gy], [60, gy]], "#2e2834");
+  // the doorway: dark, warm lamplight inside, the gold door rolled half behind the cliff
+  x.fillStyle = "#120c10"; x.beginPath(); x.moveTo(10, gy); x.lineTo(10, 108); x.arc(30, 108, 20, Math.PI, 0); x.lineTo(50, gy); x.fill();
+  x.fillStyle = rad(x, 30, 150, 2, 40, [[0, "rgba(255,190,110,.55)"], [1, "rgba(255,160,80,0)"]]); x.fillRect(10, 86, 40, gy - 86);
+  ell(x, 6, 128, 16, 26, lin(x, -10, 100, 22, 156, [[0, "#f6d77a"], [.5, "#c99a30"], [1, "#7a5410"]]));
+  ell(x, 6, 128, 11, 20, "rgba(120,80,20,.35)"); for (var k = 0; k < 6; k++){ var a = k / 6 * 6.283; ell(x, 6 + Math.cos(a) * 13, 128 + Math.sin(a) * 22, 1.6, 1.6, "#5a3a10"); }
+  x.strokeStyle = "#d8b048"; x.lineWidth = 2.4; x.beginPath(); x.arc(30, 108, 21, Math.PI, 0); x.stroke();
+  x.fillStyle = "#e8c35a"; x.fillRect(27, 84, 6, 6); x.fillStyle = "#7a5410"; x.fillRect(29, 85.5, 2, 3);
+  // ivy over the cliff top
+  for (var i = 0; i < 9; i++) ell(x, 2 + i * 7, 34 + rnd() * 4, 5, 4, i % 2 ? "#2e7a3a" : "#3a9048");
+  for (i = 0; i < 5; i++) strokeP(x, [[8 + i * 12, 36], [6 + i * 12 + rnd() * 4, 52 + rnd() * 24]], "#2a6a34", 1);
+  // the fallen tree, end-on: bark ring, growth rings, a branch, and the trunk going back into the trees
+  var tx0 = TUTX.tree * T, cx = tx0 + 16, cy = 9 * T + 16;
+  x.fillStyle = lin(x, 0, cy - 30, 0, cy + 16, [[0, "#4a3320"], [1, "#2a1c10"]]);
+  poly(x, [[cx - 12, cy - 15], [cx + 60, cy - 42], [cx + 92, cy - 38], [cx + 14, cy - 1]], lin(x, cx, cy - 40, cx, cy, [[0, "#5a4028"], [1, "#3a2816"]]));
+  strokeP(x, [[cx + 40, cy - 33], [cx + 52, cy - 56], [cx + 48, cy - 70]], "#4a3420", 2.4); strokeP(x, [[cx + 52, cy - 56], [cx + 62, cy - 62]], "#4a3420", 1.4);
+  ell(x, cx + 48, cy - 72, 9, 6, "#2e7a3a"); ell(x, cx + 62, cy - 64, 7, 5, "#3a9048");
+  ell(x, cx, cy, 17, 16.5, "#5a3c22"); ell(x, cx, cy, 15, 14.5, lin(x, cx, cy - 14, cx, cy + 14, [[0, "#e8c088"], [1, "#b08050"]]));
+  for (k = 1; k < 5; k++){ x.strokeStyle = "rgba(120,70,30," + (.35 + k * .08) + ")"; x.lineWidth = .7; x.beginPath(); x.ellipse(cx + .5, cy + .3, 15 - k * 3.2, 14.5 - k * 3.1, 0, 0, 7); x.stroke(); }
+  strokeP(x, [[cx - 2, cy - 2], [cx - 9, cy - 9]], "rgba(90,50,20,.6)", .7); ell(x, cx + .5, cy + .3, 1.2, 1.2, "#8a5a2a");
+  ell(x, cx - 15, cy - 9, 3, 2, "#3a9048"); ell(x, cx + 12, cy - 14, 4, 2.4, "#2e7a3a");
+  // the page's pedestal: a low carved stone drum with a gold band
+  var px = TUTX.page * T + 8;
+  ell(x, px, gy - 1, 10, 2.5, "rgba(0,0,0,.25)");
+  x.fillStyle = lin(x, px - 8, 0, px + 8, 0, [[0, "#8a8290"], [.5, "#c8c0cc"], [1, "#6a6270"]]); x.fillRect(px - 7, gy - 14, 14, 14);
+  ell(x, px, gy - 14, 8.5, 2.6, "#d8d0dc"); x.fillStyle = "#c99a30"; x.fillRect(px - 7, gy - 9, 14, 1.6);
+  x.fillStyle = "rgba(40,30,50,.5)"; x.fillRect(px - 2, gy - 6, 4, 4);
+  // the door's gateposts and lintel (the slab between them is drawn live so it can sink)
+  var dx0 = TUTX.door * T;
+  [dx0 - 10, dx0 + 32].forEach(function(p){
+    x.fillStyle = lin(x, p, 0, p + 10, 0, [[0, "#9a92a0"], [.5, "#c8c0cc"], [1, "#6a6270"]]); x.fillRect(p, 3 * T + 4, 10, gy - 3 * T - 4);
+    for (var j = 0; j < 7; j++){ x.fillStyle = "rgba(30,20,40,.45)"; x.fillRect(p, 3 * T + 18 + j * 16, 10, 1); }
+    ell(x, p + 5, 3 * T + 30, 2.4, 2.4, "#ffcf3a");
+  });
+  x.fillStyle = lin(x, 0, 2 * T, 0, 3 * T + 8, [[0, "#d8d0dc"], [1, "#7a7280"]]); x.fillRect(dx0 - 16, 2 * T + 6, 64, 14);
+  x.fillStyle = "#c99a30"; x.fillRect(dx0 - 16, 3 * T + 4, 64, 2);
+  for (i = 0; i < 7; i++) ell(x, dx0 - 12 + i * 10, 2 * T + 6, 5, 3, i % 2 ? "#2e7a3a" : "#3a9048");
+  // the ridge: the trees open out, a signpost points on to Fossil Falls
+  var sx = (TUTX.end - 3) * T;
+  x.fillStyle = lin(x, sx + 7, 0, sx + 10, 0, [[0, "#9a6232"], [1, "#5a3418"]]); x.fillRect(sx + 7, gy - 26, 3, 26);
+  poly(x, [[sx - 6, gy - 30], [sx + 20, gy - 30], [sx + 25, gy - 24.5], [sx + 20, gy - 19], [sx - 6, gy - 19]], lin(x, 0, gy - 30, 0, gy - 19, [[0, "#d09050"], [1, "#8a5428"]]));
+  boneShape(x, sx - 2, gy - 24.5, 18, 3, BONE, BONEL);
 }
 function bricks(x, w, col, mortar, hi, y0, y1, rnd){
   x.fillStyle = col; x.fillRect(0, y0, w, y1 - y0);
@@ -1108,14 +1277,30 @@ function buildCineArt(){
    STATE
    ====================================================================== */
 var S = { mode:"title", t:0, fade:1, fadeTo:1, fadeRes:null, cam:0, tokens:0, pages:{}, hearts:3, kos:0, time:0, cp:null,
-  bridgeN:0, bridgeT:-1, portal:0, unlocked:load("markers", {}), parts:[], waiters:[], dlg:null, hintT:"", bannerT:0, koT:0, exitT:0 };
+  bridgeN:0, bridgeT:-1, portal:0, unlocked:load("markers", {}), parts:[], waiters:[], dlg:null, hintT:"", bannerT:0, koT:0, exitT:0,
+  doorK:0, doorT:-1, jas:null, bark:null, tut:null };
 var P = {};
 function resetPlayer(at){
   P = { x:at.x, y:at.y, vx:0, vy:0, w:10, face:1, ground:false, climb:false, roll:0, rollCD:0, rollJump:false, coy:0, jbuf:0, rbuf:0,
     inv:0, grabCD:0, anim:0, ko:false, prevBottom:at.y };
 }
-var KEY = {}, PRESS = {}, PAD = {};
-function held(k){ return !!(KEY[k] || PAD[k]); }
+var KEY = {}, PRESS = {}, PAD = {}, GP = {}, INPUT = "kb";
+function held(k){ return !!(KEY[k] || PAD[k] || GP[k]); }
+// a game controller (standard mapping): stick or d-pad to move, A jump, X/B roll
+function pollPad(){
+  var gps = navigator.getGamepads ? navigator.getGamepads() : [], gp = null;
+  for (var i = 0; i < gps.length; i++) if (gps[i] && gps[i].connected){ gp = gps[i]; break; }
+  if (!gp) return;
+  var ax = gp.axes[0] || 0, ay = gp.axes[1] || 0, b = function(n){ return !!(gp.buttons[n] && gp.buttons[n].pressed); };
+  var st = { left:ax < -.45 || b(14), right:ax > .45 || b(15), up:ay < -.6 || b(12), down:ay > .6 || b(13), jump:b(0), roll:b(2) || b(1) };
+  for (var k in st){
+    if (st[k] && !GP[k]){
+      if (INPUT !== "pad"){ INPUT = "pad"; refreshPrompt(); }
+      if (k === "jump" && S.dlg) dlgAdvance(); else PRESS[k] = true;
+    }
+    GP[k] = st[k];
+  }
+}
 function pressed(k){ if (PRESS[k]){ PRESS[k] = false; return true; } return false; }
 
 var GRAV = 900, MAXF = 380, RUN = 96, ROLLV = 185, JUMPV = 305, CLIMBV = 62;
@@ -1125,6 +1310,14 @@ var GRAV = 900, MAXF = 380, RUN = 96, ROLLV = 185, JUMPV = 305, CLIMBV = 62;
    ====================================================================== */
 function update(dt){
   S.t += dt;
+  pollPad();
+  if (S.doorT >= 0){                                   // the tutorial door's stone slab sinks away
+    S.doorT += dt; S.doorK = Math.min(1, S.doorT / 1.6);
+    if (Math.random() < dt * 30) puff((TUTX.door + Math.random() * 2) * T, 11 * T, "#b8b0c0");
+    if (S.doorK >= 1) S.doorT = -1;
+  }
+  if (S.jas) jasStep(dt);
+  if (S.bark) barkTick(dt);
   if (S.mode === "play" || S.mode === "ko" || S.mode === "exit"){
     var n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
     for (var i = 0; i < n; i++){ if (S.mode === "play") step(h); else if (S.mode === "ko") koStep(h); else exitStep(h); }
@@ -1238,6 +1431,12 @@ function afterMove(dt){
       var ahead = Math.floor((e.x + e.dir * 8) / T), row = Math.floor(e.y / T);
       if (solidAt(ahead, row - 1) || !(solidAt(ahead, row) || topAt(ahead, row))) e.dir *= -1;
       e.x += e.dir * sp * dt;
+    } else if (e.kind === "skel"){                      // the tutorial skeleton: a slow, steady patrol
+      e.x += e.dir * 22 * dt; if (e.x < e.x0 + 8){ e.x = e.x0 + 8; e.dir = 1; } if (e.x > e.x1 + 8){ e.x = e.x1 + 8; e.dir = -1; }
+      if (overlap(e, 12, 28) && P.inv <= 0 && S.mode === "play"){ hurt(e.x); if (S.tut) S.tut.hit = true; }
+      return;
+    } else if (e.kind === "door"){
+      return;
     } else if (e.kind === "bat"){
       e.x += e.dir * 30 * dt; if (e.x < e.x0 + 8){ e.x = e.x0 + 8; e.dir = 1; } if (e.x > e.x1 + 8){ e.x = e.x1 + 8; e.dir = -1; }
       if (e.home0 === undefined) e.home0 = e.y; e.y = e.home0 + Math.sin(e.t * 2.4) * 12;
@@ -1248,7 +1447,11 @@ function afterMove(dt){
         if (overlap(e, 10, 10)){ e.alive = false; S.tokens++; SFX.play("token"); spark(e.x, e.y - 5); hud(); }
         break;
       case "page":
-        if (overlap(e, 12, 16)){ e.alive = false; S.pages[e.id] = true; SFX.play("page"); for (var i = 0; i < 12; i++) spark(e.x, e.y - 8); banner("ATLAS PAGE!", Object.keys(S.pages).length + " of 2 found"); hud(); say_live("Atlas page found"); }
+        if (!e.wait && overlap(e, 12, 16)){
+          e.alive = false; S.pages[e.id] = true; SFX.play("page"); for (var i = 0; i < 12; i++) spark(e.x, e.y - 8);
+          if (LV.id === "tut"){ banner("PAGE COLLECTED", "Skeletal Anatomy — 1"); for (i = 0; i < 16; i++) spark(e.x, e.y - 8); }
+          else banner("ATLAS PAGE!", Object.keys(S.pages).length + " of " + LV.pageTotal + " found");
+          hud(); say_live("Atlas page collected"); }
         break;
       case "cp":
         if (!e.on && Math.abs(P.x - e.x) < 10){ e.on = true; S.cp = { x:e.x, y:e.y }; SFX.play("cp"); for (var c = 0; c < 8; c++) spark(e.x, e.y - 20); banner("CHECKPOINT", "Lightbox on"); }
@@ -1260,7 +1463,9 @@ function afterMove(dt){
         challenge(e);
     }
   });
-  var pl = S.mode === "play" && nearPlinth(); hint(pl && S.bridgeN === 0 && S.bridgeT < 0 ? (TOUCH ? "Press ▲ to read the plinth" : "Press ↑ to read the plinth") : "");
+  var pl = S.mode === "play" && nearPlinth(), nd = S.mode === "play" && nearDoor();
+  hint(pl && S.bridgeN === 0 && S.bridgeT < 0 ? "Press " + actKeys("up") + " to read the plinth" : nd ? "Press " + actKeys("up") + " to read the door" : "");
+  if (S.promptK && (nd || S.hintT)) $("prompt").classList.remove("on"); else if (S.promptK) $("prompt").classList.add("on");
   if (P.y > H + 30) pitfall();
   if (P.x >= LV.exitX && P.ground && S.mode === "play"){ S.mode = "exit"; S.exitT = 0; P.vx = 0; P.roll = 0; finishLevel(); }
 }
@@ -1298,8 +1503,14 @@ function nearPlinth(){
   return null;
 }
 function tryPlinth(){
+  if (nearDoor()){ openQuiz(PUZZLES.door, { kind:"door" }); return; }
   var e = nearPlinth(); if (!e || S.bridgeN > 0 || S.bridgeT >= 0 || S.mode !== "play") return;
   openQuiz(PUZZLES[e.puzzle], { kind:"bridge" });
+}
+// the tutorial's carved door: read it from just in front, until it has opened
+function nearDoor(){
+  if (LV.id !== "tut" || S.doorK > 0 || S.doorT >= 0 || !S.tut || !S.tut.doorReady) return false;
+  return P.x < TUTX.door * T && P.x > (TUTX.door - 2) * T && P.ground;
 }
 function exitStep(dt){
   S.exitT += dt;
@@ -1336,7 +1547,10 @@ function render(){
   if (S.mode === "cut"){ renderCut(); return; }
   var cam = snap(S.cam);
   g.drawImage(BG.sky, 0, 0, W, H); tileBg(BG.far, .15); tileBg(BG.mid, .4); drawShafts(); tileBg(BG.near, .7);
+  if (S.jas && S.jas.behind > 0) drawJasper(cam);   // on the hidden path behind the tree line
   g.drawImage(LVC, cam * RS, 0, W * RS, H * RS, 0, 0, W, H);
+  if (LV.id === "tut") drawDoor(cam);
+  if (S.jas && !(S.jas.behind > 0)) drawJasper(cam);
   // bridge
   if (LV.bx0){
     var bx0 = LV.bx0 * T - cam, by = 11 * T;
@@ -1371,6 +1585,7 @@ function render(){
       case "crab": drawSpr(SPR.crab[e.alive ? fr : 0], sx, e.y + .5, e.dir > 0); break;
       case "spiky": drawSpr(SPR.spiky[fr], sx, e.y + .5, e.dir > 0); break;
       case "bat": drawSpr(SPR.bat[Math.floor(e.t * 8) % 2], sx, e.y, e.dir > 0); break;
+      case "skel": shadow(sx, e.y, 7); drawSpr(SPR.skel[Math.floor(e.t * 5) % 4], sx, e.y + .5, e.dir < 0); break;
     }
     if (e.dead && e.y > H + 40) e.dead = false;
   });
@@ -1671,13 +1886,15 @@ async function footsteps(a){ while (CINE && !CINE.skip && (a.moving || a.tx !== 
 // keeps the subtitles, caption, sound effects and score, scheduled by the video's
 // currentTime from cinematic/anim/timing.json. Resolves "ended", "skipped" or "fail".
 var VIDC = null;
-function videoCutscene(){
+function videoCutscene(T, src, card){
+  T = T || CINE_TIMING; src = src || ASSETS["cine_video_" + HERO_PICK] || ASSETS.cine_video;
+  if (card === undefined) card = true;
   return new Promise(function(res){
-    var v = $("cineVid"), T = CINE_TIMING, done = false, ci = 0, sub = $("sub");
+    var v = $("cineVid"), done = false, ci = 0, sub = $("sub");
     function finish(r){
       if (done) return; done = true; VIDC = null;
-      v.pause(); v.classList.remove("on"); sub.classList.remove("on", "cap"); $("bSkip").hidden = true; MUS.drone(false);
-      if (r !== "ended"){ res(r); return; }
+      v.pause(); v.classList.remove("on"); sub.classList.remove("on", "cap", "top"); $("bSkip").hidden = true; MUS.drone(false);
+      if (r !== "ended" || !card){ res(r); return; }
       var tc = $("cineTitle"); tc.classList.add("on"); void tc.offsetWidth; tc.classList.add("show");
       setTimeout(function(){ tc.classList.remove("show"); setTimeout(function(){ tc.classList.remove("on"); res(r); }, 800); }, 3400);
     }
@@ -1685,7 +1902,7 @@ function videoCutscene(){
     VIDC = { skip:function(){ finish("skipped"); } };
     v.onerror = function(){ finish("fail"); };
     v.onended = function(){ finish("ended"); };
-    v.src = ASSETS["cine_video_" + HERO_PICK] || ASSETS.cine_video;
+    v.src = src;
     v.muted = !SFX.on; v.volume = 1;                      // the film carries the voices
     S.mode = "video"; S.fade = S.fadeTo = 1; $("bSkip").hidden = false;
     v.classList.add("on");
@@ -1699,6 +1916,11 @@ function videoCutscene(){
       var ct = v.currentTime, L = null, C = null;
       while (ci < T.cues.length && T.cues[ci].t <= ct){ cue(T.cues[ci].sfx); ci++; }
       T.lines.forEach(function(l){ if (ct >= l.t0 && ct <= l.t1 + .35) L = l; });
+      sub.classList.toggle("top", !!(T.panel && ct >= T.panel[0] && ct <= T.panel[1]));
+      if (L && L.panel){                                   // the film shows this line in its own panel: no caption, still read out
+        if (sub._said !== L){ sub._said = L; say_live(WHO[L.who].name + ": " + L.text); }
+        L = null;
+      }
       T.captions.forEach(function(c2){ if (ct >= c2.t0 && ct <= c2.t1) C = c2; });
       if (L){
         var w = WHO[L.who], n = Math.min(L.text.length, Math.floor((ct - L.t0) * 48));
@@ -1718,6 +1940,12 @@ async function introCutscene(){
     if (r !== "fail"){ S.seenIntro = true; return r === "skipped"; }
   }
   return codeCutscene();
+}
+// Tutorial Scene 1: Jasper meets the radiographer in the vault (plays straight after the opening)
+async function jasperCutscene(){
+  var src = ASSETS["tut1_video_" + HERO_PICK];
+  if (!src || !TUT1_TIMING) return "fail";
+  return await videoCutscene(TUT1_TIMING, src, false);
 }
 async function codeCutscene(){
   cineInit(); var c = CINE, doc = c.doc, hero = c.hero;
@@ -1842,6 +2070,10 @@ async function codeCutscene(){
 }
 function skipCut(){
   if (VIDC){ SFX.play("select"); VIDC.skip(); return; }
+  if (S.tut && !CINE){                                  // skip the rest of the tutorial
+    if (S.mode === "quiz") return;
+    SFX.play("select"); S.tut.skip = true; barkEnd(); hidePrompt(); $("bSkip").hidden = true; return;
+  }
   if (!CINE || CINE.skip) return;
   CINE.skip = true; SFX.play("select"); MUS.drone(false);
   if (S.dlg){ var d = S.dlg; S.dlg = null; $("dlg").classList.remove("on"); $("sub").classList.remove("on"); d.res(); }
@@ -1858,20 +2090,270 @@ async function arrival(){
   resetPlayer({ x:LV.start.x, y:-6 }); S.cam = 0; S.portal = 1; S.mode = "arrive"; SFX.play("page");
   await fade(0);
   await waitFor(function(){ return P.ground; }); await after(.5);
-  await say("hero", "Whoa! The page pulled me straight through... This must be Bone Island.");
+  await say("hero", "Whoa! The page pulled me straight through... This must be Fossil Falls.");
   await say("hero", "A skeleton on the page, bones all over the beach. If the Bone Collector is anywhere, it's here. Right then: back to work.");
+}
+
+/* ======================================================================
+   TUTORIAL: Jasper walks the player from the vault door to the ridge
+   (Scenes 2-6 of the Jasper script). Lines are spoken "barks": a small
+   voiced bubble at the bottom while play carries on.
+   ====================================================================== */
+// --- Jasper on the path
+function jasStep(dt){
+  var j = S.jas;
+  j.behind = approach(j.behind, j.bt, dt * 2.2);
+  if (j.tx !== null){
+    var d = j.tx - j.x;
+    if (Math.abs(d) < .8){ j.x = j.tx; j.tx = null; }
+    else {
+      j.face = d > 0 ? 1 : -1; j.x += j.face * Math.min(Math.abs(d), j.spd * dt); j.anim += dt;
+      j.tapT -= dt;
+      if (j.tapT <= 0){ j.tapT = .45; j.k = !j.k; var sx = j.x - S.cam;
+        if (sx > -20 && sx < W + 20 && j.behind < .5 && S.mode === "play") SFX.play(j.k ? "tap" : "step"); }
+    }
+  } else {
+    j.anim = 0;
+    if (P.x !== undefined && Math.abs(P.x - j.x) > 6 && j.behind < .5) j.face = P.x > j.x ? 1 : -1;   // he keeps an eye on you
+  }
+}
+function jasWalk(tx, spd){ var j = S.jas; j.tx = tx; j.spd = spd || 34; return waitFor(function(){ return !S.jas || S.jas.tx === null; }); }
+function drawJasper(cam){
+  var j = S.jas, sx = j.x - cam; if (sx < -40 || sx > W + 40) return;
+  var walking = j.tx !== null, img = walking ? SPR.jas.walk[Math.floor(j.anim / .9 * 6) % 6] : SPR.jas.idle[Math.floor(S.t * .7) % 2];
+  var b = j.behind, sc = 1 - .14 * b, yb = j.y + 1 - 7 * b;
+  if (b < .05) shadow(sx, j.y, 7);
+  g.globalAlpha = 1 - .4 * b;
+  drawSprS(img, snap(sx), snap(yb), j.face < 0, sc);
+  g.globalAlpha = 1;
+}
+// --- the carved door: a stone slab with the skeleton cut into it and four symbols round the centre
+function doorArt(){
+  if (BG.tutDoor) return BG.tutDoor;
+  var c = mk(32 * RS, 112 * RS), x = c.getContext("2d");
+  x.scale(RS, RS);
+  x.fillStyle = lin(x, 0, 0, 32, 0, [[0, "#7a7282"], [.45, "#b0a8b8"], [1, "#6a6272"]]); x.fillRect(0, 0, 32, 112);
+  for (var i = 0; i < 7; i++){ x.fillStyle = "rgba(30,20,40,.4)"; x.fillRect(0, 15 + i * 16, 32, .8); x.fillStyle = "rgba(255,255,255,.08)"; x.fillRect(0, 16 + i * 16, 32, .6); }
+  x.fillStyle = "rgba(40,30,50,.25)"; x.fillRect(4, 16, 24, 80);
+  var pc = mk(120, 168), px = pc.getContext("2d"); drawSkeleton(px, null, "#4a4256");
+  x.globalAlpha = .9; x.drawImage(pc, 5, 18, 22, 31); x.globalAlpha = 1;
+  x.strokeStyle = "#c99a30"; x.lineWidth = 1; x.strokeRect(2.5, 14.5, 27, 84);
+  BG.tutDoor = c; return c;
+}
+function drawDoor(cam){
+  var x0 = TUTX.door * T - cam; if (x0 < -40 || x0 > W + 10) return;
+  var top = 4 * T, gy = 11 * T, sink = S.doorK * 112;
+  if (sink < 112){
+    g.save(); g.beginPath(); g.rect(x0 - 2, 0, 36, gy); g.clip();
+    var shake = S.doorT >= 0 ? (Math.random() - .5) * .8 : 0;
+    g.drawImage(doorArt(), snap(x0 + shake), snap(top + sink), 32, 112);
+    // the four symbols: dim, pulsing once it can be read, blazing as it opens
+    var lit = S.doorK > 0 ? 1 : S.tut && S.tut.doorReady ? .55 + .25 * Math.sin(S.t * 4) : .3;
+    [[16, 54], [8, 66], [24, 66], [16, 78]].forEach(function(p, k){
+      var cx = x0 + p[0] + shake, cy = top + sink + p[1];
+      g.fillStyle = "rgba(255,207,58," + lit * .35 + ")"; g.beginPath(); g.arc(cx, cy, 4, 0, 7); g.fill();
+      g.fillStyle = "rgba(255,230,140," + lit + ")"; g.beginPath(); g.arc(cx, cy, 1.8, 0, 7); g.fill();
+      g.fillStyle = "rgba(60,40,10," + lit + ")"; g.font = "700 3px monospace"; g.textAlign = "center"; g.fillText("ABCD"[k], cx, cy + 1.1);
+    });
+    g.restore();
+  }
+}
+// --- spoken lines (TUT_VOICE + assets/audio/tut_voice_<g>.mp3)
+var VO = { buf:{}, loading:false };
+function loadVO(){
+  if (VO.loading || !TUT_VOICE || !SFX.ensure() || !window.fetch) return; VO.loading = true;
+  ["f", "m"].forEach(function(gk){
+    var u = ASSETS["tut_voice_" + gk]; if (!u) return;
+    fetch(u).then(function(r){ return r.arrayBuffer(); })
+      .then(function(b){ return new Promise(function(ok, no){ SFX.ctx.decodeAudioData(b, ok, no); }); })
+      .then(function(buf){ VO.buf[gk] = buf; }).catch(function(){});
+  });
+}
+function heroPort(){ return ASSETS[HERO_PICK === "m" ? "port_hero_m" : "port_hero"] || ASSETS.port_hero || ""; }
+// bark(id): play one line; resolves when it is done. An "optional" line is dropped if another is playing.
+function bark(id, optional){
+  return new Promise(function(res){
+    var L = TUT_VOICE && TUT_VOICE[id];
+    if (!L || (optional && S.bark) || (S.tut && !tutLive())){ res(); return; }
+    if (S.bark) barkEnd();
+    var gk = HERO_PICK, seg = L[gk], buf = VO.buf[gk], d = seg ? seg[1] : 0, node = null;
+    if (buf && SFX.on && seg){
+      node = SFX.ctx.createBufferSource(); node.buffer = buf; node.connect(SFX.ctx.destination);
+      node.start(0, seg[0], seg[1]); MUS.duck(true);
+    } else d = Math.max(1.6, L.text.length * .055);
+    S.bark = { L:L, t:0, d:d, res:res, node:node, pf:-1, env:L["env_" + gk] || [] };
+    var w = WHO[L.who], dl = $("dlg");
+    $("dlgPort").src = L.who === "jasper" ? (ASSETS.jas_port0 || "") : heroPort();
+    $("dlgName").textContent = w.name; $("dlgName").style.color = w.col; $("dlgText").textContent = "";
+    dl.classList.remove("done", "top"); dl.classList.add("on", "bark");
+    say_live(w.name + ": " + L.text);
+  });
+}
+function barkTick(dt){
+  var b = S.bark; b.t += dt;
+  var n = Math.ceil(b.L.text.length * Math.min(1, b.t / Math.max(.3, b.d * .85)));
+  if ($("dlgText").textContent.length !== n) $("dlgText").textContent = b.L.text.slice(0, n);
+  if (b.L.who === "jasper" && ASSETS.jas_port0){            // his portrait talks with the voice, and blinks
+    var v = b.t < b.d ? (b.env[Math.floor(b.t * 30)] || 0) : 0, blink = (S.t % 3.6) < .13;
+    var f = blink ? 3 : v > .55 ? 2 : v > .2 ? 1 : 0;
+    if (f !== b.pf){ b.pf = f; $("dlgPort").src = ASSETS["jas_port" + f]; }
+  }
+  if (b.t >= b.d + .45) barkEnd();
+}
+function barkEnd(){
+  var b = S.bark; if (!b) return; S.bark = null;
+  if (b.node){ try { b.node.stop(); } catch (e){} MUS.duck(false); }
+  if (!S.dlg) $("dlg").classList.remove("on", "bark");
+  b.res();
+}
+// --- control prompts: name the keys or buttons for whatever the player used last
+function actList(a){
+  if (INPUT === "pad") return ({ left:["◀"], right:["▶"], up:["▲"], down:["▼"], jump:["A"], roll:["X"] })[a];
+  if (INPUT === "touch" || TOUCH) return ({ left:["◀"], right:["▶"], up:["▲"], down:["▼"], jump:["JUMP"], roll:["ROLL"] })[a];
+  var names = { ArrowLeft:"←", ArrowRight:"→", ArrowUp:"↑", ArrowDown:"↓", " ":"Space" }, out = [];
+  for (var k in KMAP) if (KMAP[k] === a){ var n = names[k] || (k.length === 1 ? k.toUpperCase() : k); if (out.indexOf(n) < 0) out.push(n); }
+  return out.slice(0, 2);
+}
+function actKeys(a){ return actList(a).join("/"); }
+var PROMPTS = {
+  move:{ t:"MOVE", acts:["left", "right"], s:"Walk over to Jasper" },
+  jump:{ t:"JUMP", acts:["jump"], s:"Jump over the fallen tree" },
+  collect:{ t:"COLLECT", acts:[], s:"Pick up the Atlas page" },
+  door:{ t:"ANSWER", acts:["up"], s:"Stand at the door to read its question" },
+  avoid:{ t:"WATCH YOUR STEP", acts:["jump"], s:"Time your run, or jump over the skeleton" }
+};
+function showPrompt(k){ S.promptK = k; refreshPrompt(); }
+function refreshPrompt(){
+  var el = $("prompt"), p = PROMPTS[S.promptK];
+  if (!p){ el.classList.remove("on"); el.innerHTML = ""; return; }
+  var kb = function(s){ return "<kbd>" + s + "</kbd>"; }, keys = "";
+  if (p.acts.length === 2){                                 // pairs: the arrows, then the letters
+    var a = actList(p.acts[0]), b = actList(p.acts[1]), alt = [];
+    for (var i = 0; i < Math.min(a.length, b.length); i++) alt.push(kb(a[i]) + kb(b[i]));
+    keys = alt.join("<i>or</i>") + (INPUT === "pad" ? "<i>or stick</i>" : "");
+  } else if (p.acts.length) keys = actList(p.acts[0]).map(kb).join("<i>or</i>");
+  el.innerHTML = "<b>" + p.t + "</b>" + keys + "<small>" + p.s + "</small>";
+  el.classList.add("on");
+}
+function hidePrompt(){ S.promptK = null; refreshPrompt(); }
+// --- the flow
+function tutLive(){ return S.tut && S.tut.alive && !S.tut.skip; }
+async function runTutorial(){
+  loadLevel("tut"); S.tut = { alive:true, skip:false, doorReady:false, hit:false, hitT:-99, wrongT:-99 };
+  // this run's own checks: a run left behind by a restart sees it is no longer current and stops
+  var me = S.tut;
+  function live(){ return S.tut === me && tutLive(); }
+  function tutWait(fn){ return waitFor(function(){ return !live() || fn(); }); }
+  async function says(){ for (var i = 0; i < arguments.length; i++){ if (!live()) return; await bark(arguments[i]); } }
+  function after(secs){ var t0 = S.t; return tutWait(function(){ return S.t - t0 >= secs; }); }
+  S.jas = { x:TUTX.jas0 * T + 8, y:11 * T, face:-1, tx:null, spd:34, anim:0, behind:0, bt:0, tapT:0, k:false };
+  var page = LV.ents.filter(function(e){ return e.kind === "page"; })[0];
+  loadVO(); MUS.track(true); S.mode = "play"; S.cam = 0; $("bSkip").hidden = false; $("bSkip").textContent = "Skip tutorial ▸▸";
+  await fade(0);
+  // Scene 2: finding your feet
+  await after(.6);
+  showPrompt("move");
+  var away = false;
+  if (live()) bark("s2_call");
+  await tutWait(function(){
+    if (!away && live() && P.x < LV.start.x - 8 && !S.bark){ away = true; bark("s2_away", true); }
+    return Math.abs(P.x - S.jas.x) < 24;
+  });
+  if (live()) hidePrompt();
+  if (S.bark) await waitFor(function(){ return !S.bark; });
+  await says("s2_reach");
+  // Scene 3: the fallen tree
+  if (live()) jasWalk((TUTX.tree - 3) * T + 4);
+  await tutWait(function(){ return P.x > (TUTX.tree - 6) * T; });
+  await says("s3_tree");
+  if (live()) showPrompt("jump");
+  var round = says("s3_go");
+  await after(1.5);                                        // he slips off along the hidden path behind the trunk
+  if (S.jas && live()){ S.jas.bt = 1; jasWalk((TUTX.tree + 5) * T, 26); }
+  await tutWait(function(){ return P.x > (TUTX.tree + 2.4) * T && P.ground; });
+  if (live()) hidePrompt();
+  if (S.jas && live()){ S.jas.x = S.jas.tx === null ? S.jas.x : (TUTX.tree + 5) * T; S.jas.tx = null; S.jas.bt = 0; S.jas.face = -1; }   // somehow already here
+  await round;
+  await says("s3_well", "s3_why", "s3_because", "s3_right");
+  // Scene 4: the first missing page
+  if (live()) jasWalk((TUTX.page - 4) * T);
+  await tutWait(function(){ return P.x > (TUTX.page - 4) * T; });
+  if (!S.pages.t1){
+    await says("s4_oho", "s4_page");
+    page.wait = false;
+    if (live()) showPrompt("collect");
+    if (live()) bark("s4_go");
+    await tutWait(function(){ return S.pages.t1; });
+    if (live()) hidePrompt();
+    if (S.bark) await waitFor(function(){ return !S.bark; });
+  }
+  await says("s4_got", "s4_how", "s4_retire");
+  // Scene 5: a little anatomy goes a long way
+  if (live()) jasWalk((TUTX.door - 4) * T);
+  await tutWait(function(){ return P.x > (TUTX.door - 6) * T; });
+  await says("s5_door", "s5_quiz", "s5_lock");
+  if (live()) me.doorReady = true;
+  if (live()) showPrompt("door");
+  await tutWait(function(){ return S.doorK >= 1; });
+  if (live()) hidePrompt();
+  if (live()) S.cp = { x:(TUTX.door + 3) * T, y:11 * T };
+  await says("s5_right");
+  // Scene 6: watch your step
+  if (live()) jasWalk((TUTX.skel0 - 4) * T);
+  await tutWait(function(){ return P.x > (TUTX.skel0 - 7) * T; });
+  if (live()) S.cp = { x:(TUTX.skel0 - 6) * T, y:11 * T };
+  await says("s6_walk", "s6_obs", "s6_meant", "s6_avoid");
+  if (live()) showPrompt("avoid");
+  var hits = 0;
+  await tutWait(function(){
+    if (S.tut.hit){ S.tut.hit = false;                      // a voiced nudge, but not every time
+      if (hits < 2 && S.t - S.tut.hitT > 15){ hits++; S.tut.hitT = S.t; bark("s6_hit", true); } }
+    return P.x > (TUTX.skel1 + 3) * T && P.ground;
+  });
+  if (live()) hidePrompt();
+  if (S.jas && live()){ S.jas.bt = 1; await after(.5); if (S.jas && live()){ S.jas.x = (TUTX.skel1 + 6) * T; S.jas.bt = 0; } }   // round the back again
+  if (S.bark) await waitFor(function(){ return !S.bark; });
+  await says("s6_done");
+  // the path opens out at the ridge (Scenes 7-8, the overlook and Jasper's trick, will play here)
+  if (live()) jasWalk((TUTX.end + 1) * T);
+  await tutWait(function(){ return P.x > (TUTX.end - 4) * T; });
+  if (!live()) return S.tut === me;                        // skipped: carry on to 1-1; replaced or quit: stop
+  // Scenes 7-8: the overlook, the giant, and Jasper's little trick (a film)
+  var film = ASSETS["tut78_video_" + HERO_PICK];
+  if (film && TUT78_TIMING){
+    S.mode = "intro"; P.vx = 0; hidePrompt(); barkEnd(); MUS.track(false);
+    await videoCutscene(TUT78_TIMING, film, false);
+    if (S.tut !== me) return false;
+    S.jas = null;                                          // he talks from the panel now
+    S.mode = "intro"; await fade(0);
+  }
+  S.mode = "intro"; P.vx = 0; SFX.play("clear");
+  banner("TUTORIAL COMPLETE", ""); await after(2.4);
+  banner("WORLD 1 — FOSSIL FALLS", "UNLOCKED"); await after(2.6);
+  return S.tut === me;
+}
+function endTutorial(){
+  if (S.tut) S.tut.alive = false;
+  S.tut = null; S.jas = null; hidePrompt(); barkEnd(); if (SFX.ctx) MUS.track(false);
+  $("bSkip").hidden = true; $("bSkip").innerHTML = "Skip &#9656;&#9656;";
+}
+function loadLevel(id){
+  buildLevel(id); buildLevelArt();
+  S.doorK = 0; S.doorT = -1; S.bridgeN = 0; S.bridgeT = -1; S.cp = null; S.parts = []; S.pages = {};
+  resetPlayer(LV.start); S.cam = 0; hud();
 }
 
 /* ======================================================================
    DIALOGUE (portraits come from the concept sheet)
    ====================================================================== */
-var WHO = { doc:{ name:"Dr Dissection", col:"#d8c8ff" }, hero:{ name:"You", col:"#8fd0ff" } };
+var WHO = { doc:{ name:"Dr Dissection", col:"#d8c8ff" }, hero:{ name:"You", col:"#8fd0ff" }, jasper:{ name:"Jasper", col:"#f4d59a" } };
 function say(who, text, expr){
   return new Promise(function(res){
     var w = WHO[who];
-    $("dlgPort").src = ASSETS[who === "doc" ? "port_doc_" + (expr || "calc") : "port_hero"] || "";
+    if (S.bark) barkEnd();
+    $("dlgPort").src = who === "doc" ? ASSETS["port_doc_" + (expr || "calc")] || "" : who === "jasper" ? ASSETS.jas_port0 || "" : heroPort();
     $("dlgName").textContent = w.name; $("dlgName").style.color = w.col; $("dlgText").textContent = "";
-    var dl = $("dlg"); dl.classList.add("on"); dl.classList.remove("done"); dl.classList.toggle("top", S.mode === "arrive");
+    var dl = $("dlg"); dl.classList.add("on"); dl.classList.remove("done", "bark"); dl.classList.toggle("top", S.mode === "arrive");
     S.dlg = { text:text, n:0, acc:0, res:res };
     say_live(w.name + ": " + text);
   });
@@ -1904,9 +2386,21 @@ var PUZZLES = {
              "It is the longest and strongest bone in the body.",
              "Its head sits in the acetabulum of the pelvis; at the knee it meets the tibia and the patella."],
     caption:"Atlas plate: adult skeleton, anterior view. Concept drawing; a real radiograph will replace it."
+  },
+  // the tutorial's carved door (Jasper script, Scene 5)
+  door: {
+    kick:"THE CARVED DOOR",
+    prompt:"Which bone is commonly called the collarbone?",
+    highlight:"clavicle", options:["Scapula", "Clavicle", "Sternum", "Humerus"], answer:"Clavicle",
+    where:{ Scapula:"the shoulder blade, at the back of the shoulder", Sternum:"the breastbone, down the middle of the chest", Humerus:"the upper arm bone" },
+    hint:"Look for the bone that runs across the top of the chest, from the breastbone to the shoulder.",
+    explain:["The clavicle is the collarbone. It runs from the sternum to the acromion of the scapula.",
+             "It holds the shoulder out from the chest, and it is one of the most commonly broken bones."],
+    go:"Open the door",
+    caption:"The door's carving: adult skeleton, anterior view."
   }
 };
-// Bone Island enemy questions: bones, joints and landmarks. "highlight" shows the
+// Fossil Falls enemy questions: bones, joints and landmarks. "highlight" shows the
 // skeleton plate with that bone lit; otherwise the enemy itself is shown.
 var QBANK = [
   { prompt:"Which bone is glowing?", highlight:"humerus", options:["Humerus", "Femur", "Radius", "Clavicle"], answer:"Humerus",
@@ -2026,7 +2520,7 @@ function answer(b){
     all.forEach(function(x){ if (x !== b) x.disabled = true; });
     var ex = Array.isArray(q.explain) ? q.explain : [q.explain];
     $("qFb").innerHTML = '<b class="y">Correct: ' + esc(q.answer) + "</b><ul>" + ex.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
-    $("qGo").innerHTML = foe ? "Defeat the " + esc(FOES[QZ.ctx.e.kind].name) + " &#9654;" : "Rebuild the bridge &#9654;";
+    $("qGo").innerHTML = foe ? "Defeat the " + esc(FOES[QZ.ctx.e.kind].name) + " &#9654;" : esc(q.go || "Rebuild the bridge") + " &#9654;";
     $("qGo").hidden = false; $("qGo").focus({ preventScroll:true });
   } else if (foe){
     QZ.done = true; SFX.play("wrong"); S.wrong++;
@@ -2036,11 +2530,13 @@ function answer(b){
   } else {
     b.disabled = true; SFX.play("wrong");
     $("qFb").innerHTML = '<b class="n">Not quite.</b> The ' + esc(o.toLowerCase()) + " is " + esc(q.where[o]) + ". " + esc(q.hint);
+    if (QZ.ctx.kind === "door" && S.tut && S.t - S.tut.wrongT > 10){ S.tut.wrongT = S.t; bark("s5_wrong", true); }   // a kind word, not every time
   }
 }
 function closeQuiz(){
   if (!QZ || !QZ.done) return;
   $("quiz").classList.remove("on"); var z = QZ; QZ = null; S.mode = "play";
+  if (z.ctx.kind === "door"){ S.doorT = 0; SFX.play("grind"); SFX.play("magic"); say_live("The carved door opens"); return; }
   if (z.ctx.kind === "bridge"){
     S.bridgeT = 0; S.bridgeN = 0;
     if (z.tries === 1) unlock("pick");
@@ -2064,13 +2560,13 @@ $("qGo").onclick = closeQuiz;
    ====================================================================== */
 var MARKERS = [
   { id:"pick", title:"A Bone to Pick", sub:"Rebuilt the bone bridge on your first answer", img:"mPick" },
-  { id:"nobones", title:"No Bones About It", sub:"Cleared Bone Island: Welcome to the Jungle", img:"mAtlas" },
+  { id:"nobones", title:"No Bones About It", sub:"Cleared Fossil Falls: Welcome to the Jungle", img:"mAtlas" },
   { id:"correct", title:"Anatomically Correct", sub:"Cleared 1-1 without a wrong answer to an enemy", img:"mCorrect" }
 ];
 var MARKIMG = {};
 function hud(pop){
   $("hTok").lastChild.textContent = S.tokens;
-  $("hPage").textContent = Object.keys(S.pages).length + "/2";
+  $("hPage").textContent = Object.keys(S.pages).length + "/" + LV.pageTotal;
   var h = $("hHearts"); h.innerHTML = "";
   for (var i = 0; i < 3; i++){ var e = document.createElement("i"); if (i >= S.hearts) e.className = "off"; else if (pop) e.className = "pop"; h.appendChild(e); }
   h.setAttribute("aria-label", S.hearts + " of 3 hearts");
@@ -2099,8 +2595,8 @@ function banner(t, s){ $("bannerT").textContent = t; $("bannerS").textContent = 
    FLOW
    ====================================================================== */
 function newRun(){
-  buildLevel(); S.tokens = 0; S.pages = {}; S.hearts = 3; S.kos = 0; S.asked = 0; S.beaten = 0; S.wrong = 0; S.time = 0; S.cp = null; S.bridgeN = 0; S.bridgeT = -1; S.parts = [];
-  resetPlayer(LV.start); S.cam = 0; hud();
+  endTutorial(); loadLevel("1-1");
+  S.tokens = 0; S.hearts = 3; S.kos = 0; S.asked = 0; S.beaten = 0; S.wrong = 0; S.time = 0;
 }
 var READY = false;
 async function startGame(){
@@ -2111,17 +2607,23 @@ async function startGame(){
     S.fade = S.fadeTo = 1;
     var skipped = await introCutscene();
     S.fade = S.fadeTo = 1;
-    if (!skipped) await arrival();
-    else { resetPlayer(LV.start); S.mode = "intro"; await fade(0); }
-  } else { P.ground = true; await fade(0); }
-  S.portal = 0; S.mode = "play"; banner("BONE ISLAND", "1-1  Welcome to the Jungle");
+    await jasperCutscene();                           // Scene 1: Jasper meets the radiographer in the vault
+    S.fade = S.fadeTo = 1;
+  }
+  if (!S.tutDone){                                    // Scenes 2-6: he walks them out along the path, then on to 1-1
+    if (!await runTutorial()) return;                 // quit to the title part-way
+    S.tutDone = true; await fade(1); endTutorial();
+    newRun(); S.mode = "intro";
+  }
+  P.ground = true; await fade(0);
+  S.portal = 0; S.mode = "play"; banner("FOSSIL FALLS", "1-1  Welcome to the Jungle");
 }
 async function finishLevel(){
   SFX.play("clear");
   await after(1.4);
   unlock("nobones"); if (!S.wrong && S.asked) unlock("correct");
   var t = Math.round(S.time), mm = Math.floor(t / 60), ss = ("0" + t % 60).slice(-2);
-  $("eSub").textContent = "BONE ISLAND · 1-1 WELCOME TO THE JUNGLE";
+  $("eSub").textContent = "FOSSIL FALLS · 1-1 WELCOME TO THE JUNGLE";
   $("eStats").innerHTML = [["TOKENS", S.tokens + "/" + LV.totalTok], ["ATLAS PAGES", Object.keys(S.pages).length + "/2"], ["ENEMY QUIZZES", S.beaten + "/" + S.asked], ["KNOCK-OUTS", S.kos], ["TIME", mm + ":" + ss]]
     .map(function(s){ return "<div><span>" + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
   $("eMarks").innerHTML = MARKERS.map(function(m){ return '<div class="' + (S.unlocked[m.id] ? "on" : "") + '"><img alt="" src="' + MARKIMG[m.id] + '">' + m.title + "</div>"; }).join("");
@@ -2129,7 +2631,7 @@ async function finishLevel(){
   setTimeout(function(){ $("eAgain").focus({ preventScroll:true }); }, 30);
 }
 function showTitle(){
-  S.mode = "title"; S.dlg = null; $("dlg").classList.remove("on"); $("quiz").classList.remove("on"); $("end").classList.remove("on");
+  S.mode = "title"; S.dlg = null; endTutorial(); $("dlg").classList.remove("on", "bark"); $("quiz").classList.remove("on"); $("end").classList.remove("on");
   hint(""); newRun(); S.cam = 0; S.fadeTo = .2; $("title").classList.add("on"); $("bMenu").hidden = true;
   setTimeout(function(){ $("tStart").focus({ preventScroll:true }); }, 30);
 }
@@ -2146,7 +2648,7 @@ $("tStart").onclick = startGame;
 $("bSkip").onclick = skipCut;
 $("eAgain").onclick = startGame;
 $("eTitle").onclick = showTitle;
-$("bMenu").onclick = function(){ if (S.mode === "quiz" || S.dlg || CINE || VIDC) return; showTitle(); };
+$("bMenu").onclick = function(){ if (S.mode === "quiz" || S.dlg || CINE || VIDC) return; QZ = null; showTitle(); };
 
 /* ======================================================================
    INPUT
@@ -2165,6 +2667,7 @@ document.addEventListener("keydown", function(e){
   if (S.mode === "title" && (k === "Enter" || k === " ") && tag !== "BUTTON"){ startGame(); e.preventDefault(); return; }
   if (S.dlg && (k === "Enter" || k === " " || k === "z" || k === "Z")){ dlgAdvance(); e.preventDefault(); return; }
   var a = KMAP[k];
+  if (a && INPUT !== "kb"){ INPUT = "kb"; refreshPrompt(); }
   if (a){ if (tag === "BUTTON" && k === " ") e.target.blur(); if (!KEY[a]) PRESS[a] = true; KEY[a] = true; e.preventDefault(); }
 });
 document.addEventListener("keyup", function(e){ var a = KMAP[e.key]; if (a) KEY[a] = false; if (e.key === "Shift") KEY.roll = false; });
@@ -2179,7 +2682,7 @@ cv.addEventListener("pointerdown", function(){ SFX.ensure(); if (S.dlg) dlgAdvan
     ["left", "right", "up", "down"].forEach(function(k){ if (d === k && !PAD[k]) PRESS[k] = true; PAD[k] = d === k; });
     Array.prototype.forEach.call(dp.children, function(b){ b.classList.toggle("on", !!PAD[b.getAttribute("data-d")]); });
   }
-  dp.addEventListener("pointerdown", function(e){ e.preventDefault(); dp.setPointerCapture(e.pointerId); setFrom(e); });
+  dp.addEventListener("pointerdown", function(e){ if (INPUT !== "touch"){ INPUT = "touch"; refreshPrompt(); } e.preventDefault(); dp.setPointerCapture(e.pointerId); setFrom(e); });
   dp.addEventListener("pointermove", function(e){ if (dp.hasPointerCapture(e.pointerId)) setFrom(e); });
   function end(){ PAD.left = PAD.right = PAD.up = PAD.down = false; Array.prototype.forEach.call(dp.children, function(b){ b.classList.remove("on"); }); }
   dp.addEventListener("pointerup", end); dp.addEventListener("pointercancel", end);
@@ -2190,7 +2693,7 @@ cv.addEventListener("pointerdown", function(){ SFX.ensure(); if (S.dlg) dlgAdvan
   btn($("padA"), "jump"); btn($("padB"), "roll");
 })();
 
-$("bSound").onclick = function(){ SFX.on = !SFX.on; save("sound", SFX.on); $("cineVid").muted = !SFX.on; if (!SFX.on) MUS.drone(false); this.setAttribute("aria-pressed", SFX.on ? "true" : "false"); if (SFX.on) SFX.play("select"); };
+$("bSound").onclick = function(){ SFX.on = !SFX.on; save("sound", SFX.on); $("cineVid").muted = !SFX.on; if (!SFX.on){ MUS.drone(false); if (SFX.ctx){ MUS.track(false); MUS.want = !!S.tut; } } else if (S.tut) MUS.track(true); this.setAttribute("aria-pressed", SFX.on ? "true" : "false"); if (SFX.on) SFX.play("select"); };
 $("bSound").setAttribute("aria-pressed", SFX.on ? "true" : "false");
 $("achReplay").onclick = function(){ if ($("ach")._m) toast($("ach")._m); };
 $("achClose").onclick = function(){ $("ach").classList.remove("on", "is-playing"); };

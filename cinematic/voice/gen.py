@@ -38,6 +38,7 @@ HERO_TAGS = {
     'Well... this is going to be a long shift.': '[sighs] [wry, tired]',
 }
 EXTRA = [('doc_laugh', 'doc', 'Ha! Ha ha ha ha!', 105.5)]
+STABILITY = {}                                     # v3 stability per voice (0, .5 or 1); default 0
 
 
 def lines():
@@ -69,7 +70,7 @@ def voice(tid, vkey, text, model):
     body = {'text': text.strip(), 'model_id': model,
             'voice_settings': {'stability': .45, 'similarity_boost': .8, 'style': .4, 'speed': SPEED[vkey]}}
     if model == 'eleven_v3':                       # 0 = "creative": the widest emotional range
-        body['voice_settings'] = {'stability': 0.0, 'similarity_boost': .8}
+        body['voice_settings'] = {'stability': STABILITY.get(vkey, 0.0), 'similarity_boost': .8}
     data = json.loads(api(f'/v1/text-to-speech/{VOICES[vkey]}/with-timestamps?output_format=mp3_44100_128', body))
     with open(os.path.join(OUT, tid + '.mp3'), 'wb') as f:
         f.write(base64.b64decode(data['audio_base64']))

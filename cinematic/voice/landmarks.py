@@ -17,6 +17,9 @@ PICKS = {
                            brows=[(470, 550), (680, 544)]),
     'radiographer_m': dict(frame=(-.001, .9036, .1717), mouth=(505, 713, 95), eyes=[(385, 520, 55, 22), (618, 520, 55, 22)],
                            brows=[(390, 440), (628, 442)]),
+    # mouth under the moustache; eyes behind the round glasses (face_shot.py -- jasper -0.0057 0.775 0.20)
+    'jasper': dict(frame=(-.0057, .775, .20), mouth=(530, 628, 85), eyes=[(383, 357, 55, 25), (655, 360, 55, 25)],
+                   brows=[(385, 205), (650, 205)]),
 }
 out = {}
 for who, P in PICKS.items():

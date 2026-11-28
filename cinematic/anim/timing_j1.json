@@ -1,0 +1,129 @@
+{
+ "fps": 24,
+ "length": 92.72,
+ "lines": [
+  {
+   "t0": 9.4,
+   "t1": 15.993,
+   "who": "jasper",
+   "text": "Oh, good heavens... These pixels don't move as well as they used to!"
+  },
+  {
+   "t0": 16.293,
+   "t1": 19.093,
+   "who": "hero",
+   "text": "Your... pixels?"
+  },
+  {
+   "t0": 19.393,
+   "t1": 30.504,
+   "who": "jasper",
+   "text": "Hmm? Oh! Did I say pixels? I meant joints! These joints don't move as well as they used to. Terrible things, joints."
+  },
+  {
+   "t0": 33.404,
+   "t1": 40.219,
+   "who": "jasper",
+   "text": "Anyway! Jasper's the name. A pleasure to make your acquaintance! And you must be the radiographer."
+  },
+  {
+   "t0": 40.519,
+   "t1": 42.679,
+   "who": "hero",
+   "text": "How did you know that?"
+  },
+  {
+   "t0": 42.979,
+   "t1": 54.09,
+   "who": "jasper",
+   "text": "Scrubs, an anatomical page, and the look of someone who's just been handed far more work than they're paid for. Elementary, really."
+  },
+  {
+   "t0": 55.19,
+   "t1": 66.301,
+   "who": "jasper",
+   "text": "Oh dear. Let me guess: tall fellow, glasses, laboratory coat, and a rather unhealthy love of hearing himself talk?"
+  },
+  {
+   "t0": 66.601,
+   "t1": 69.481,
+   "who": "hero",
+   "text": "Dr Dissection. You know him?"
+  },
+  {
+   "t0": 69.781,
+   "t1": 75.781,
+   "who": "jasper",
+   "text": "Oh, I know of him. Charming manners... right up until he ruins your day."
+  },
+  {
+   "t0": 76.081,
+   "t1": 80.561,
+   "who": "hero",
+   "text": "He scattered the Atlas pages everywhere. I have to get them back."
+  },
+  {
+   "t0": 80.861,
+   "t1": 88.12,
+   "who": "jasper",
+   "text": "Then an old fellow might be able to lend a hand. Come along! Let's get you moving."
+  }
+ ],
+ "captions": [
+  {
+   "t0": 89.42,
+   "t1": 92.42,
+   "text": "CHAPTER 0 \u2014 A HELPING HAND"
+  }
+ ],
+ "cues": [
+  {
+   "t": 4.6,
+   "sfx": "tap"
+  },
+  {
+   "t": 5.4,
+   "sfx": "tap"
+  },
+  {
+   "t": 6.2,
+   "sfx": "tap"
+  },
+  {
+   "t": 6.4,
+   "sfx": "tap"
+  },
+  {
+   "t": 7.02,
+   "sfx": "step"
+  },
+  {
+   "t": 7.64,
+   "sfx": "tap"
+  },
+  {
+   "t": 8.26,
+   "sfx": "step"
+  },
+  {
+   "t": 8.88,
+   "sfx": "tap"
+  },
+  {
+   "t": 10.12,
+   "sfx": "tap"
+  },
+  {
+   "t": 11.36,
+   "sfx": "tap"
+  },
+  {
+   "t": 12.6,
+   "sfx": "tap"
+  },
+  {
+   "t": 89.42,
+   "sfx": "flourish"
+  }
+ ]
+}

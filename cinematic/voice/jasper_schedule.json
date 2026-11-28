@@ -1,0 +1,151 @@
+{
+ "length": 92.72,
+ "beats": {
+  "stretch": 30.504000000000005,
+  "groan": 30.754000000000005,
+  "straighten": 32.854000000000006,
+  "peer": 54.09,
+  "last_line_end": 88.12,
+  "pull_back": 88.32000000000001,
+  "title": 89.42,
+  "fade_out": 91.52
+ },
+ "lines": [
+  {
+   "n": 0,
+   "who": "jasper",
+   "text": "Oh, good heavens... These pixels don't move as well as they used to!",
+   "mood": "wry",
+   "ids": {
+    "jasper": "j1_00"
+   },
+   "dur": 6.592592592592593,
+   "start": 9.4,
+   "end": 15.993
+  },
+  {
+   "n": 1,
+   "who": "hero",
+   "text": "Your... pixels?",
+   "mood": "shocked",
+   "ids": {
+    "f": "j1hf_01",
+    "m": "j1hm_01"
+   },
+   "dur": 2.8,
+   "start": 16.293,
+   "end": 19.093
+  },
+  {
+   "n": 2,
+   "who": "jasper",
+   "text": "Hmm? Oh! Did I say pixels? I meant joints! These joints don't move as well as they used to. Terrible things, joints.",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j1_02"
+   },
+   "dur": 11.11111111111111,
+   "start": 19.393,
+   "end": 30.504
+  },
+  {
+   "n": 3,
+   "who": "jasper",
+   "text": "Anyway! Jasper's the name. A pleasure to make your acquaintance! And you must be the radiographer.",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j1_03"
+   },
+   "dur": 6.814814814814815,
+   "start": 33.404,
+   "end": 40.219
+  },
+  {
+   "n": 4,
+   "who": "hero",
+   "text": "How did you know that?",
+   "mood": "determined",
+   "ids": {
+    "f": "j1hf_04",
+    "m": "j1hm_04"
+   },
+   "dur": 2.16,
+   "start": 40.519,
+   "end": 42.679
+  },
+  {
+   "n": 5,
+   "who": "jasper",
+   "text": "Scrubs, an anatomical page, and the look of someone who's just been handed far more work than they're paid for. Elementary, really.",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j1_05"
+   },
+   "dur": 11.11111111111111,
+   "start": 42.979,
+   "end": 54.09
+  },
+  {
+   "n": 6,
+   "who": "jasper",
+   "text": "Oh dear. Let me guess: tall fellow, glasses, laboratory coat, and a rather unhealthy love of hearing himself talk?",
+   "mood": "wry",
+   "ids": {
+    "jasper": "j1_06"
+   },
+   "dur": 11.11111111111111,
+   "start": 55.19,
+   "end": 66.301
+  },
+  {
+   "n": 7,
+   "who": "hero",
+   "text": "Dr Dissection. You know him?",
+   "mood": "shocked",
+   "ids": {
+    "f": "j1hf_07",
+    "m": "j1hm_07"
+   },
+   "dur": 2.88,
+   "start": 66.601,
+   "end": 69.481
+  },
+  {
+   "n": 8,
+   "who": "jasper",
+   "text": "Oh, I know of him. Charming manners... right up until he ruins your day.",
+   "mood": "wry",
+   "ids": {
+    "jasper": "j1_08"
+   },
+   "dur": 6.0,
+   "start": 69.781,
+   "end": 75.781
+  },
+  {
+   "n": 9,
+   "who": "hero",
+   "text": "He scattered the Atlas pages everywhere. I have to get them back.",
+   "mood": "determined",
+   "ids": {
+    "f": "j1hf_09",
+    "m": "j1hm_09"
+   },
+   "dur": 4.48,
+   "start": 76.081,
+   "end": 80.561
+  },
+  {
+   "n": 10,
+   "who": "jasper",
+   "text": "Then an old fellow might be able to lend a hand. Come along! Let's get you moving.",
+   "mood": "amused",
+   "ids": {
+    "jasper": "j1_10"
+   },
+   "dur": 7.259259259259259,
+   "start": 80.861,
+   "end": 88.12
+  }
+ ]
+}

@@ -32,3 +32,5 @@ cinematic/mixamo/candidates/
 
 # rebuilt by cinematic/voice/mix.py (already inside the films)
 cinematic/voice/out/*.wav
+cinematic/voice/jasper_out/*.wav
+cinematic/anim/stills_j78/

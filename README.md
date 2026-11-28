@@ -4,9 +4,9 @@ A Rad-Lad retro jungle platformer that teaches anatomy. Dr Dissection has stolen
 
 ## Now playable
 - Opening cinematic, "The Theft of the Atlas" (about 2 minutes, skippable): the corridor and golden vault door, Dr Dissection taking the Atlas, the radiographer's arrival, the pages swirling and bursting across the night sky of Anatomia, the lieutenants, Dr Dissection's portal exit, and the last page landing in the radiographer's hands. Letterboxed, with camera moves, auto-advancing subtitles, close-up panels from the concept art, and a synthesised score.
-- World 1, Bone Island, Level 1-1 "Welcome to the Jungle": run, jump, roll attack, vine climbing, golden bone tokens, 2 Atlas pages, a lightbox checkpoint and an exit hut.
+- World 1, Fossil Falls, Level 1-1 "Welcome to the Jungle": run, jump, roll attack, vine climbing, golden bone tokens, 2 Atlas pages, a lightbox checkpoint and an exit hut.
 - Anatomy challenge: name the glowing bone at the plinth to rebuild the bone bridge.
-- Enemy quizzes: bump into an enemy and it asks a Bone Island anatomy question (`QBANK` in game.html). Right defeats it; wrong costs a heart, shows the answer, and the enemy stays.
+- Enemy quizzes: bump into an enemy and it asks a Fossil Falls anatomy question (`QBANK` in game.html). Right defeats it; wrong costs a heart, shows the answer, and the enemy stays.
 - Markers: "A Bone to Pick" (bridge on your first answer) "No Bones About It" (clear 1-1) and "Anatomically Correct" (clear 1-1 with no wrong enemy answers).
 
 ## Controls

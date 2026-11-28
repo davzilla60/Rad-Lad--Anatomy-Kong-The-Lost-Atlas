@@ -1,0 +1,166 @@
+{
+ "fps": 24,
+ "length": 143.83,
+ "lines": [
+  {
+   "t0": 8.6,
+   "t1": 19.869,
+   "who": "jasper",
+   "text": "Ahhh, Fossil Falls! Magnificent, isn't it? Would you believe this island grew around the remains of a single individual?"
+  },
+  {
+   "t0": 20.169,
+   "t1": 23.049,
+   "who": "hero",
+   "text": "Wait. That was actually a person?"
+  },
+  {
+   "t0": 23.349,
+   "t1": 30.026,
+   "who": "jasper",
+   "text": "Oh, indeed. Quite a remarkable fellow. Shoes must have been a nightmare."
+  },
+  {
+   "t0": 30.326,
+   "t1": 32.086,
+   "who": "hero",
+   "text": "Did the giant have a name?"
+  },
+  {
+   "t0": 32.386,
+   "t1": 36.545,
+   "who": "jasper",
+   "text": "A name? Certainly! His name was..."
+  },
+  {
+   "t0": 36.395,
+   "t1": 39.995,
+   "who": "jasper",
+   "text": "[speech muffled by drinking]"
+  },
+  {
+   "t0": 40.145,
+   "t1": 43.12,
+   "who": "jasper",
+   "text": "...and quite the fascinating history he had, too!"
+  },
+  {
+   "t0": 43.42,
+   "t1": 45.18,
+   "who": "hero",
+   "text": "Sorry, what was his\u2014"
+  },
+  {
+   "t0": 44.88,
+   "t1": 48.077,
+   "who": "jasper",
+   "text": "BUT! Enough ancient history for one day!"
+  },
+  {
+   "t0": 49.577,
+   "t1": 60.849,
+   "who": "jasper",
+   "text": "There's a whole island waiting for you, pages to recover, and a woman named Katrina Stone who knows this place better than anyone."
+  },
+  {
+   "t0": 61.149,
+   "t1": 62.429,
+   "who": "hero",
+   "text": "Hang on, I\u2014"
+  },
+  {
+   "t0": 62.179,
+   "t1": 76.931,
+   "who": "jasper",
+   "text": "Stubborn as a rock, that one! Mind your manners, keep your eyes open, and whatever you do, don't go poking about in places marked 'danger.' Usually a clue, that."
+  },
+  {
+   "t0": 78.531,
+   "t1": 82.173,
+   "who": "jasper",
+   "text": "Well now, I reckon you're ready to head off on your own."
+  },
+  {
+   "t0": 82.473,
+   "t1": 84.313,
+   "who": "hero",
+   "text": "You're not coming with me?"
+  },
+  {
+   "t0": 84.613,
+   "t1": 90.325,
+   "who": "jasper",
+   "text": "Oh, I'd go with ya, but I can't move around these levels as well as I used to."
+  },
+  {
+   "t0": 90.625,
+   "t1": 92.565,
+   "who": "hero",
+   "text": "These levels?"
+  },
+  {
+   "t0": 92.865,
+   "t1": 99.175,
+   "who": "jasper",
+   "text": "Never you mind that! But I know a trick. See, I can talk to you..."
+  },
+  {
+   "t0": 101.875,
+   "t1": 103.52,
+   "who": "jasper",
+   "text": "...like THIS!",
+   "panel": true
+  },
+  {
+   "t0": 104.82,
+   "t1": 107.22,
+   "who": "hero",
+   "text": "Jasper? Where are you?"
+  },
+  {
+   "t0": 107.52,
+   "t1": 117.018,
+   "who": "jasper",
+   "text": "Right down here, of course! No climbing, no running, and not a single step for these poor old knees.",
+   "panel": true
+  },
+  {
+   "t0": 117.318,
+   "t1": 119.078,
+   "who": "hero",
+   "text": "How are you doing that?"
+  },
+  {
+   "t0": 119.378,
+   "t1": 127.69,
+   "who": "jasper",
+   "text": "Oh, an old trick. I'll pop in if you need a hint, or if I happen to have something useful to say. Which is often!",
+   "panel": true
+  },
+  {
+   "t0": 127.99,
+   "t1": 130.23,
+   "who": "hero",
+   "text": "And what about the giant's\u2014"
+  },
+  {
+   "t0": 129.93,
+   "t1": 136.67,
+   "who": "jasper",
+   "text": "Right! Onward to Fossil Falls! You'll want to start looking for Katrina. Off you go!",
+   "panel": true
+  },
+  {
+   "t0": 138.67,
+   "t1": 141.23,
+   "who": "hero",
+   "text": "...He really doesn't like questions, does he?"
+  }
+ ],
+ "captions": [],
+ "cues": [],
+ "panel": [
+  100.225,
+  138.17
+ ]
+}
