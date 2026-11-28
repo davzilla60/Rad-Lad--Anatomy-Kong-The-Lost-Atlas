@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
-FPS, KBPS = 24, 1100
+FPS, KBPS = 24, 900                     # jsDelivr serves files up to 20 MB
 W, H = 1280, 720
 with open(os.path.join(HERE, '..', 'voice', 'jasper78_schedule.json'), encoding='utf-8') as f:
     SCHED = json.load(f)
