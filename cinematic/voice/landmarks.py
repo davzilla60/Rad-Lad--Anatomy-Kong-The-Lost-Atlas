@@ -20,6 +20,9 @@ PICKS = {
     # mouth under the moustache; eyes behind the round glasses (face_shot.py -- jasper -0.0057 0.775 0.20)
     'jasper': dict(frame=(-.0057, .775, .20), mouth=(530, 628, 85), eyes=[(383, 357, 55, 25), (655, 360, 55, 25)],
                    brows=[(385, 205), (650, 205)]),
+    # Katrina (tripo/heroine), framed tight on the face (face_shot.py -- heroine)
+    'heroine': dict(frame=(.0019, .8795, .103), mouth=(490, 783, 175), eyes=[(282, 388, 90, 38), (706, 386, 95, 38)],
+                    brows=[(330, 262), (690, 258)]),
 }
 out = {}
 for who, P in PICKS.items():

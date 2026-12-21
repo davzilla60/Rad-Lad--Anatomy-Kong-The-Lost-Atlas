@@ -34,3 +34,10 @@ cinematic/mixamo/candidates/
 cinematic/voice/out/*.wav
 cinematic/voice/jasper_out/*.wav
 cinematic/anim/stills_j78/
+
+# the male radiographer, retired 2026-12-22 (local copy only)
+_retired_male/
+
+# "An Unwelcome Visitor" working files
+cinematic/anim/stills_uv/
+cinematic/voice/visitor_out/*.wav

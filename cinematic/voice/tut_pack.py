@@ -1,5 +1,5 @@
-"""Packs the tutorial's voice takes (tut_gen.py -> tut_out/) into one audio file per
-radiographer, for the game.
+"""Packs the tutorial's voice takes (tut_gen.py -> tut_out/) into one audio file
+for the game.
 
   python tut_pack.py
 
@@ -56,7 +56,7 @@ def envelope(x):
 def main():
     os.makedirs(OUT, exist_ok=True)
     index = {}
-    for g in 'fm':
+    for g in 'f':
         parts, t = [], 0.0
         for lid, who, text in TG.LINES:
             tid = lid if who == 'jasper' else f'{lid}_{g}'
@@ -77,7 +77,7 @@ def main():
     with open(os.path.join(OUT, 'tut_voice.json'), 'w', encoding='utf-8') as f:
         json.dump(index, f, separators=(',', ':'))
     for lid, e in index.items():
-        print(f"{lid:12s} {e['f'][1]:5.2f} {e['m'][1]:5.2f}  {e['text'][:60]}")
+        print(f"{lid:12s} {e['f'][1]:5.2f}  {e['text'][:60]}")
 
 
 if __name__ == '__main__':

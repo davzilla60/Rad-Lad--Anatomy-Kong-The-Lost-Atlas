@@ -2,9 +2,9 @@
 
   python tut_gen.py [--redo] [--only s3_]
 
-Jasper is the Country Craftsman voice; the radiographer's lines are voiced twice,
-Amelia (f) and Johnny Kid (m). Takes go to tut_out/<id>.mp3 (+ .json timing);
-the radiographer's are tut_out/<id>_f.mp3 and _m.mp3. tut_pack.py builds the
+Jasper is the Country Craftsman voice; the radiographer is
+Amelia (f). Takes go to tut_out/<id>.mp3 (+ .json timing);
+the radiographer's are tut_out/<id>_f.mp3. tut_pack.py builds the
 game's audio from them. The [tags] steer eleven_v3 and are never shown.
 """
 import os
@@ -56,6 +56,19 @@ LINES = [
                            "with an unnecessary fracture."),
     ('s6_hit', 'jasper', "[wincing, then teasing] Oof! Let's try keeping the bones on the inside, shall we?"),
     ('s6_done', 'jasper', '[approving] Very good! Sometimes the wisest tactic is simply not being where the trouble is.'),
+    # The vault mission (straight after Scene 1): fallen column, broken floor, chain, then the first skeleton.
+    # It also reuses s2_*, s3_go..s3_right, s4_*, s5_wrong, s5_right and s6_obs.
+    ('v_column', 'jasper', '[dryly] Ah, a fallen column. Ancient architecture\'s way of saying, "Not today."'),
+    ('v_gap', 'jasper', "[cheerful, a little sheepish] Mind the holes in the floor! I'll take the long way round. "
+                        "You'll still hear me, don't you worry."),
+    ('v_chain', 'jasper', "[calling out, encouraging] See that chain? Up you go! Climb it, then jump across to the ledge."),
+    ('v_rattle', 'hero', "[uneasy, hushed] What's that rattling?"),
+    ('v_typical', 'jasper', "[calling out, matter-of-fact] Ah. That'll be a skeleton. Typical enemy in this region, I'm afraid."),
+    ('v_xray', 'hero', '[incredulous] Is it... holding up an X-ray?'),
+    ('v_how', 'jasper', "[encouraging] Walk right up to it and name the bone it's showing you. "
+                        "Get it right, and it goes all to pieces!"),
+    ('v_first', 'hero', '[startled] Jasper? How did you get here first?'),
+    ('v_short', 'jasper', "[breezy, innocent] Shortcut! Come along, there's a view out here you won't want to miss."),
 ]
 
 
@@ -70,7 +83,7 @@ def takes():
         if who == 'jasper':
             out.append((lid, 'jasper', text))
         else:
-            out += [(f'{lid}_{g}', g, text) for g in 'fm']
+            out += [(f'{lid}_{g}', g, text) for g in 'f']
     return out
 
 

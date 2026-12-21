@@ -26,7 +26,7 @@ VIDEO_URL = ("https://cdn.jsdelivr.net/gh/davzilla60/Rad-Lad--Anatomy-Kong-The-L
              "cinematic/anim/{}")
 AUDIO_URL = ("https://cdn.jsdelivr.net/gh/davzilla60/Rad-Lad--Anatomy-Kong-The-Lost-Atlas@main/"
              "assets/audio/{}")
-FILMS = {"f": CINE / "theft_of_the_atlas_f.mp4", "m": CINE / "theft_of_the_atlas_m.mp4"}   # made by anim/encode3d.py
+FILMS = {"f": CINE / "theft_of_the_atlas_f.mp4"}   # made by anim/encode3d.py
 
 
 def data_uri(p):
@@ -40,35 +40,40 @@ def main():
     assets = {"logo_mark": ref(A / "logo_mark.png")}
     for f in sorted((A / "sprites").glob("*.png")):
         assets[f.stem] = ref(f)
+    for f in sorted((A / "xray").glob("*.jpg")):          # real films the enemies hold up (credits: assets/xray/SOURCES.md)
+        assets["xr_" + f.stem] = ref(f)
     timing = "null"
     films = {k: f for k, f in FILMS.items() if f.exists()}
     link = lambda f: f.relative_to(ROOT).as_posix() if preview else VIDEO_URL.format(f.name)
     if (films or VIDEO.exists()) and (CINE / "timing.json").exists():
-        if len(films) == 2:
-            for k, f in films.items():
-                assets["cine_video_" + k] = link(f)
-        else:
-            assets["cine_video"] = link(VIDEO)
+        assets["cine_video"] = link(films.get("f", VIDEO))
         timing = json.dumps(json.loads((CINE / "timing.json").read_text(encoding="utf-8")))
-    # tutorial Scene 1 (Jasper): one film per radiographer, its own timing
-    tut = {k: CINE / f"tutorial_scene1_{k}.mp4" for k in ("f", "m")}
+    # tutorial Scene 1 (Jasper): its own timing
+    tut = {k: CINE / f"tutorial_scene1_{k}.mp4" for k in ("f",)}
     tut_timing = "null"
     if all(f.exists() for f in tut.values()) and (CINE / "timing_j1.json").exists():
         for k, f in tut.items():
-            assets["tut1_video_" + k] = link(f)
+            assets["tut1_video"] = link(f)
         tut_timing = json.dumps(json.loads((CINE / "timing_j1.json").read_text(encoding="utf-8")))
-    # tutorial Scenes 7-8 (the overlook): one film per radiographer, its own timing
-    t78 = {k: CINE / f"tutorial_scene78_{k}.mp4" for k in ("f", "m")}
+    # tutorial Scenes 7-8 (the overlook): its own timing
+    t78 = {k: CINE / f"tutorial_scene78_{k}.mp4" for k in ("f",)}
     t78_timing = "null"
     if all(f.exists() for f in t78.values()) and (CINE / "timing_j78.json").exists():
         for k, f in t78.items():
-            assets["tut78_video_" + k] = link(f)
+            assets["tut78_video"] = link(f)
         t78_timing = json.dumps(json.loads((CINE / "timing_j78.json").read_text(encoding="utf-8")))
-    # the tutorial's spoken lines (cinematic/voice/tut_pack.py): one mp3 per radiographer, linked like the films
+    # "An Unwelcome Visitor" (after Fossil Falls 1-3): its own timing
+    uv = {k: CINE / f"visitor_{k}.mp4" for k in ("f",)}
+    uv_timing = "null"
+    if all(f.exists() for f in uv.values()) and (CINE / "timing_uv.json").exists():
+        for k, f in uv.items():
+            assets["uv_video"] = link(f)
+        uv_timing = json.dumps(json.loads((CINE / "timing_uv.json").read_text(encoding="utf-8")))
+    # the tutorial's spoken lines (cinematic/voice/tut_pack.py): linked like the films
     au = A / "audio"
     tut_voice = "null"
-    if (au / "tut_voice.json").exists() and all((au / f"tut_voice_{k}.mp3").exists() for k in "fm"):
-        for k in "fm":
+    if (au / "tut_voice.json").exists() and all((au / f"tut_voice_{k}.mp3").exists() for k in "f"):
+        for k in "f":
             f = au / f"tut_voice_{k}.mp3"
             assets["tut_voice_" + k] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
         tut_voice = (au / "tut_voice.json").read_text(encoding="utf-8")
@@ -79,7 +84,7 @@ def main():
     src = (ROOT / "game.html").read_text(encoding="utf-8")
     out = (src.replace("/*__ASSETS__*/{}", json.dumps(assets)).replace("/*__CINE_TIMING__*/null", timing)
            .replace("/*__TUT1_TIMING__*/null", tut_timing).replace("/*__TUT_VOICE__*/null", tut_voice)
-           .replace("/*__TUT78_TIMING__*/null", t78_timing))
+           .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing))
     names = ["_preview.html"] if preview else ["index.html", "anatomy-kong.embed.html"]
     for n in names:
         (ROOT / n).write_text(out, encoding="utf-8")
