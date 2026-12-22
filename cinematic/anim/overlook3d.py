@@ -8,8 +8,12 @@ Same rigs, faces, hands, cane and mug as Scene 1 (jasper3d.py); the vault is hid
 and the overlook set (sets/overlook.py) is built away from it. The clock, lines and
 beats come from voice/jasper78_schedule.json (jasper78_mix.py), from the user's script.
 
-The portrait pass: from the cane tap on, Jasper's body on the ridge is frozen in a
-cheerful pose while he talks from a dialogue panel. The panel's portrait is a second
+The trick: he lifts the stick, strikes the ground and is gone (frames_j78_gone/ holds the same
+frames without him; encode_j78.py dissolves one into the other in gold dust, using
+frames_j78_gone/<who>/where.json). His hands really hold the stick and the mug: hold_stick and
+hold_mug move the prop, and arm_to brings the arm to it.
+
+The portrait pass: from then on Jasper talks from a dialogue panel. The panel's portrait is a second
 render of him, animated (mouth on the voice, blinks, brows, a lean toward us, a wink),
 with nothing else in it and a transparent background; encode_j78.py lays it into the
 panel. It doesn't depend on the radiographer, so it is rendered once (frames_j78p/).
@@ -25,7 +29,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'sets'))
 import jasper3d as J                            # noqa: E402  (builds nothing on import)
 import overlook as OV                           # noqa: E402
 import bpy                                      # noqa: E402
-from mathutils import Matrix, Vector            # noqa: E402
+from mathutils import Matrix, Quaternion, Vector            # noqa: E402
 
 F, C, faces = J.F, J.C, J.faces
 WHO = F.WHO
@@ -52,7 +56,10 @@ WALK = (2.4, B['stop'])                         # they come up the path while we
 OUT = V(.12, 1, 0)                              # the way the view is
 PATH_DOWN = V(5.0, 4.3, 0).normalized()         # where the path goes on, down into the valley
 SCENE8 = B['scene8']
-FREEZE = B['freeze']
+TAP = B['tap']
+VANISH = (TAP + .10, TAP + 1.0)                 # he turns to gold dust, boots first
+HER_SHOT = TAP + 1.3                            # then the cut to her, alone
+FREEZE = TAP + 1.6                              # his body's clock stops (he is gone by then)
 PANEL = (B['panel_up'] - .1, B['panel_down'] + .7)
 ln_idx = lambda n: LINES[n]
 
@@ -108,11 +115,12 @@ def build():
     # walking clips for this scene
     F.WALKS['hero'] = [(WALK[0], WALK[1], 'Walking', lambda: P2(H_START), None)]
     F.WALKS['jasper'] = [(WALK[0], WALK[1], 'Walking', lambda: P2(J_START), 'not_right')]
-    F.ACTS['hero'], F.ACTS['jasper'] = [], []
+    F.ACTS['hero'], F.ACTS['jasper'] = [(TAP + .25, TAP + 2.6, 'Surprised', 0.0)], []
     F.GRIP_TIMES[('hero', 'R')] = []
     F.GRIP_TIMES[('hero', 'L')] = []
     F.GRIP_TIMES[('jasper', 'R')] = [(-1, 999, 'fist')]
     F.GRIP_TIMES[('jasper', 'L')] = [(B['unhook'] + .3, B['rehook'] if 'rehook' in B else 42.0, 'fist')]
+    S.tea = tea_disc(S)
     S.wink = add_wink(S.jas)
     S.spark = spark_parts(coll)
     # the portrait camera's own lights (only in that pass)
@@ -185,11 +193,35 @@ def spark_parts(coll):
 REL = C.REL
 CANE_R = J.CANE_R
 MUG_HOLD = C.arm('L', 28, 22, 92)              # the mug in front of his chest
-MUG_SIP = C.arm('L', 74, 6, 120)               # up in front of his mouth
 HIP_L = C.arm('L', -12, 26, 40)                # hand to the mug on his hip
 POINT_R = C.arm('R', 84, 4, 6)
 MUG_SCALE = 1.45                 # stick out at arm's length, down the path
-TAP_UP = C.arm('R', 34, 10, 34)
+
+
+def stick_beat(t):
+    """(how far the stick is raised 0..1, the weight of the blow 0..1)"""
+    if t < TAP - 1.45 or t > TAP + 1.2:
+        return 0.0, 0.0
+    if t < TAP:
+        up = .9 * C.seg(t, TAP - 1.4, TAP - .65) + .1 * C.seg(t, TAP - .5, TAP - .22)      # up, a beat, a last inch
+        down = C.clamp((t - TAP + .2) / .2)
+        return up * (1 - down ** 2), down ** 2
+    u = t - TAP
+    return .07 * math.exp(-u * 9) * abs(math.sin(u * 17)), 1 - C.seg(t, TAP + .15, TAP + .8)
+
+
+def sip_at(t):
+    """0..1: the mug from his chest to his lips, and down again."""
+    return C.seg(t, B['sip'] - .95, B['sip'] + .05) * (1 - C.seg(t, B['lower'], B['lower'] + .95))
+
+
+def sip_tilt(t):
+    """0..1: how far the mug is tipped: a first sip, then three good gulps."""
+    a, b = B['mug'], B['lower']
+    k = .3 * C.seg(t, a - .15, a + .3)
+    for i in range(3):
+        k += .23 * C.seg(t, a + .5 + i * .85, a + 1.0 + i * .85)
+    return k * (1 - C.seg(t, b - .3, b + .3))
 
 
 def jasper_state(t):
@@ -220,7 +252,7 @@ def jasper_state(t):
     k = C.take(t, B['sip'] - .5, B['lower'] + .2, .45)
     sipk = 0.0
     if k > 0:
-        p = C.mix(p, C.merge(p, MUG_SIP, {'head': (-10, 0, 0)}), k)
+        p = C.mix(p, C.merge(p, {'head': (-2 - 13 * sip_tilt(t), 0, 0)}), k)
         lean = C.lerp(lean, 2.0, k)
         sipk = C.ease(k)
     # "Ahhh, Fossil Falls!": he straightens, fond
@@ -233,9 +265,9 @@ def jasper_state(t):
         p = C.mix(p, C.merge(p, POINT_R, {'head': (-4, 0, 0)}), k)
         lean = C.lerp(lean, 1.0, k)
     # the tap
-    k = C.take(t, B['tap'] - .75, B['tap'] - .12, .3)
-    if k > 0:
-        p = C.mix(p, C.merge(p, TAP_UP), k)
+    up, hit = stick_beat(t)
+    p['head'] = tuple(a + b for a, b in zip(p.get('head', (0, 0, 0)), (-9 * up + 7 * hit, 0, 0)))
+    lean += -7 * up + 6 * hit
     ln = line_at(t, 'jasper')
     mood = ln[4] if ln else ('amused' if t < 20 or t > B['tap'] - 1 else 'wry')
     return loc, yaw, p, lean, mood, (mug, sipk)
@@ -274,9 +306,9 @@ def hero_state(t):
         swing = math.sin((t - LINES[17][0]) * 2.4) * 48
         yaw = yaw + swing * k
         head_x = C.lerp(head_x, -4.0, k)
-    k = C.take(t, B['panel_down'] + .2, LENGTH, .6)                # quietly, to herself, at the frozen old man
+    k = C.take(t, B['panel_down'] + .2, LENGTH, .6)                # quietly, to herself, half to where he stood
     if k > 0:
-        yaw = C.ang_lerp(yaw, to_j, k * .8)
+        yaw = C.ang_lerp(yaw, C.ang_lerp(cam_dir, to_j, .45), k)
         head_x = C.lerp(head_x, 6.0, k)
     p['head'] = (head_x, 0, 0)
     ln = line_at(t, 'hero')
@@ -331,15 +363,76 @@ def gather(S, t, tj, port=False):
 
 
 # ------------------------------------------------------------------ props
+def arm_to(S, side, palm_c, palm_n, palm_a, pole, w=1.0):
+    """Bring a hand to a place: palm centre, palm normal and thumb side in world space.
+
+    Two-bone reach for shoulder and elbow (the elbow falls towards pole); the forearm takes
+    part of the hand's turn, so the wrist doesn't wring. w blends from the pose he is in."""
+    arm, hs = S.jas['arm'], S.jas['hands']
+    pbs, mw = arm.pose.bones, arm.matrix_world
+    up, fo, ha = (pbs['mixamorig:' + side + n] for n in ('Arm', 'ForeArm', 'Hand'))
+    c, n, d, a = hs.palm(side)
+    frame = lambda n_, a_: Matrix((n_, a_, (a_.cross(n_)).normalized())).transposed()
+    pn = palm_n.normalized()
+    pa = (palm_a - pn * palm_a.dot(pn)).normalized()
+    turn = (frame(pn, pa) @ frame(n, a).inverted()).to_quaternion()
+    turn = Quaternion().slerp(turn, w)
+    hand_w = mw @ ha.head
+    goal = c.lerp(palm_c, w) + turn @ (hand_w - c)
+    inv = mw.inverted()
+    rot = mw.to_quaternion()
+    qa = rot.inverted() @ turn @ rot                            # the same turn, in the rig's own space
+    want = qa @ ha.matrix.to_quaternion()
+    G, s0, e0, w0 = inv @ goal, up.head.copy(), fo.head.copy(), ha.head.copy()
+    l1, l2 = (e0 - s0).length, (w0 - e0).length
+    dist = min(max((G - s0).length, abs(l1 - l2) * 1.05), (l1 + l2) * .995)
+    u = (G - s0).normalized()
+    pl = (inv.to_3x3() @ pole).normalized()
+    old = (e0 - s0).normalized().lerp(pl, w)                    # from the elbow he has to the elbow we want
+    side_v = (old - u * old.dot(u)).normalized()
+    ca = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)
+    e1 = s0 + u * (l1 * ca) + side_v * (l1 * math.sqrt(max(0.0, 1 - ca * ca)))
+    w1 = s0 + u * dist
+
+    def spin(pb, q):
+        h = pb.head.copy()
+        pb.matrix = Matrix.Translation(h) @ q.to_matrix().to_4x4() @ Matrix.Translation(-h) @ pb.matrix
+        bpy.context.view_layer.update()
+    spin(up, (e0 - s0).rotation_difference(e1 - s0))
+    spin(fo, (ha.head - fo.head).rotation_difference(w1 - fo.head))
+    ax = (ha.head - fo.head).normalized()
+    dq = want @ ha.matrix.to_quaternion().inverted()
+    tw = 2 * math.atan2(Vector((dq.x, dq.y, dq.z)).dot(ax), dq.w)
+    tw = (tw + math.pi) % (2 * math.pi) - math.pi
+    spin(fo, Quaternion(ax, tw * .55))
+    spin(ha, want @ ha.matrix.to_quaternion().inverted())
+
+
+def facing(S):
+    yaw = S.jas['arm'].rotation_euler.z
+    f = Vector((math.sin(yaw), -math.cos(yaw), 0))
+    return f, Vector((f.y, -f.x, 0))                            # the way he faces, and his right
+
+
 def place_cane(S, t, point_k):
     c, n, d, a = S.jas['hands'].palm('Right')
     top = c + n * .026
     L_ = S.cane['L']
-    yaw = S.jas['arm'].rotation_euler.z
-    ahead = Vector((math.sin(yaw), -math.cos(yaw), 0))
+    ahead, right = facing(S)
     tip_ground = Vector((top.x, top.y, feet_z(S, top))) + ahead * .1
     axis_g = top - tip_ground
-    if point_k > 0:                                  # along the forearm, out past the fist
+    up, hit = stick_beat(t)
+    if up > 0:                                       # the trick: hand and stick lift together, and strike
+        ln = axis_g.length
+        top1 = top + V(0, 0, .34 * up) + ahead * (.13 * up) + right * (.05 * up)
+        ax0 = axis_g.normalized()
+        ax1 = (ax0 + (-ahead * .30 + right * .05) * up).normalized()      # the foot of it swings forward
+        q = ax0.rotation_difference(ax1)
+        arm_to(S, 'Right', top1 - (q @ n) * .026, q @ n, q @ a, right * .9 - ahead * .5 - V(0, 0, .5))
+        c, n, d, a = S.jas['hands'].palm('Right')
+        axis = ax1 * ln
+        tip = c + n * .026 - axis
+    elif point_k > 0:                                # along the forearm, out past the fist
         rig = S.jas['rig']
         fore = (rig.world('hand.R') - rig.world('forearm.R')).normalized()
         tip_point = top + fore * (L_ * .8)
@@ -361,33 +454,61 @@ def mouth_world(S):
     return rig.arm.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted() @ rest
 
 
-def place_mug(S):
-    mode, sipk = S._mug
+def tea_disc(S):
+    """What is in the mug: a dark disc just inside the rim."""
+    m = bpy.data.materials.new('Tea')
+    m.use_nodes = True
+    q = m.node_tree.nodes['Principled BSDF']
+    q.inputs['Base Color'].default_value = J.ak.lin('#4a2410')
+    q.inputs['Roughness'].default_value = .15
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=.029, depth=.002, location=(0, 0, 0))
+    o = bpy.context.object
+    o.name = 'JasperTea'
+    o.data.materials.append(m)
+    for c in list(o.users_collection):
+        c.objects.unlink(o)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+MUG_R, MUG_H, MUG_GRIP = .034 * MUG_SCALE, .075 * MUG_SCALE, .026 + .040 * MUG_SCALE
+
+
+def place_mug(S, t):
+    mode, _ = S._mug
+    S.tea.hide_render = mode == 'hip'
     if mode == 'hip':
         J.place_mug(S)
         S.mug.matrix_world = S.mug.matrix_world @ Matrix.Scale(MUG_SCALE, 4)
         return
+    # his fist is round the handle; the mug decides where the hand goes
+    w = C.take(t, B['unhook'] + .35, B['rehook'] - .75, .4)
+    fwd, right = facing(S)
     c, n, d, a = S.jas['hands'].palm('Left')
-    # in the fist: the mug's axis runs along the thumb side, its middle out from the palm
-    up = -a
-    if up.z < 0:
-        up = -up
-    ctr = c + n * .06
-    if sipk > 0:                                   # the sip: rim to his lips, tipped up, covering his mouth
-        mo = mouth_world(S)
-        yaw = S.jas['arm'].rotation_euler.z
-        fwd = Vector((math.sin(yaw), -math.cos(yaw), 0))
-        tilt = (V(0, 0, .25) - fwd).normalized()               # its open top toward his face, tipped up
-        lip = mo + fwd * .085 + V(0, 0, -.015)
-        ctr = ctr.lerp(lip, sipk)
-        up = up.lerp(tilt, sipk).normalized()
-    m = up.to_track_quat('Z', 'X').to_matrix().to_4x4() @ Matrix.Scale(MUG_SCALE, 4)
-    m.translation = ctr
+    k, tilt = sip_at(t), math.radians(16 + 46 * sip_tilt(t)) * C.seg(t, B['sip'] - .4, B['sip'] + .1)
+    tilt *= k
+    Z = V(0, 0, 1)
+    up = Z * math.cos(tilt) - fwd * math.sin(tilt)              # its open top comes round to his face
+    to_face = -(fwd * math.cos(tilt) + Z * math.sin(tilt))
+    th = math.radians(C.lerp(38, 48, k))
+    out = (-right * math.cos(th) - to_face * math.sin(th)).normalized()     # where the handle points: his left, and out
+    lip = mouth_world(S) + fwd * .022 - V(0, 0, .004)
+    at_lips = lip - up * (MUG_H / 2) - to_face * MUG_R
+    sway = V(0, 0, .012 * math.sin(t * 2.1)) + right * .008 * math.sin(t * 1.3)
+    chest = c - out * MUG_GRIP + fwd * .02 + sway
+    ctr = chest.lerp(at_lips, k) + fwd * (.07 * math.sin(math.pi * k))      # an arc, clear of the beard
+    if w > 0:
+        arm_to(S, 'Left', ctr + out * MUG_GRIP, -out, up, -right * .75 - V(0, 0, .8) + fwd * .15, w)
+    c, n, d, a = S.jas['hands'].palm('Left')
+    x = -n
+    m = Matrix((x, a.cross(x), a)).transposed().to_4x4() @ Matrix.Scale(MUG_SCALE, 4)
+    m.translation = c + n * MUG_GRIP
     S.mug.matrix_world = m
+    S.tea.matrix_world = m @ Matrix.Translation(V(0, 0, .0372))
 
 
 def spark(S, tip, t):
-    k = (t - B['tap']) / .55
+    k = (t - TAP) / .7
     sp = S.spark
     on = 0 <= k <= 1
     for i, s in enumerate(sp['obs']):
@@ -395,16 +516,16 @@ def spark(S, tip, t):
         if not on:
             continue
         if i == 0:                                   # the flash at the tip
-            r = .07 * math.sin(math.pi * min(1, k * 1.6)) + .005
+            r = .05 * math.sin(math.pi * min(1, k * 1.6)) + .004
             s.location, s.scale = tip + V(0, 0, .02), (r, r, r)
         else:                                        # little stars flying out
             a = i * 2 * math.pi / 8
-            dv = V(math.cos(a), math.sin(a), .9 + .3 * math.sin(i * 1.7)) * (.32 * k + .03)
+            dv = V(math.cos(a), math.sin(a), .9 + .3 * math.sin(i * 1.7)) * (.55 * k + .03)
             s.location = tip + dv + V(0, 0, -.18 * k * k)
             r = .016 * (1 - k)
             s.scale = (r, r, r)
     sp['light'].location = tip + V(0, 0, .08)
-    sp['light'].data.energy = 60.0 * max(0.0, 1 - abs(k - .2) / .8) if on else 0.0
+    sp['light'].data.energy = 22.0 * max(0.0, 1 - abs(k - .2) / .8) if on else 0.0
 
 
 # ------------------------------------------------------------------ camera
@@ -438,19 +559,20 @@ def camera(S, t):
         return
     if B['sip'] - 4.2 <= t < B['mug_end'] + 2.9:       # "His name was-" (slurp) "-and quite the history": on him
         k = C.seg(t, B['sip'] - 4.2, B['mug_end'] + 2.9)
-        fwd = (OUT - hj * .35).normalized()
-        s(S, jm + fwd * C.lerp(2.3, 2.0, k) + V(0, 0, 1.32), jh + V(0, 0, -.22), C.lerp(34, 37, k))
+        fw, rt = facing(S)                             # from his right, so the hand is behind the mug
+        s(S, jm + (fw * .93 + rt * .37).normalized() * C.lerp(2.1, 1.8, k) + V(0, 0, 1.3), jh + V(0, 0, -.2), C.lerp(35, 38, k))
         return
     if B['point'] - .2 <= t < B['point'] + 3.2:        # the point: wide, from the side, down the path he points
         mid = (jm + hm) / 2
         s(S, mid - side * 4.2 - OUT * .8 + V(0, 0, 1.35), mid + PATH_DOWN * 2.4 + V(0, 0, .8), 26)
         return
-    if B['tap'] - 1.4 <= t < B['tap'] + .7:            # the tap: low on the stick
-        tip = S.cane.location.copy()
-        s(S, tip + (hm - jm).normalized() * .9 - side * .7 + V(0, 0, .35), tip + V(0, 0, .25), 38)
+    if TAP - 1.75 <= t < HER_SHOT:                     # the trick: both of them, head to boots, the giant beyond
+        k = C.ease(C.seg(t, TAP - 1.75, HER_SHOT))
+        to_her = -hj
+        s(S, jm + to_her * C.lerp(1.05, .95, k) - side * C.lerp(3.0, 2.75, k) + V(0, 0, .8), jm + to_her * .5 + V(0, 0, .74), 32)
         return
-    if t >= B['tap'] + .7:                             # from here on the camera stays on her; he is frozen behind
-        k = C.seg(t, B['tap'] + .7, B['tap'] + 3.0)
+    if t >= HER_SHOT:                                  # from here on the camera stays on her: she is alone
+        k = C.seg(t, HER_SHOT, HER_SHOT + 2.3)
         front = (hm + V(.8, 1.9, 0) - hm).normalized()
         cpos = hm + front * C.lerp(2.6, 2.1, k) + V(0, 0, 1.5)
         s(S, cpos, hh.lerp(jh, .22) + V(0, 0, -.05), C.lerp(30, 34, k))
@@ -512,7 +634,7 @@ def apply(S, t, port=False):
     bpy.context.view_layer.update()
     pk = C.take(tj, B['point'] + .15, B['point'] + 2.3, .35)
     tip = place_cane(S, tj, pk)
-    place_mug(S)
+    place_mug(S, tj)
     S.wink.value = 1.3 * C.take(t, B['wink'], B['wink'] + .5, .12) if port else 0.0
     OV.flow(S.ov, t)
     if not port:
@@ -569,8 +691,46 @@ def portrait(S, t, path):
     set_world_visible(S, True)
 
 
+def show_jasper(S, on):
+    for o in [S.jas['arm'], *S.jas['arm'].children_recursive, S.cane, S.mug, S.tea, *S.rig_j.values()]:
+        if not on:
+            if not o.hide_render:
+                o.hide_render = True
+                S.gone.append(o)
+    if on:
+        for o in S.gone:
+            o.hide_render = False
+        S.gone = []
+
+
+def where(S):
+    """His outline on screen (px): left, top, right, bottom, and the tip of the stick."""
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    sc = bpy.context.scene
+    pts = [S.jas['rig'].world('head') + V(0, 0, .28), S.jas['arm'].location.copy()]
+    mid = (pts[0] + pts[1]) / 2
+    r_ = S.cam.matrix_world.to_3x3() @ V(1, 0, 0)
+    pts += [mid + r_ * .62, mid - r_ * .62, S.cane.location.copy()]
+    q = [wc(sc, S.cam, p) for p in pts]
+    q = [(p.x * 1280, (1 - p.y) * 720) for p in q]
+    return [q[3][0], q[0][1], q[2][0], q[1][1], *q[4]]
+
+
 def render(S, t, path):
+    S.gone = getattr(S, 'gone', [])
+    show_jasper(S, True)
     apply(S, t)
+    if t >= VANISH[0]:
+        sc = bpy.context.scene
+        if t < HER_SHOT:                               # both, for the dissolve
+            sc.render.filepath = path
+            bpy.ops.render.render(write_still=True)
+            out = os.path.join(HERE, 'frames_j78_gone', WHO)
+            os.makedirs(out, exist_ok=True)
+            path = os.path.join(out, os.path.basename(path))
+            with open(path[:-4] + '.json', 'w') as f:
+                json.dump(where(S), f)
+        show_jasper(S, False)
     if C.opt('--debug'):
         c = S.jas['hands'].palm('Left')[0]
         print('DBG', t, S._mug, 'mouth', tuple(round(x, 2) for x in mouth_world(S)), 'mug', tuple(round(x, 2) for x in S.mug.matrix_world.translation),

@@ -69,6 +69,26 @@ LINES = [
                         "Get it right, and it goes all to pieces!"),
     ('v_first', 'hero', '[startled] Jasper? How did you get here first?'),
     ('v_short', 'jasper', "[breezy, innocent] Shortcut! Come along, there's a view out here you won't want to miss."),
+    # More skeletons: two more X-rays, then a CT slice and an MRI
+    ('w_more', 'jasper', "[delighted] Oh, splendid! Though I'm afraid they do tend to travel in groups. Onwards!"),
+    ('w_many', 'hero', "[wary] How big a group?"),
+    ('w_lecture', 'jasper', "[breezily] Oh, no more than a small lecture theatre."),
+    ('w_low', 'jasper', "[helpfully] Low ceiling ahead. Tuck in and roll underneath!"),
+    ('w_two', 'jasper', "[amused] Here's another one, with a different film. Same rules as before!"),
+    ('w_three', 'jasper', "[dryly] And a third. Persistent, aren't they? You know what to do."),
+    ('w_flat', 'jasper', "[warm, then thoughtful] Very good! Identifying things on X-ray is all well and fine. "
+                         "But not all imaging is two-dimensional, you know."),
+    ('w_else', 'hero', "[curious] So what else have they got?"),
+    ('w_slice', 'jasper', "[enthusiastic] CT, for one! X-rays taken from every angle, turned into slices. "
+                          "Like a loaf of bread, only far less tasty."),
+    ('w_swing', 'jasper', "[cautioning] Careful, those weights are still swinging. Wait for your moment, then go!"),
+    ('w_ct', 'jasper', "[instructive] This one has a single slice of the chest. Imagine you're looking up from the "
+                       "patient's feet, so their right side is on your left. Two bones to name this time!"),
+    ('w_under', 'hero', "[impressed] That's like reading a map from underneath."),
+    ('w_mri', 'jasper', "[intrigued] Ah, now this one's carrying an MRI. No X-rays at all. Just a very strong magnet and some radio waves."),
+    ('w_metal', 'hero', "[dryly] Good job it isn't wearing any metal."),
+    ('w_marrow', 'jasper', "[instructive] On this scan the marrow inside the bones looks bright, and their hard outer edges look black. "
+                           "Two more bones, if you please!"),
 ]
 
 

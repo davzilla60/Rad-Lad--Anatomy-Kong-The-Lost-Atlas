@@ -4,7 +4,9 @@
   python anim/encode_j78.py --test 110.0   -> one composited still (stills_j78/panel_test.png)
 
 The picture: frames_j78/<who>/ (overlook3d.py), the same bloom and fades as Scene 1.
-The panel: from the cane tap Jasper talks from a dialogue panel like the game's own
+The trick: he strikes the ground and dissolves, boots first, into gold dust: frames_j78/ (with
+him) wipes into frames_j78_gone/ (without him), with a stick knock and a small chime.
+The panel: from the cut to her Jasper talks from a dialogue panel like the game's own
 (the purple-framed box, his name tag, the line typing out in pixel letters), sliding
 up from the bottom edge, his portrait on the left from frames_j78p/ (the portrait pass,
 animated: talking, blinking, leaning in, the wink), then sliding back down.
@@ -48,6 +50,9 @@ PY0 = H - PH - 20
 PORT = 164
 
 
+_cache = {}
+
+
 def fade(t):
     mul = 1.0
     for t0, t1, kind in FADES:
@@ -65,6 +70,88 @@ def grade(img, t):
     f = 1 - (1 - f) * (1 - cv2.resize(glow, (f.shape[1], f.shape[0]), interpolation=cv2.INTER_LINEAR).clip(0, 1))
     f = f * fade(t)
     return (f.clip(0, 1) * 255).astype(np.uint8)
+
+
+# ------------------------------------------------------------------ the vanish
+TAP = B['tap']
+VANISH = (TAP + .10, TAP + 1.0)                 # as overlook3d.py
+N_DUST = 420
+
+
+def noise():
+    if 'noise' not in _cache:
+        rng = np.random.default_rng(7)
+        n = np.zeros((H, W), np.float32)
+        for cells, w in ((18, .45), (45, .35), (120, .2)):
+            g = rng.random((cells * H // W + 2, cells + 2)).astype(np.float32)
+            n += w * cv2.resize(g, (W, H), interpolation=cv2.INTER_CUBIC)
+        _cache['noise'] = (n - n.min()) / (n.max() - n.min())
+    return _cache['noise']
+
+
+def vanish(img, f, t, who):
+    """Wipe from the frame with him to the frame without, a gold edge climbing him, dust rising."""
+    p = os.path.join(HERE, 'frames_j78_gone', who, f'f{f:04d}.png')
+    if t < VANISH[0] or not os.path.exists(p):
+        return img
+    gone = cv2.imread(p)
+    x0, y0, x1, y1, tx, ty = json.load(open(p[:-4] + '.json'))
+    k = (t - VANISH[0]) / (VANISH[1] - VANISH[0])
+    a, b = img.astype(np.float32), gone.astype(np.float32)
+    # each pixel's moment: low on him first, broken up by noise; 0..1
+    yy = np.arange(H, dtype=np.float32)[:, None]
+    when = np.clip((y1 - yy) / (y1 - y0), 0, 1) * .72 + noise() * .28
+    m = np.clip((min(k, 1.0) * 1.16 - .08 - when) / .035 + .5, 0, 1)
+    out = a * (1 - m[..., None]) + b * m[..., None]
+    if k >= 1:
+        out = b
+    him = np.clip((cv2.GaussianBlur(np.abs(a - b).max(2), (0, 0), 2) - 14) / 26, 0, 1)      # where he is
+    him[:, :max(0, int(x0 + (x1 - x0) * .14))] = 0            # (not his shadow on the grass)
+    him[:, int(x1) + 30:] = 0
+    edge = np.exp(-((when - (k * 1.16 - .08)) / .028) ** 2) * him * (k < 1.05)
+    glow = np.zeros((H, W), np.float32)
+    # dust: born on him as the edge passes, drifting up and away, fading
+    if 'dust' not in _cache:
+        rng = np.random.default_rng(3)
+        _cache['dust'] = rng.random((N_DUST, 7)).astype(np.float32)
+    cx, w = (x0 + x1) / 2, (x1 - x0) * .30
+    dust = np.zeros((H, W), np.float32)
+    for u in _cache['dust']:
+        birth = VANISH[0] + (VANISH[1] - VANISH[0]) * (u[0] * .72 + .28 * u[5])
+        life = .45 + .75 * u[4]
+        q = (t - birth) / life
+        if not 0 <= q <= 1:
+            continue
+        x = cx + (u[1] * 2 - 1) * w + (u[2] - .5) * 130 * q + 12 * np.sin(q * 5 + u[3] * 6.3)
+        y = y1 - u[0] * (y1 - y0) - (30 + 110 * u[3]) * q
+        rad = (1.2 + 2.4 * u[6] ** 2) * (1 - q * .7)
+        cv2.circle(dust, (int(x * 8), int(y * 8)), int(rad * 8), float((1 - q) * (.6 + .4 * np.sin(t * 30 + u[2] * 20))), -1, cv2.LINE_AA, 3)
+    glow = edge * .6 + dust
+    halo = cv2.GaussianBlur(glow, (0, 0), 8) * .5 + cv2.GaussianBlur(glow, (0, 0), 2.5) * .45
+    gold = np.array([70, 178, 255], np.float32)                                   # BGR
+    out = out + gold * np.clip(halo, 0, 1.3)[..., None] + np.array([95, 190, 235], np.float32) * np.clip(glow, 0, 1)[..., None]
+    return out.clip(0, 255).astype(np.uint8)
+
+
+def trick_sound():
+    """The stick's knock and a small rising chime as he goes (made here, no samples)."""
+    sr = 48000
+    n = int(LENGTH * sr)
+    x = np.zeros(n, np.float32)
+    rng = np.random.default_rng(5)
+    u = np.arange(int(.25 * sr)) / sr
+    knock = (np.sin(2 * np.pi * (150 * u + 6 * (1 - np.exp(-u * 60)))) * np.exp(-u * 32) * .55
+             + np.convolve(rng.standard_normal(len(u)), np.ones(12) / 12, 'same') * np.exp(-u * 120) * .7)
+    i = int(TAP * sr)
+    x[i:i + len(u)] += knock
+    v = np.arange(int(1.4 * sr)) / sr
+    for j, hz in enumerate((1046.5, 1318.5, 1568.0, 2093.0, 2637.0)):              # C major, going up
+        i = int((VANISH[0] + .05 + j * .13) * sr)
+        x[i:i + len(v)] += (np.sin(2 * np.pi * hz * v) + .3 * np.sin(2 * np.pi * hz * 2.76 * v) * np.exp(-v * 9)) * np.exp(-v * 4.2) * np.minimum(1, v / .004) * .085
+    path = os.path.join(HERE, 'stills_j78', 'trick.wav')
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-c:a', 'pcm_s16le', path], stdin=subprocess.PIPE)
+    p.communicate(x.astype(np.float32).tobytes())
+    return path
 
 
 # ------------------------------------------------------------------ the panel
@@ -129,7 +216,6 @@ def panel_offset(t):
     return 0.0
 
 
-_cache = {}
 
 
 def panel_base():
@@ -201,8 +287,9 @@ def audio_args(who):
     fx = (f'[2:a]aresample=48000,volume={MUSIC_DB}dB,afade=t=in:d=2.5,afade=t=out:st={LENGTH - 2.5:.2f}:d=2.5[m];'
           '[1:a]aresample=48000,asplit=2[v][sc];'
           '[m][sc]sidechaincompress=threshold=0.03:ratio=4:attack=60:release=700[md];'
-          '[v][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]')
-    return ['-i', voice, '-stream_loop', '-1', '-i', music, '-filter_complex', fx, '-map', '0:v', '-map', '[a]',
+          '[3:a]aresample=48000,aformat=channel_layouts=stereo[tr];'
+          '[v][md][tr]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]')
+    return ['-i', voice, '-stream_loop', '-1', '-i', music, '-i', trick_sound(), '-filter_complex', fx, '-map', '0:v', '-map', '[a]',
             '-c:a', 'aac', '-b:a', '128k', '-t', f'{LENGTH:.3f}']
 
 
@@ -218,7 +305,7 @@ def main(who):
         for name in frames:
             f = int(os.path.basename(name)[1:5])
             t = f / FPS
-            p.stdin.write(draw_panel(grade(cv2.imread(name), t), f, t).tobytes())
+            p.stdin.write(draw_panel(grade(vanish(cv2.imread(name), f, t, who), t), f, t).tobytes())
         p.stdin.close()
         p.wait()
     print(out, round(os.path.getsize(out) / 1048576, 1), 'MB', len(frames), 'frames')

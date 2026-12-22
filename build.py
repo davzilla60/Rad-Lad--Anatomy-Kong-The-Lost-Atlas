@@ -84,7 +84,8 @@ def main():
     src = (ROOT / "game.html").read_text(encoding="utf-8")
     out = (src.replace("/*__ASSETS__*/{}", json.dumps(assets)).replace("/*__CINE_TIMING__*/null", timing)
            .replace("/*__TUT1_TIMING__*/null", tut_timing).replace("/*__TUT_VOICE__*/null", tut_voice)
-           .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing))
+           .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing)
+           .replace("/*__FILMS__*/{}", (A / "xray" / "films.json").read_text(encoding="utf-8")))
     names = ["_preview.html"] if preview else ["index.html", "anatomy-kong.embed.html"]
     for n in names:
         (ROOT / n).write_text(out, encoding="utf-8")

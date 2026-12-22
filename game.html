@@ -142,6 +142,10 @@ html,body{background:#0d0a14;height:100%}
 @media (max-width:620px){#ak .q-fig{width:calc(var(--u)*50)}}
 /* an X-ray is the question: keep it big enough to read on a phone, and let the answers stack beside it */
 @media (max-width:620px){#ak .film .q-fig{width:min(128px,36%)}#ak .film .q-opts{grid-template-columns:1fr}#ak .film .q-opts button{padding:3px 8px}}
+#ak .wide .q-fig{width:calc(var(--u)*128)}
+@media (max-width:620px){#ak .film h3{font-size:14px;line-height:1.2}}
+#foot a{color:#ffcf3a}#foot ul{margin:4px 0 0;padding-left:18px}#foot li{margin:2px 0}
+@media (max-width:620px){#ak .wide .q-fig{width:min(190px,50%)}}
 #ak .row{display:flex;gap:calc(var(--u)*4);margin-top:calc(var(--u)*4);flex-wrap:wrap}
 #ak .btn{flex:1;font-family:var(--pix) !important;font-weight:700;font-size:max(14px,calc(var(--u)*7)) !important;padding:calc(var(--u)*3) calc(var(--u)*5) !important;border:2px solid var(--frame) !important;border-radius:8px;background:#221834 !important;white-space:nowrap}
 #ak .btn.pri{background:linear-gradient(#ffd85a,#f0a020) !important;border-color:#2a1404 !important;color:#2a1404 !important;box-shadow:inset 0 2px 0 #fff0b0,0 3px 0 #2a1404}
@@ -577,6 +581,8 @@ var FILMS = {
   wrist_pa:{ w:690, h:980, hl:"radius", bones:{
     radius:[[315,547],[350,537],[395,523],[440,502],[480,485],[505,465],[530,440],[545,418],[560,408],[578,415],[590,440],[597,480],[596,540],[588,610],[580,665],[568,725],[563,800],[563,980],[398,980],[393,900],[385,820],[378,750],[368,700],[355,660],[335,630],[318,600],[313,565]] } }
 };
+var FILMS2 = /*__FILMS__*/{};                            // assets/xray/films.json, made by tools/films.py
+for (var fk in FILMS2){ FILMS[fk] = FILMS2[fk]; FILMS[fk].hl = Object.keys(FILMS2[fk].bones)[0]; }
 // draw a film to fill (x, y, w, h), with one bone glowing. A film is never mirrored: that would swap the sides.
 function drawFilm(cx, key, x, y, w, h, hl, bold){
   var F = FILMS[key], img = SPR.xr[key], k = w / F.w, ky = h / F.h, pts = F.bones[hl];
@@ -586,11 +592,11 @@ function drawFilm(cx, key, x, y, w, h, hl, bold){
   cx.save(); cx.beginPath(); cx.rect(x, y, w, h); cx.clip();
   cx.beginPath(); pts.forEach(function(p, i){ if (i) cx.lineTo(x + p[0] * k, y + p[1] * ky); else cx.moveTo(x + p[0] * k, y + p[1] * ky); }); cx.closePath();
   cx.fillStyle = bold ? "rgba(255,196,40,.5)" : "rgba(255,200,50,.2)"; cx.fill();
-  cx.strokeStyle = "#ffcf3a"; cx.lineWidth = w * (bold ? .05 : .011); cx.lineJoin = "round"; cx.shadowColor = "rgba(255,207,58,.95)"; cx.shadowBlur = w * .035; cx.stroke();
+  cx.strokeStyle = "#ffcf3a"; var lw = Math.min(w, h * .72); cx.lineWidth = bold ? w * .05 : lw * .0105; cx.lineJoin = "round"; cx.shadowColor = "rgba(255,207,58,.95)"; cx.shadowBlur = lw * .035; cx.stroke();
   cx.restore();
 }
 function filmSpr(key){
-  var fw = 5.4, fh = 5.4 * FILMS[key].h / FILMS[key].w;
+  var fw = FILMS[key].w > FILMS[key].h ? 8 : 5.4, fh = fw * FILMS[key].h / FILMS[key].w;
   return paint(fw + .8, fh + .8, function(x){
     x.fillStyle = "#dfe8f2"; x.fillRect(0, 0, fw + .8, fh + .8);
     drawFilm(x, key, .4, .4, fw, fh, FILMS[key].hl, true);
@@ -859,7 +865,7 @@ async function buildSprites(){
   SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect();
   SPR.skel = [0, 1, 2, 3].map(function(f){ return skelSpr(f); });
   SPR.skelX = [0, 1, 2, 3].map(function(f){ return skelSpr(f, true); });
-  SPR.xr = { wrist_pa:await loadImg(ASSETS.xr_wrist_pa) };
+  SPR.xr = {}; for (var xf in FILMS) SPR.xr[xf] = await loadImg(ASSETS["xr_" + xf]);
   SPR.film = {}; for (var xk in SPR.xr) SPR.film[xk] = filmSpr(xk);
   SPR.bits = skelBits();
   // Jasper, rendered from his 3D model (cinematic/anim/jasper_sprites.py); a stand-in if the art is missing
@@ -944,17 +950,32 @@ function buildTut(){
    first skeleton with its X-ray, and out through the gold door.
    tiles: 1 stone, 2 hanging slab, 3 chain, 7 the fallen column
    ---------------------------------------------------------------------- */
-var VX = { jas0:11, col:21, gap0:33, gap1:42, chain:49, ledge0:50, ledge1:60, page:55, skelGo:69, skelStop:78, door:89 };
+var VX = { jas0:11, col:21, gap0:33, gap1:42, chain:49, ledge0:50, ledge1:60, page:55, low0:87, low1:90, chain2:171, ledge2:172, ledge3:177, door:212,
+  holes:[[33, 42], [110, 118], [178, 187]], swings:[144, 150] };
+// the skeletons, in order: where the player sets one off, where it stops, what it carries
+var VSKEL = [
+  { go:69,  stop:78,  film:"wrist_pa",  quiz:"wrist" },
+  { go:96,  stop:105, film:"knee_lat",  quiz:"knee" },
+  { go:124, stop:133, film:"ankle_lat", quiz:"ankle" },
+  { go:156, stop:165, film:"chest_ct",  quiz:"ct" },
+  { go:192, stop:201, film:"knee_mri",  quiz:"mri" }
+];
 function buildVault(){
-  LV.id = "vault"; LV.cols = 98; LV.name = "Inside the Vault"; LV.pageTotal = 1;
+  LV.id = "vault"; LV.cols = 221; LV.name = "Inside the Vault"; LV.pageTotal = 1;
   LV.g = new Uint8Array(LV.cols * LV.rows); LV.ents = []; LV.bx0 = 0; LV.bn = 0;
   function G(x0, x1, h){ for (var x = x0; x <= x1; x++) for (var y = 14 - h; y < 14; y++) lvSet(x, y, 1); }
   function plat(x, y, n){ for (var i = 0; i < n; i++) lvSet(x + i, y, 2); }
   G(0, VX.gap0 - 1, 3); G(VX.gap1 + 1, VX.ledge0 - 1, 3);
   for (var x = VX.col; x <= VX.col + 1; x++) for (var y = 9; y <= 10; y++) lvSet(x, y, 7);
   plat(VX.gap0 + 2, 10, 2); plat(VX.gap0 + 6, 9, 2);                     // slabs hanging over the hole
-  for (y = 2; y <= 10; y++) lvSet(VX.chain, y, 3);
-  G(VX.ledge0, VX.ledge1, 8); G(VX.ledge1 + 1, VX.ledge1 + 2, 6); G(VX.ledge1 + 3, LV.cols - 1, 3);
+  for (y = 2; y <= 10; y++){ lvSet(VX.chain, y, 3); lvSet(VX.chain2, y, 3); }
+  G(VX.ledge0, VX.ledge1, 8); G(VX.ledge1 + 1, VX.ledge1 + 2, 6); G(VX.ledge1 + 3, VX.holes[1][0] - 1, 3);
+  for (x = VX.low0; x <= VX.low1; x++) for (y = 0; y <= 9; y++) lvSet(x, y, 1);                   // the low tunnel: only a roll fits
+  plat(112, 10, 2); plat(115, 8, 2);
+  G(VX.holes[1][1] + 1, VX.ledge2 - 1, 3); G(VX.ledge2, VX.ledge3, 8);
+  plat(180, 7, 3); plat(185, 9, 2);
+  G(VX.holes[2][1] + 1, LV.cols - 1, 3);
+  VX.swings.forEach(function(tx, i){ lvEnt("swing", tx, 1, { x:tx * T + 8, y:18, len:132, ph:i * 1.9, bx:0, by:0 }); });
   lvEnt("page", VX.page, 4, { id:"t1", y:5 * T + 1, wait:true });
   LV.exitX = 1e9; LV.start = { x:3 * T + 4, y:11 * T }; LV.totalTok = 0; LV.sinkX = VX.door - 1;
 }
@@ -1285,9 +1306,11 @@ function vaultArt(){
   var dx = VX.door * T, dy = gy - 50;
   for (i = 0; i < 18; i++){ var a = i / 18 * 6.283; x.save(); x.translate(dx + Math.cos(a) * 55, dy + Math.sin(a) * 55); x.rotate(a + Math.PI / 2); x.fillStyle = i % 2 ? "#8a765a" : "#75634a"; x.fillRect(-9.4, -6, 18.8, 13); x.fillStyle = "rgba(255,230,180,.22)"; x.fillRect(-9.4, -6, 18.8, 1.2); x.restore(); }
   // the hole in the floor: black, with a ragged edge of broken paving
-  var h0 = VX.gap0 * T, h1 = (VX.gap1 + 1) * T;
+  VX.holes.forEach(function(hq){
+  var h0 = hq[0] * T, h1 = (hq[1] + 1) * T;
   x.fillStyle = lin(x, 0, gy - 22, 0, gy + 20, [[0, "rgba(4,3,2,0)"], [.5, "rgba(4,3,2,.8)"], [1, "#040302"]]); x.fillRect(h0, gy - 22, h1 - h0, H - gy + 22);
   [[h0, 1], [h1, -1]].forEach(function(q){ poly(x, [[q[0], gy], [q[0] + 9 * q[1], gy + 1], [q[0] + 5 * q[1], gy + 6], [q[0] + 7 * q[1], gy + 11], [q[0], gy + 18]], "#6a583e"); });
+  });
   // stone blocks
   for (var ty = 0; ty < LV.rows; ty++) for (var tx = 0; tx < LV.cols; tx++){
     var v = LV.g[ty * LV.cols + tx], X = tx * T, Y = ty * T;
@@ -1311,7 +1334,8 @@ function vaultArt(){
       for (var k = 0; k < 4; k++){ x.strokeStyle = k % 2 ? "#e0b850" : "#a87c28"; x.lineWidth = 1.3; x.beginPath(); x.ellipse(X + 8, Y + 2 + k * 4, k % 2 ? .8 : 2.1, 2.7, 0, 0, 7); x.stroke(); }
     }
   }
-  x.fillStyle = "#6a563c"; x.fillRect(VX.chain * T + 1, 1.6 * T, 14, 6); x.fillStyle = "#0a0705"; x.fillRect(VX.chain * T + 7, 0, 2, 1.6 * T);
+  [VX.chain, VX.chain2].forEach(function(cq){ x.fillStyle = "#6a563c"; x.fillRect(cq * T + 1, 1.6 * T, 14, 6); x.fillStyle = "#0a0705"; x.fillRect(cq * T + 7, 0, 2, 1.6 * T); });
+  VX.swings.forEach(function(sq){ x.fillStyle = "#8a7454"; x.fillRect(sq * T - 2, 0, 20, 15); x.fillStyle = "#c4ac84"; x.fillRect(sq * T - 4, 14, 24, 4); });
   // the fallen column: its broken end faces us, the shaft runs back into the hall
   var cx = VX.col * T + 16, cy = 9 * T + 16;
   poly(x, [[cx - 10, cy - 14], [cx + 58, cy - 38], [cx + 62, cy - 32], [cx + 59, cy - 28], [cx + 65, cy - 23], [cx + 62, cy - 17], [cx + 15, cy + 3]], lin(x, cx + 10, cy - 34, cx + 26, cy, [[0, "#a08a68"], [1, "#4a3c2a"]]));
@@ -1326,7 +1350,7 @@ function vaultArt(){
   x.fillStyle = "#dcc8a0"; x.fillRect(px - 9, py - 15, 18, 3); x.fillStyle = "#c99a30"; x.fillRect(px - 7, py - 9, 14, 1.4);
   return c;
 }
-var VTORCH = [[7, 8], [17, 8], [28, 8], [45, 8], [53, 3], [66, 7], [74, 7], [82, 7]];
+var VTORCH = [[7, 8], [17, 8], [28, 8], [45, 8], [53, 3], [66, 7], [74, 7], [83, 7], [94, 7], [102, 7], [108, 7], [121, 7], [130, 7], [139, 7], [147, 7], [155, 7], [163, 7], [169, 8], [175, 3], [190, 7], [198, 7], [205, 7]];
 function drawVaultDoor(cam){
   var x0 = VX.door * T - cam, y0 = 11 * T - 50, r = 48, k = S.doorK; if (x0 < -170 || x0 > W + 120) return;
   g.save(); g.beginPath(); g.arc(x0, y0, r + 1, 0, 7); g.clip();
@@ -1350,6 +1374,16 @@ function drawFlash(x, y, t){
   g.fillStyle = "rgba(255,255,255," + burst + ")"; g.fillRect(-w / 2, -h / 2, w, h);
   g.restore();
   g.globalCompositeOperation = "lighter"; glow(x, y, 9 + burst * 15, "rgba(170,210,255,A)", (.25 + burst * .6) * k); g.globalCompositeOperation = "source-over";
+}
+// a stone weight swinging on a chain
+function drawSwing(e, cam){
+  var x0 = e.x - cam, y0 = e.y, bx = e.bx - cam, by = e.by, n = 22;
+  for (var i = 1; i < n; i++){ g.fillStyle = i % 2 ? "#8c8270" : "#4a4236"; g.fillRect(snap(x0 + (bx - x0) * i / n) - .7, snap(y0 + (by - y0) * i / n) - 1.6, 1.4, 3.4); }
+  shadow(bx, 11 * T, 5);
+  g.save(); g.translate(bx, by); g.rotate(-Math.atan2(e.bx - e.x, by - y0));
+  ell(g, 0, 0, 10, 10, "#120d08"); ell(g, 0, 0, 9.2, 9.2, lin(g, -8, -8, 7, 8, [[0, "#d8c49c"], [.45, "#927c5a"], [1, "#443624"]]));
+  ell(g, -2.8, .5, 1.9, 2.4, "#2a2018"); ell(g, 2.8, .5, 1.9, 2.4, "#2a2018"); poly(g, [[0, 2.6], [-1, 4.6], [1, 4.6]], "#2a2018");   // carved like a skull
+  g.fillStyle = "#c99a30"; g.fillRect(-3, -11.5, 6, 3); g.restore();
 }
 // the skeleton's bones, tumbling and then lying where they fall
 function bonesStep(dt){
@@ -1571,6 +1605,7 @@ function step(dt){
   if (P.roll > 0){
     P.roll -= dt;
     P.vx = P.face * ROLLV * (P.roll > .1 ? 1 : .55 + P.roll * 4.5);
+    if (P.roll < .06 && lowRoof()) P.roll = .06;
     if (P.roll <= 0) P.roll = 0;
   } else {
     if (dir) P.face = dir;
@@ -1582,7 +1617,7 @@ function step(dt){
     for (var i = 0; i < 4; i++) puff(P.x - P.face * 4, P.y, "#e8dcc0");
   }
   P.coy = P.ground ? .09 : Math.max(0, P.coy - dt);
-  if (P.jbuf > 0 && (P.coy > 0 || (P.roll > 0 && P.rollJump))){
+  if (P.jbuf > 0 && !(P.roll > 0 && lowRoof()) && (P.coy > 0 || (P.roll > 0 && P.rollJump))){
     if (P.roll > 0){ P.vx = P.face * 165; P.roll = 0; P.rollJump = false; }
     P.vy = -JUMPV; P.jbuf = 0; P.coy = 0; P.ground = false; SFX.play("jump");
   }
@@ -1605,6 +1640,7 @@ function climbStep(dt, dir, U, D){
   if (tileAt(tx, Math.floor((P.y - 12) / T)) !== 3){ P.climb = false; P.grabCD = .3; return; }
   if (P.jbuf > 0){ P.climb = false; P.jbuf = 0; P.vy = -265; P.vx = dir * 125; P.grabCD = .3; SFX.play("jump"); }
 }
+function lowRoof(){ var ty = Math.floor((P.y - 21) / T); return solidAt(Math.floor((P.x - P.w / 2) / T), ty) || solidAt(Math.floor((P.x + P.w / 2) / T), ty); }
 function ph(){ return P.roll > 0 ? 14 : 22; }
 function moveX(dt){
   P.x += P.vx * dt;
@@ -1647,11 +1683,15 @@ function afterMove(dt){
       e.x += e.dir * 22 * dt; if (e.x < e.x0 + 8){ e.x = e.x0 + 8; e.dir = 1; } if (e.x > e.x1 + 8){ e.x = e.x1 + 8; e.dir = -1; }
       if (overlap(e, 12, 28) && P.inv <= 0 && S.mode === "play"){ hurt(e.x); if (S.tut) S.tut.hit = true; }
       return;
+    } else if (e.kind === "swing"){                     // low only as it passes the middle: time a run, or roll under
+      var sa = Math.sin(e.t * 1.9 + e.ph) * .86; e.bx = e.x + Math.sin(sa) * e.len; e.by = e.y + Math.cos(sa) * e.len;
+      if (Math.abs(P.x - e.bx) < 10 && e.by + 6 > P.y - ph() && P.inv <= 0 && S.mode === "play") hurt(e.bx);
+      return;
     } else if (e.kind === "xskel"){                     // walks in, stops, holds up its film; there is no way past it but the answer
       if (e.flash > 0) e.flash -= dt;
       if (e.walking){ e.x -= 38 * dt; if (e.x <= e.stop){ e.x = e.stop; e.walking = false; SFX.play("clack"); } }
       if (P.x > e.x - 38){ P.x = e.x - 38; if (P.vx > 0) P.vx = 0; }
-      if (e.ready && !e.walking && S.mode === "play" && P.ground && P.x > e.x - 58){ P.vx = 0; P.roll = 0; openQuiz(PUZZLES.wrist, { kind:"xskel", e:e }); }
+      if (e.ready && !e.walking && S.mode === "play" && P.ground && P.x > e.x - 58){ P.vx = 0; P.roll = 0; openQuiz(PUZZLES[e.quiz], { kind:"xskel", e:e }); }
       return;
     } else if (e.kind === "door"){
       return;
@@ -1814,6 +1854,7 @@ function render(){
       case "spiky": drawSpr(SPR.spiky[fr], sx, e.y + .5, e.dir > 0); break;
       case "bat": drawSpr(SPR.bat[Math.floor(e.t * 8) % 2], sx, e.y, e.dir > 0); break;
       case "skel": shadow(sx, e.y, 7); drawSpr(SPR.skel[Math.floor(e.t * 5) % 4], sx, e.y + .5, e.dir < 0); break;
+      case "swing": drawSwing(e, cam); break;
       case "xskel":                                       // the film is drawn on its own so it is never mirrored
         var fst = e.walking ? Math.floor(e.t * 7) % 4 : 0, fl = e.flash;
         shadow(sx, e.y, 8); drawSpr((fl > 0 ? SPR.skelX : SPR.skel)[fst], sx, e.y + .5, e.dir < 0);
@@ -2456,6 +2497,8 @@ var PROMPTS = {
   avoid:{ t:"WATCH YOUR STEP", acts:["jump"], s:"Time your run, or jump over the skeleton" },
   column:{ t:"JUMP", acts:["jump"], s:"Jump over the fallen column" },
   slabs:{ t:"JUMP", acts:["jump"], s:"Use the hanging slabs to cross the hole" },
+  roll:{ t:"ROLL", acts:["roll"], s:"Roll through the low tunnel" },
+  swing:{ t:"WATCH YOUR HEAD", acts:["roll"], s:"Time your run past the weights, or roll under them" },
   climb:{ t:"CLIMB", acts:["up"], s:"Climb the chain, then jump right to the ledge" },
   challenge:{ t:"SKELETON CHALLENGE", acts:[], s:"Walk up to the skeleton to face its question" }
 };
@@ -2634,26 +2677,59 @@ async function runVaultTutorial(){
   if (live()) hidePrompt();
   await quiet();
   if (S.pages.t1) await says("s4_got", "s4_how", "s4_retire");
-  // 6. the first skeleton
-  await tutWait(function(){ return P.x > VX.skelGo * T && P.ground; });
-  cp(VX.skelGo - 2);
-  var sk = null;
-  if (live()){
-    SFX.play("rattle");
-    sk = lvEnt("xskel", VX.skelStop, 10, { x:Math.max(S.cam + W + 24, VX.skelStop * T + 60), stop:VX.skelStop * T + 8, dir:-1, film:"wrist_pa", walking:true, ready:false, flash:0 });
+  // 6. the skeletons. Each one walks on when the player reaches its mark, whatever Jasper is saying, and blocks the way.
+  async function meet(i, before, after_, how){
+    var sk = sks[i];
+    await tutWait(function(){ return sk.e; });
+    if (!live()) return;
+    var e = sk.e;
+    if (live() && i) await quiet();
+    if (live()) SFX.play("rattle");
+    await says.apply(null, before);
+    await tutWait(function(){ return !e.walking; });
+    if (live()){ e.flash = FLASH; SFX.play("flash"); }
+    if (!how){ await after(.5); if (live()){ e.ready = true; showPrompt("challenge"); } }   // later ones: ready at once, he explains as they look
+    if (after_.length && live() && e.alive) await says.apply(null, after_);
+    if (how){
+      if (live() && P.x < e.x - 70) await says("s6_obs");       // no small talk if they are already at the film
+      await says("v_how");
+      if (live()){ e.ready = true; showPrompt("challenge"); }
+    }
+    await tutWait(function(){ return !e.alive; });
+    if (live()) hidePrompt();
+    await after(1.1); await quiet();
   }
-  await says("v_rattle");
-  if (live()) SFX.play("rattle");
-  await says("v_typical");
-  await tutWait(function(){ return !sk.walking; });
-  if (live()){ sk.flash = FLASH; SFX.play("flash"); }
-  await says("v_xray");
-  if (live() && P.x < sk.x - 70) await says("s6_obs");         // no small talk if they are already at the film
-  await says("v_how");
-  if (live()){ sk.ready = true; showPrompt("challenge"); }
-  await tutWait(function(){ return !sk.alive; });
-  if (live()) hidePrompt();
-  await after(1.3);
+  // a prompt (and a word from Jasper, if he isn't mid-sentence) while the player is between two columns
+  async function tip(x0, x1, key, line){
+    await tutWait(function(){ return P.x > x0 * T; });
+    if (!live()) return;
+    showPrompt(key); if (line) bark(line, true);
+    await tutWait(function(){ return P.x > x1 * T && P.ground; });
+    if (live() && S.promptK === key) hidePrompt();
+    cp(x1 + 1, P.y);
+  }
+  var sks = VSKEL.map(function(q, i){
+    var o = { e:null };
+    tutWait(function(){ return P.x > q.go * T && P.ground; }).then(function(){
+      if (!live()) return;
+      cp(q.go - 2); if (!i) SFX.play("rattle");
+      o.e = lvEnt("xskel", q.stop, 10, { x:Math.max(S.cam + W + 24, q.stop * T + 60), stop:q.stop * T + 8, dir:-1, film:q.film, quiz:q.quiz, walking:true, ready:false, flash:0 });
+    });
+    return o;
+  });
+  tip(VX.low0 - 5, VX.low1 + 1.5, "roll", "w_low");
+  tip(VX.holes[1][0] - 4, VX.holes[1][1] + 1, "slabs");
+  tip(VX.swings[0] - 7, VX.swings[1] + 4, "swing", "w_swing");
+  tip(VX.chain2 - 4, VX.ledge2 + .5, "climb");
+  tip(VX.ledge3 - 1, VX.holes[2][1] + 1, "slabs");
+  await meet(0, ["v_rattle", "v_typical"], ["v_xray"], true);
+  await says("w_more", "w_many", "w_lecture");
+  await meet(1, ["w_two"], []);
+  await meet(2, ["w_three"], []);
+  await says("w_flat", "w_else", "w_slice");                    // on from flat films to slices
+  await meet(3, [], ["w_ct"]);
+  await says("w_under");
+  await meet(4, ["w_mri", "w_metal"], ["w_marrow"]);
   if (live()) S.jas = { x:(VX.door - 5) * T, y:gy, face:-1, tx:null, spd:34, anim:0, behind:1, bt:1, tapT:0, k:false };   // somehow already there, in the shadows
   await quiet(); await says("s5_right");
   // 7. out through the gold door
@@ -2746,6 +2822,60 @@ var PUZZLES = {
              "The ulna runs beside it, on the little finger (medial) side."],
     go:"Crumble the skeleton", nudge:true,
     caption:"X-ray: normal left wrist, PA view. The thumb is on the right."
+  },
+  knee: {
+    kick:"SKELETON CHALLENGE", film:"knee_lat", highlight:"patella",
+    prompt:"This X-ray shows a knee from the side. Which bone is glowing?",
+    options:["Patella", "Fibula", "Femur", "Tibia"], answer:"Patella",
+    where:{ Fibula:"the thin bone at the back of the lower leg", Femur:"the big thigh bone above the joint", Tibia:"the big shin bone below the joint" },
+    hint:"It's a small bone that sits by itself, in front of the joint.",
+    explain:["The patella is the kneecap. It sits in the tendon of the quadriceps, the big thigh muscle.",
+             "That makes it a sesamoid bone: one that forms inside a tendon.",
+             "It moves the tendon away from the joint, which gives the thigh muscle better leverage."],
+    go:"Crumble the skeleton", nudge:true, caption:"X-ray: normal right knee, lateral view. The front of the knee is on the left."
+  },
+  ankle: {
+    kick:"SKELETON CHALLENGE", film:"ankle_lat", highlight:"calcaneus",
+    prompt:"This X-ray shows an ankle from the side. Which bone is glowing?",
+    options:["Calcaneus", "Talus", "Navicular", "Tibia"], answer:"Calcaneus",
+    where:{ Talus:"the bone above it, which forms the ankle joint with the tibia and fibula", Navicular:"further forward, in front of the talus", Tibia:"the shin bone at the top of the image" },
+    hint:"It's the largest bone in the foot, at the very back.",
+    explain:["The calcaneus is the heel bone, and the largest bone in the foot.",
+             "The Achilles tendon attaches to the back of it.",
+             "The talus sits on top, passing the body's weight down from the leg."],
+    go:"Crumble the skeleton", nudge:true, caption:"X-ray: normal left ankle, lateral view. The toes point to the left."
+  },
+  ct: {
+    kick:"CT CHALLENGE", film:"chest_ct", go:"Crumble the skeleton", nudge:true,
+    caption:"CT: one axial slice through the chest, seen from the feet. The front is at the top, and the patient's right is on your left.",
+    steps:[
+      { highlight:"sternum", prompt:"This is a CT slice through the chest. Which bone is glowing?",
+        options:["Sternum", "Clavicle", "Thoracic vertebra", "Rib"], answer:"Sternum",
+        where:{ Clavicle:"the collarbone, which is higher up than this slice", "Thoracic vertebra":"at the back, in the midline", Rib:"one of the thin curved bones around the sides of the chest" },
+        hint:"The front of the chest is at the top. Which bone is in the midline there?",
+        explain:["The sternum is the breastbone. The upper ribs join it through their cartilages.", "In a slice you only see it cut across, so a long flat bone looks like a small bar.", "The heart and great vessels lie just behind it."] },
+      { highlight:"scapula", prompt:"Same slice, another bone. Which one is glowing now?",
+        options:["Scapula", "Rib", "Humerus", "Clavicle"], answer:"Scapula",
+        where:{ Rib:"closer in, curving around the lung", Humerus:"the upper arm bone, which isn't on this slice", Clavicle:"the collarbone, which is higher up and at the front" },
+        hint:"It lies behind the ribs, with muscle on both sides of it.",
+        explain:["The scapula is the shoulder blade. Cut across, its thin flat body looks like a slanting line.", "This is the patient's right scapula, even though it's on the left of the image.", "Muscles of the rotator cuff lie on both sides of it."] }
+    ]
+  },
+  mri: {
+    kick:"MRI CHALLENGE", film:"knee_mri", go:"Crumble the skeleton", nudge:true,
+    caption:"MRI: one sagittal slice through a right knee. Marrow is bright and the hard outer bone is black. The front is on the left.",
+    steps:[
+      { highlight:"femur", prompt:"This is an MRI slice through a knee, seen from the side. Which bone is glowing?",
+        options:["Femur", "Tibia", "Patella", "Fibula"], answer:"Femur",
+        where:{ Tibia:"the shin bone, below the joint", Patella:"the small bone at the front of the knee", Fibula:"the thin bone on the outer side, which isn't on this slice" },
+        hint:"It's the bone above the joint.",
+        explain:["The femur is the thigh bone, the longest bone in the body.", "Its marrow is bright here because it's full of fat.", "The rounded end is a condyle, covered in smooth cartilage."] },
+      { highlight:"tibia", prompt:"Same slice, another bone. Which one is glowing now?",
+        options:["Tibia", "Femur", "Fibula", "Talus"], answer:"Tibia",
+        where:{ Femur:"the thigh bone, above the joint", Fibula:"thinner, on the outer side, and isn't on this slice", Talus:"down in the ankle" },
+        hint:"It's the bone below the joint, and it carries the weight.",
+        explain:["The tibia is the shin bone. It carries most of the body's weight below the knee.", "Its flat top is the tibial plateau, where the femur rests.", "MRI also shows what X-ray can't: the cartilage, ligaments and muscles around the bones."] }
+    ]
   }
 };
 // Fossil Falls enemy questions: bones, joints and landmarks. "highlight" shows the
@@ -2842,6 +2972,11 @@ function nextQuestion(){
 }
 // ctx.kind: "bridge" (retry until right) or "foe" (one answer: right defeats it, wrong costs a heart)
 function openQuiz(q, ctx){
+  if (q.steps){                                          // several bones on one image, asked in turn
+    ctx.set = q; ctx.i = ctx.i || 0; var last = ctx.i === q.steps.length - 1;
+    q = Object.assign({}, q, q.steps[ctx.i], { steps:null, kick:q.kick + " · BONE " + (ctx.i + 1) + " OF " + q.steps.length });
+    if (!last) q.go = "Next bone";
+  }
   QZ = { q:q, ctx:ctx, tries:0, done:false, right:false };
   S.mode = "quiz"; hint(""); KEY = {}; PAD = {};
   var foe = ctx.kind === "foe" ? FOES[ctx.e.kind] : null;
@@ -2849,9 +2984,9 @@ function openQuiz(q, ctx){
   $("qPrompt").textContent = q.prompt;
   $("qCap").textContent = q.highlight ? (q.caption || "Atlas plate: adult skeleton, anterior view. Concept drawing.") : foe ? "“" + foe.line + "”" : "";
   $("qFb").innerHTML = ""; $("qGo").hidden = true;
-  var qc = $("qCv"); qc.width = q.film ? 480 : 240; qc.height = q.film ? 682 : 336; qc.style.aspectRatio = q.film ? "480/682" : "";
-  $("quiz").classList.toggle("film", !!q.film);
-  if (q.film) drawFilm(qc.getContext("2d"), q.film, 0, 0, 480, 682, q.highlight);
+  var qc = $("qCv"), fq = q.film ? FILMS[q.film] : null, wide = fq && fq.w > fq.h; qc.width = fq ? (wide ? 780 : 480) : 240; qc.height = fq ? Math.round(qc.width * fq.h / fq.w) : 336; qc.style.aspectRatio = fq ? qc.width + "/" + qc.height : "";
+  $("quiz").classList.toggle("film", !!q.film); $("quiz").classList.toggle("wide", !!wide);
+  if (q.film) drawFilm(qc.getContext("2d"), q.film, 0, 0, qc.width, qc.height, q.highlight);
   else if (q.highlight) drawSkeleton($("qCv").getContext("2d"), q.highlight); else drawFoe($("qCv").getContext("2d"), ctx.e.kind);
   var box = $("qOpts"); box.innerHTML = "";
   shuffle(q.options).forEach(function(o, i){
@@ -2887,6 +3022,7 @@ function answer(b){
 function closeQuiz(){
   if (!QZ || !QZ.done) return;
   $("quiz").classList.remove("on"); var z = QZ; QZ = null; S.mode = "play";
+  if (z.ctx.set && z.ctx.i < z.ctx.set.steps.length - 1){ z.ctx.i++; openQuiz(z.ctx.set, z.ctx); return; }
   if (z.ctx.kind === "door"){ S.doorT = 0; SFX.play("grind"); SFX.play("magic"); say_live("The carved door opens"); return; }
   if (z.ctx.kind === "xskel"){ crumble(z.ctx.e); say_live("The skeleton crumbles into a pile of bones"); return; }
   if (z.ctx.kind === "bridge"){
@@ -2957,6 +3093,9 @@ async function startGame(){
   SFX.ensure(); newRun(); S.mode = "intro";
   if (location.hash === "#visitor" && UV_TIMING){     // testing: straight to the after-1-3 cutscene
     S.fade = S.fadeTo = 1; await visitorCutscene(); showTitle(); return;
+  }
+  if (location.hash === "#overlook" && TUT78_TIMING && ASSETS.tut78_video){     // testing: straight to the overlook film (Scenes 7-8)
+    S.fade = S.fadeTo = 1; await videoCutscene(TUT78_TIMING, ASSETS.tut78_video, false); showTitle(); return;
   }
   if (location.hash === "#vault"){ S.seenIntro = true; S.tutDone = false; S.fade = S.fadeTo = 1; }   // testing: straight to the vault mission
   if (!S.seenIntro){
@@ -3076,10 +3215,19 @@ document.addEventListener("touchstart", function once(){ if (!TOUCH){ TOUCH = tr
 /* ======================================================================
    BOOT
    ====================================================================== */
+// every medical image in the game: what, who, link, link text, licence, licence link. All allow commercial use.
+var IMAGE_CREDITS = [
+  ["Wrist X-ray", "Häggström M. X-ray of normal wrist by dorsoplantar projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_wrist_by_dorsoplantar_projection_(crop).jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  ["Knee X-ray", "Häggström M. X-ray of a normal knee by lateral projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_lateral_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  ["Ankle X-ray", "Häggström M. X-ray of normal ankle, lateral.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_lateral.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  ["Chest CT", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0197, one axial slice. Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["Knee MRI", "Adapted from: Vivekanandan JN, Usman JB (2026). A Three-Dimensional Lower Extremity Musculoskeletal Geometry Model of An Asian Male, one sagittal T1 slice. Universiti Malaya Research Data Repository.", "https://doi.org/10.22452/RD/5T6TZ7", "doi:10.22452/RD/5T6TZ7", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"]
+];
 function footer(){
   $("foot").innerHTML = "<details><summary>Educational use only; not for clinical decisions. Credits ▸</summary><p>Anatomy Kong: The Lost Atlas, a Rad-Lad game. " +
     "All characters, levels and art are original. Character designs and portraits are from Rad-Lad's concept art for Dr Dissection and the radiographer. " +
-    "Wrist X-ray: Mikael Häggström, Wikimedia Commons, CC0.</p></details>";
+    "</p><p><b>Medical images</b> (each one resized or cropped, with the bone outline added by Rad-Lad)</p><ul>" +
+    IMAGE_CREDITS.map(function(c){ return "<li><b>" + c[0] + ":</b> " + c[1] + " <a href=\"" + c[2] + "\" target=\"_blank\" rel=\"noopener\">" + c[3] + "</a>. Licence: <a href=\"" + c[5] + "\" target=\"_blank\" rel=\"noopener\">" + c[4] + "</a>.</li>"; }).join("") + "</ul></details>";
 }
 (async function boot(){
   try { await Promise.race([document.fonts.load("700 20px 'Pixelify Sans'"), new Promise(function(r){ setTimeout(r, 1500); })]); } catch (e){}

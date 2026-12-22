@@ -99,7 +99,7 @@ def build():
         if n == 16:
             beats['tap'] = t - BEFORE[16] + .15
             beats['freeze'] = beats['tap'] + .35
-            beats['panel_up'] = beats['tap'] + .9
+            beats['panel_up'] = beats['tap'] + 1.4         # he vanishes first; the panel comes on the cut to her
         if n == 17:
             beats['look_ui'] = t - BEFORE[17] + .1
         if n == 23:
