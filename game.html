@@ -406,6 +406,7 @@ var SFX = {
       case "implode":T(1000, 50, .65, "sine", .09); this.noise(.45, .45, .5); break;
       case "step":   this.noise(.04, .14); break;     // a soft scuff: no pitched tone (it read as a grunt under speech)
       case "tap":    T(820, 520, .05, "triangle", .09); T(1640, 1100, .03, "sine", .03); this.noise(.025, .18); break;   // a walking stick on stone
+      case "flash":  T(1400, 2600, .09, "sine", .06); T(2100, 1500, .22, "sine", .04, .07); this.noise(.07, .12); break;       // the film catches the light
       case "clack":  T(900 + Math.random() * 500, 500, .035, "triangle", .07); this.noise(.025, .2); break;                   // bone on stone
       case "crumble":[0, .05, .12, .2, .26, .35, .47].forEach(function(d){ T(1100 - d * 900, 420, .05, "triangle", .08, d); SFX.noise(.05, .3, d); }); break;
       case "rattle": [0, .07, .13, .3, .36, .43].forEach(function(d){ T(1200, 760, .03, "triangle", .05, d); SFX.noise(.02, .16, d); }); break;
@@ -544,14 +545,14 @@ function crabSpr(f){
   });
 }
 // the tutorial's walking skeleton: comic, harmless-looking, with a big telegraphing stride (4 frames)
-function skelSpr(f, hold){                              // hold: both arms out in front, carrying a film
+function skelSpr(f, hold){                              // hold: the front hand held out, with a small film in it
   var ph = f * Math.PI / 2, sw = Math.sin(ph), lift = Math.max(0, Math.cos(ph));
   return paint(20, 30, function(x){
     var b = BONE, bw = 1.7, hipY = 18, hx = 10;
     function limb(pts, w){ strokeP(x, pts, BONED, (w || bw) + .6); strokeP(x, pts, b, w || bw); }
     // back leg and arm first, darker
     limb([[hx - .5, hipY], [hx - 1 - sw * 3.5, hipY + 5.5], [hx - 1 - sw * 4.5, 28.5]], 1.5);
-    limb(hold ? [[hx + 1, 9.5], [hx + 4.5, 11.5], [hx + 9, 10]] : [[hx + 1, 9.5], [hx + 1 + sw * 3, 13.5], [hx + 2 + sw * 4.5, 16.5]], 1.3);
+    limb([[hx + 1, 9.5], [hx + 1 + sw * 3, 13.5], [hx + 2 + sw * 4.5, 16.5]], 1.3);
     // spine, ribs, pelvis
     strokeP(x, [[hx, 9], [hx + .6, 13], [hx, hipY]], b, 1.6);
     for (var i = 0; i < 4; i++){ x.beginPath(); x.ellipse(hx + .6, 10.6 + i * 1.7, 3.6 - i * .3, 1.1, 0, Math.PI * .15, Math.PI * 1.15); x.strokeStyle = b; x.lineWidth = .9; x.stroke(); }
@@ -560,7 +561,7 @@ function skelSpr(f, hold){                              // hold: both arms out i
     limb([[hx + .5, hipY], [hx + 1 + sw * 3.5, hipY + 5 - lift * 1.5], [hx + 1.5 + sw * 4.5, 28.5 - lift * 2]], 1.7);
     ell(x, hx + 3 + sw * 4.5, 28.6 - lift * 2, 2.2, .9, b);
     ell(x, hx + sw * -4.5 + 1, 28.8, 2, .8, BONED);
-    limb(hold ? [[hx + .5, 9.5], [hx + 3, 14.5], [hx + 9, 17]] : [[hx + .5, 9.5], [hx - sw * 3, 13.5], [hx - .5 - sw * 4.5, 16.8]], 1.5);
+    limb(hold ? [[hx + .5, 9.5], [hx + 4, 14.6], [hx + 9, 13.6]] : [[hx + .5, 9.5], [hx - sw * 3, 13.5], [hx - .5 - sw * 4.5, 16.8]], 1.5);
     // a big goofy skull, leaning forward, jaw flapping
     var jaw = f % 2 ? 1.2 : .3;
     ell(x, hx + 2.5, 4.6, 5, 4.5, lin(x, 0, 0, 0, 9, [[0, BONEL], [.6, b], [1, BONED]]));
@@ -589,10 +590,10 @@ function drawFilm(cx, key, x, y, w, h, hl, bold){
   cx.restore();
 }
 function filmSpr(key){
-  var fw = 16, fh = 16 * FILMS[key].h / FILMS[key].w;
-  return paint(fw + 2, fh + 2, function(x){
-    x.fillStyle = "#dfe8f2"; x.fillRect(0, 0, fw + 2, fh + 2);
-    drawFilm(x, key, 1, 1, fw, fh, FILMS[key].hl, true);
+  var fw = 5.4, fh = 5.4 * FILMS[key].h / FILMS[key].w;
+  return paint(fw + .8, fh + .8, function(x){
+    x.fillStyle = "#dfe8f2"; x.fillRect(0, 0, fw + .8, fh + .8);
+    drawFilm(x, key, .4, .4, fw, fh, FILMS[key].hl, true);
   });
 }
 // the skeleton's bones for when it falls apart: [sprite, start x, start height above the floor]
@@ -847,6 +848,7 @@ async function buildSprites(){
   var hero = {};
   for (var k of ["idle", "run", "jump", "climb", "roll"]) hero[k] = await loadImg(ASSETS["hero_" + k]);
   for (var ck of ["close_doc_calc", "close_doc_amused", "close_doc_frust", "close_doc_victor", "close_hero"]) CLOSE[ck] = await loadImg(ASSETS[ck]);
+  hero.cycle = []; for (var ri = 0; ri < 8; ri++) hero.cycle.push(await loadImg(ASSETS["hero_run" + ri]) || hero.run);   // tools/run_cycle.py
   SPR.hero = hero; SPR.heroHurt = tinted(hero.idle, "#ff3040", .45); SPR.grip = gripX(hero.climb);
   SPR.doc = { walk:[docSpr("walk", 0), docSpr("walk", 1)] };
   ["stand", "raise", "hold", "laugh", "glasses", "reach", "wave", "flick", "brush", "finger", "adjust"].forEach(function(k){ SPR.doc[k] = docSpr(k); });
@@ -1334,6 +1336,21 @@ function drawVaultDoor(cam){
   g.restore();
   if (k > 0){ g.globalCompositeOperation = "lighter"; glow(x0, y0, 110, "rgba(200,230,200,A)", .3 * k); g.globalCompositeOperation = "source-over"; }
 }
+// a film flashing up in the skeleton's hands: white light, then a dark sheet too glary to read, gone again.
+// t runs down from FLASH. It never shows the picture, so the question stays a surprise.
+var FLASH = 1.7;
+function drawFlash(x, y, t){
+  var u = FLASH - t, h = 7.6, w = 5.4, k = Math.min(1, u / .12, t / .25), burst = Math.max(0, 1 - u / .45);
+  g.save(); g.translate(x, y); g.scale(k, 1);
+  g.fillStyle = "#dfe8f2"; g.fillRect(-w / 2 - .4, -h / 2 - .4, w + .8, h + .8);
+  g.fillStyle = lin(g, 0, -h / 2, 0, h / 2, [[0, "#1c2c40"], [1, "#0a121c"]]); g.fillRect(-w / 2, -h / 2, w, h);
+  g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.clip();
+  var gx = -w + (u / FLASH) * w * 2.4;
+  g.fillStyle = "rgba(190,220,255,.55)"; g.beginPath(); g.moveTo(gx, -h / 2); g.lineTo(gx + 2, -h / 2); g.lineTo(gx - 1, h / 2); g.lineTo(gx - 3, h / 2); g.fill();
+  g.fillStyle = "rgba(255,255,255," + burst + ")"; g.fillRect(-w / 2, -h / 2, w, h);
+  g.restore();
+  g.globalCompositeOperation = "lighter"; glow(x, y, 9 + burst * 15, "rgba(170,210,255,A)", (.25 + burst * .6) * k); g.globalCompositeOperation = "source-over";
+}
 // the skeleton's bones, tumbling and then lying where they fall
 function bonesStep(dt){
   S.bones.forEach(function(b){
@@ -1354,7 +1371,7 @@ function crumble(e){
     S.bones.push({ img:q[0], x:e.x + q[1] * e.dir, y:e.y - q[2], floor:e.y - (i === 0 ? 4 : i === 1 ? 3.4 : 1.4), vx:(Math.random() - .5) * 70, vy:-40 - Math.random() * 70, a:i > 2 ? 1.5 : 0, va:(Math.random() - .5) * 14,
       rest:(Math.random() - .5) * .5, wait:.55 - q[2] * .018, still:false });
   });
-  S.bones.push({ img:SPR.film[e.film], x:e.x + e.dir * 13, y:e.y - 14, floor:e.y - SPR.film[e.film].height / RS / 2, fl:0, vx:e.dir * 8, vy:-60, a:0, va:0, rest:0, wait:.1, still:false, flat:true });
+  S.bones.push({ img:SPR.film[e.film], x:e.x + e.dir * 10, y:e.y - 18, floor:e.y - SPR.film[e.film].height / RS / 2, fl:0, vx:e.dir * 8, vy:-60, a:0, va:0, rest:0, wait:.1, still:false, flat:true });
   for (var k = 0; k < 16; k++) puff(e.x + (Math.random() - .5) * 14, e.y - Math.random() * 26, BONE);
 }
 function drawBones(cam){
@@ -1631,6 +1648,7 @@ function afterMove(dt){
       if (overlap(e, 12, 28) && P.inv <= 0 && S.mode === "play"){ hurt(e.x); if (S.tut) S.tut.hit = true; }
       return;
     } else if (e.kind === "xskel"){                     // walks in, stops, holds up its film; there is no way past it but the answer
+      if (e.flash > 0) e.flash -= dt;
       if (e.walking){ e.x -= 38 * dt; if (e.x <= e.stop){ e.x = e.stop; e.walking = false; SFX.play("clack"); } }
       if (P.x > e.x - 38){ P.x = e.x - 38; if (P.vx > 0) P.vx = 0; }
       if (e.ready && !e.walking && S.mode === "play" && P.ground && P.x > e.x - 58){ P.vx = 0; P.roll = 0; openQuiz(PUZZLES.wrist, { kind:"xskel", e:e }); }
@@ -1733,13 +1751,16 @@ function drawSpr(img, x, yb, flip, ox){
   if (flip){ g.save(); g.translate(dx + w, dy); g.scale(-1, 1); g.drawImage(img, 0, 0, w, h); g.restore(); }
   else g.drawImage(img, dx, dy, w, h);
 }
+var RUN_STRIDE = 34;                                    // world px covered by one full stride (8 frames)
 function heroImg(){
-  var hs = SPR.hero;
+  var hs = SPR.hero, moved = Math.abs(P.x - (P.lastX === undefined ? P.x : P.lastX)); P.lastX = P.x;
+  P.run = moved < 12 ? (P.run || 0) + moved : 0;         // the legs turn with the ground covered, so they never slip out of step
   if (P.ko || P.inv > 1.1) return [SPR.heroHurt, 0];
   if (P.climb) return [hs.climb, 0];
   if (P.roll > 0) return [hs.roll, -6];
   if (!P.ground && S.mode !== "exit") return [P.vy < 0 ? hs.jump : hs.run, 0];
-  if (Math.abs(P.vx) > 8 || S.mode === "exit"){ P.anim += Math.abs(P.vx || 50) / 1800; return [Math.floor(P.anim) % 2 ? hs.jump : hs.run, 0]; }
+  if (Math.abs(P.vx) > 8 || S.mode === "exit") return [hs.cycle[Math.floor(P.run / RUN_STRIDE * 8) % 8], 0];
+  P.run = 0;
   return [hs.idle, 0];
 }
 function render(){
@@ -1794,10 +1815,10 @@ function render(){
       case "bat": drawSpr(SPR.bat[Math.floor(e.t * 8) % 2], sx, e.y, e.dir > 0); break;
       case "skel": shadow(sx, e.y, 7); drawSpr(SPR.skel[Math.floor(e.t * 5) % 4], sx, e.y + .5, e.dir < 0); break;
       case "xskel":                                       // the film is drawn on its own so it is never mirrored
-        var fst = e.walking ? Math.floor(e.t * 7) % 4 : 0, sway = e.walking ? Math.abs(Math.sin(e.t * 11)) * -1.2 : Math.sin(e.t * 2.2) * .7;
-        shadow(sx, e.y, 8); drawSpr(SPR.skelX[fst], sx, e.y + .5, e.dir < 0);
-        g.globalCompositeOperation = "lighter"; glow(sx + e.dir * 13, e.y - 15, 24, "rgba(150,200,255,A)", .22 + Math.sin(S.t * 4) * .06); g.globalCompositeOperation = "source-over";
-        drawSpr(SPR.film[e.film], sx + e.dir * 13, e.y - 3 + sway); break;
+        var fst = e.walking ? Math.floor(e.t * 7) % 4 : 0, fl = e.flash;
+        shadow(sx, e.y, 8); drawSpr((fl > 0 ? SPR.skelX : SPR.skel)[fst], sx, e.y + .5, e.dir < 0);
+        if (fl > 0) drawFlash(sx + e.dir * 10, e.y - 18.5, fl);
+        break;
     }
     if (e.dead && e.y > H + 40) e.dead = false;
   });
@@ -1912,7 +1933,7 @@ function docHand(a){
 }
 function drawHeroC(h){
   if (!h.show) return;
-  var hs = SPR.hero, img = h.moving ? (Math.floor(h.anim) % 2 ? hs.jump : hs.run) : hs.idle;
+  var hs = SPR.hero, img = h.moving ? hs.cycle[Math.floor(h.anim * 3) % 8] : hs.idle;
   g.save(); g.translate(h.x, h.y + .5); g.rotate(-h.lean * .14 * h.face); drawSprS(img, 0, 0, h.face < 0, 1); g.restore();
 }
 function glow(x, y, r, col, a){
@@ -2436,7 +2457,7 @@ var PROMPTS = {
   column:{ t:"JUMP", acts:["jump"], s:"Jump over the fallen column" },
   slabs:{ t:"JUMP", acts:["jump"], s:"Use the hanging slabs to cross the hole" },
   climb:{ t:"CLIMB", acts:["up"], s:"Climb the chain, then jump right to the ledge" },
-  challenge:{ t:"SKELETON CHALLENGE", acts:[], s:"Walk up to the skeleton to see its X-ray" }
+  challenge:{ t:"SKELETON CHALLENGE", acts:[], s:"Walk up to the skeleton to face its question" }
 };
 function showPrompt(k){ S.promptK = k; refreshPrompt(); }
 function refreshPrompt(){
@@ -2619,11 +2640,14 @@ async function runVaultTutorial(){
   var sk = null;
   if (live()){
     SFX.play("rattle");
-    sk = lvEnt("xskel", VX.skelStop, 10, { x:Math.max(S.cam + W + 24, VX.skelStop * T + 60), stop:VX.skelStop * T + 8, dir:-1, film:"wrist_pa", walking:true, ready:false });
+    sk = lvEnt("xskel", VX.skelStop, 10, { x:Math.max(S.cam + W + 24, VX.skelStop * T + 60), stop:VX.skelStop * T + 8, dir:-1, film:"wrist_pa", walking:true, ready:false, flash:0 });
   }
   await says("v_rattle");
   if (live()) SFX.play("rattle");
-  await says("v_typical", "v_xray");
+  await says("v_typical");
+  await tutWait(function(){ return !sk.walking; });
+  if (live()){ sk.flash = FLASH; SFX.play("flash"); }
+  await says("v_xray");
   if (live() && P.x < sk.x - 70) await says("s6_obs");         // no small talk if they are already at the film
   await says("v_how");
   if (live()){ sk.ready = true; showPrompt("challenge"); }
