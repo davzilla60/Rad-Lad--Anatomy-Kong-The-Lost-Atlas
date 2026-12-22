@@ -69,6 +69,16 @@ def main():
         for k, f in uv.items():
             assets["uv_video"] = link(f)
         uv_timing = json.dumps(json.loads((CINE / "timing_uv.json").read_text(encoding="utf-8")))
+    # "The End of the Road" (before the Level 10 boss): its own timing
+    b1, b1_timing = CINE / "boss1.mp4", "null"
+    if b1.exists() and (CINE / "timing_b1.json").exists():
+        assets["b1_video"] = link(b1)
+        b1_timing = json.dumps(json.loads((CINE / "timing_b1.json").read_text(encoding="utf-8")))
+    # "The Heart of the Island" (Katrina beaten once; Marrow Master rises): its own timing
+    b2, b2_timing = CINE / "boss2.mp4", "null"
+    if b2.exists() and (CINE / "timing_b2.json").exists():
+        assets["b2_video"] = link(b2)
+        b2_timing = json.dumps(json.loads((CINE / "timing_b2.json").read_text(encoding="utf-8")))
     # the tutorial's spoken lines (cinematic/voice/tut_pack.py): linked like the films
     au = A / "audio"
     tut_voice = "null"
@@ -81,10 +91,13 @@ def main():
     if (au / "tut_music.mp3").exists():
         f = au / "tut_music.mp3"
         assets["tut_music"] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
+    # a loop for each Fossil Falls setting (cinematic/voice/level_music.py)
+    for f in sorted(au.glob("music_*.mp3")):
+        assets[f.stem] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
     src = (ROOT / "game.html").read_text(encoding="utf-8")
-    out = (src.replace("/*__ASSETS__*/{}", json.dumps(assets)).replace("/*__CINE_TIMING__*/null", timing)
+    out = (src.replace("/*__ASSETS__*/{}", json.dumps(assets)).replace("/*__MUSIC_LEN__*/{}", (au / "music.json").read_text()).replace("/*__CINE_TIMING__*/null", timing)
            .replace("/*__TUT1_TIMING__*/null", tut_timing).replace("/*__TUT_VOICE__*/null", tut_voice)
-           .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing)
+           .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing).replace("/*__B1_TIMING__*/null", b1_timing).replace("/*__B2_TIMING__*/null", b2_timing)
            .replace("/*__FILMS__*/{}", (A / "xray" / "films.json").read_text(encoding="utf-8")))
     names = ["_preview.html"] if preview else ["index.html", "anatomy-kong.embed.html"]
     for n in names:

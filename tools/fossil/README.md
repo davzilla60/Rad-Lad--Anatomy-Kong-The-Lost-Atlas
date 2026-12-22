@@ -1,0 +1,11 @@
+# Fossil Falls image prep (1-1 to 1-3)
+
+Working scripts behind `assets/xray/ff_*.jpg` and their outlines, kept for reference; they were run in a scratch folder and are not part of the build.
+
+- `crop.py`: crops of the Commons X-rays. `vol.py`, `vol2.py`, `hip.py`, `tv.py`: CT slices (TotalSegmentator). `ls.py`, `mr.py`: MRI slices (SPIDER case 100, UM leg).
+- `trace.py`: hand-placed anchors, snapped to the bone edge. `trace.json`: its result, in crop pixels.
+- Export: each crop was shrunk to at most 580 px and saved as JPEG (quality 80), small spurs were removed, and the scapula, occipital and dens outlines were then corrected by hand. `assets/xray/films.json` holds the final outlines: edit that, not these.
+
+Sources and licences: `assets/xray/SOURCES.md`.
+
+For 1-4 to 1-6: `cut3.py` and `cut4.py` cut the slices and trace the outlines, `fin3.py` writes the images and adds them to `films.json`. They were run from a working folder, so check the paths at the top first. `cut5.py`, `cut6.py` and `fin4.py` made the ten later replacements, when every question was changed to a bone.

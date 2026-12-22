@@ -41,3 +41,18 @@ _retired_male/
 # "An Unwelcome Visitor" working files
 cinematic/anim/stills_uv/
 cinematic/voice/visitor_out/*.wav
+
+# Level 10 boss films working files
+cinematic/anim/stills_b*/
+cinematic/voice/boss_out/*.wav
+# painted bone for the skull chamber: rebuilt by cinematic/sets/cranium_paint.py
+cinematic/sets/cranium_tex/
+
+# local only: auditions and read-throughs, the source music track, raw Mixamo run clip, diagnostics
+cinematic/voice/katrina_audition/
+cinematic/voice/visitor_readthrough.mp3
+cinematic/voice/visitor_sound_test.mp3
+cinematic/voice/music_in/
+cinematic/mixamo/Running.fbx
+cinematic/anim/run_probe.py
+cinematic/tripo/marrow_master/view_*.png

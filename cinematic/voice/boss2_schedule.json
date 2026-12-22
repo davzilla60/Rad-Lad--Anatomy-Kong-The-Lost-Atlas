@@ -1,0 +1,146 @@
+{
+ "length": 71.95,
+ "beats": {
+  "fall": 0.45,
+  "down": 1.75,
+  "glance": 9.56,
+  "glance_end": 11.26,
+  "reach": 17.59,
+  "eyes": 19.29,
+  "open": 20.59,
+  "out": 21.49,
+  "tremble": 25.17,
+  "stand": 30.84,
+  "stood": 32.64,
+  "up": 34.39,
+  "up_end": 35.79,
+  "pulse": 40.8,
+  "rise": 41.15,
+  "lift": 42.3,
+  "lift_end": 44.4,
+  "asm": 43.9,
+  "asm_end": 50.1,
+  "wake": 50.5,
+  "chest": 52.55,
+  "chest_end": 54.15,
+  "enter": 53.6,
+  "enter_end": 56.3,
+  "shut": 56.15,
+  "closed": 57.17,
+  "fight": 63.11,
+  "wide": 65.46,
+  "title": 67.2
+ },
+ "lines": [
+  {
+   "n": 0,
+   "who": "kat",
+   "mood": "wry",
+   "shot": 1,
+   "id": "b2_00",
+   "start": 2.4,
+   "end": 4.71,
+   "text": "Well... Didn't see that comin'."
+  },
+  {
+   "n": 1,
+   "who": "hero",
+   "mood": "determined",
+   "shot": 1,
+   "id": "b2_01",
+   "start": 5.41,
+   "end": 9.21,
+   "text": "It's over, Katrina. Just give me the pages."
+  },
+  {
+   "n": 2,
+   "who": "kat",
+   "mood": "sad",
+   "shot": 1,
+   "id": "b2_02",
+   "start": 11.51,
+   "end": 12.7,
+   "text": "I can't."
+  },
+  {
+   "n": 3,
+   "who": "hero",
+   "mood": "shocked",
+   "shot": 1,
+   "id": "b2_03",
+   "start": 13.1,
+   "end": 14.19,
+   "text": "Why not?"
+  },
+  {
+   "n": 4,
+   "who": "kat",
+   "mood": "sad",
+   "shot": 1,
+   "id": "b2_04",
+   "start": 15.19,
+   "end": 17.09,
+   "text": "Because I made a promise."
+  },
+  {
+   "n": 5,
+   "who": "kat",
+   "mood": "sad",
+   "shot": 2,
+   "id": "b2_05",
+   "start": 23.19,
+   "end": 24.82,
+   "text": "Forgive me, old friend."
+  },
+  {
+   "n": 6,
+   "who": "hero",
+   "mood": "shocked",
+   "shot": 2,
+   "id": "b2_06",
+   "start": 27.02,
+   "end": 30.54,
+   "text": "Katrina... what are you doing?"
+  },
+  {
+   "n": 7,
+   "who": "kat",
+   "mood": "serious",
+   "shot": 2,
+   "id": "b2_07",
+   "start": 31.14,
+   "end": 33.89,
+   "text": "Somethin' I swore I'd never do."
+  },
+  {
+   "n": 8,
+   "who": "kat",
+   "mood": "sad",
+   "shot": 3,
+   "id": "b2_08",
+   "start": 36.59,
+   "end": 39.9,
+   "text": "Just this once. And then you can rest."
+  },
+  {
+   "n": 9,
+   "who": "hero",
+   "mood": "shocked",
+   "shot": 4,
+   "id": "b2_09",
+   "start": 59.57,
+   "end": 62.11,
+   "text": "Okay... that's new."
+  },
+  {
+   "n": 10,
+   "who": "kat",
+   "mood": "angry",
+   "shot": 4,
+   "id": "b2_10",
+   "start": 63.31,
+   "end": 66.75,
+   "text": "You wanted those pages? Then you're gonna have to earn 'em!"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+"""Music for Fossil Falls 1-1 to 1-6, made with Eleven Music and turned into seamless loops.
+
+  python level_music.py            makes any missing track (music_out/lv_*.mp3), then all the loops
+  python level_music.py falls             builds that loop again
+  python level_music.py --redo falls      makes a new track first
+
+Writes assets/audio/music_<level theme>.mp3: trailing silence trimmed, the tail crossfaded into the
+head, and all set to the same loudness. The game plays them by level theme (MUS.track in game.html).
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+
+from voices import api
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, 'music_out')
+AUDIO = os.path.join(HERE, '..', '..', 'assets', 'audio')
+SR, XF, LUFS, MS = 44100, 3.0, -17, 110000
+COMMON = ('Instrumental only, no vocals. Background music for a retro side-scrolling platform game: a clear, memorable '
+          'original melody, a steady tempo and even energy from the first second to the last, so it can loop. '
+          'No long intro, no slow ending, no fade out.')
+BRIEF = {
+    'jungle': 'An upbeat, adventurous jungle groove for the first level of a game about exploring an island of fossils. '
+              'Marimba and kalimba carry a bouncy, catchy tune over hand drums, shakers, wooden percussion and a warm '
+              'plucked bass, with playful pan flute answers and light 16-bit style synth touches. Sunny, curious, a '
+              'little mischievous. Major key, about 112 BPM. ' + COMMON,
+    'falls': 'Flowing, uplifting music for a level set in a waterfall gorge. Rippling harp and glassy electric piano '
+             'arpeggios fall like water under a soaring wooden flute melody, with soft strings, airy synth pads, a '
+             'round bass and light, steady hand percussion. Fresh, spacious, full of wonder, but still moving '
+             'forward. About 100 BPM. ' + COMMON,
+    'cave': 'Mysterious, atmospheric music for a level set in dark caves full of crystals and giant fossils. A sneaky '
+            'pizzicato and bass clarinet groove, echoing marimba and xylophone like rattling bones, shimmering '
+            'celesta and glass bells, deep warm synth bass and soft, sparse percussion with cavernous reverb. '
+            'Intriguing and a little spooky but friendly, never frightening. Minor key, about 92 BPM. ' + COMMON,
+    'spine': 'Bold, breezy adventure music for a level where the hero runs along the giant fossil backbone of an island, '
+             'high above the jungle at sunset. A galloping acoustic guitar and marimba rhythm, a heroic whistled and '
+             'pan flute tune, bouncy plucked bass, hand claps, light frame drums and warm strings. Open-air, '
+             'confident, playful. Major key with a folk flavour, about 120 BPM. ' + COMMON,
+    'peaks': 'Uplifting climbing music for a level where the hero scales mountains shaped like giant finger bones above '
+             'the clouds. A steadily rising xylophone and harp figure, a bright ocarina and wooden flute melody, '
+             'plucked strings, soft choir-like synth pads, a light snare and shaker pulse. Airy, determined and '
+             'hopeful, a sense of height and thin cold air. Major key, about 108 BPM. ' + COMMON,
+    'ribs': 'Exciting, rumbling music for the final level of the world, set inside the vast ribcage of a giant skeleton. '
+            'A deep heartbeat-like drum pulse, driving tribal toms, rattling bone xylophone and marimba riffs, low '
+            'brass stabs, a daring string melody and gritty 16-bit synth bass. Tense, energetic and fun, never '
+            'frightening. Minor key, about 132 BPM. ' + COMMON,
+}
+
+
+def make(k):
+    path = os.path.join(OUT, f'lv_{k}.mp3')
+    if os.path.exists(path) and not ('--redo' in sys.argv and k in sys.argv):
+        return
+    audio = api('/v1/music?output_format=mp3_44100_128',
+                {'prompt': BRIEF[k], 'music_length_ms': MS, 'model_id': 'music_v1', 'force_instrumental': True},
+                accept='audio/mpeg')
+    with open(path, 'wb') as f:
+        f.write(audio)
+    print(k, len(audio) // 1024, 'KB', flush=True)
+
+
+def loudness(args, data=None):
+    e = subprocess.run(['ffmpeg', '-hide_banner', *args, '-af', 'ebur128', '-f', 'null', '-'], input=data, capture_output=True).stderr.decode(errors='ignore')
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
+
+
+def features(x):
+    """Log band energies every 10 ms, less their slow average: shows the beats and the harmony."""
+    h, n = SR // 100, 4096
+    m = np.pad(x.mean(1), (n // 2, n))
+    f = np.arange(n // 2 + 1) * SR / n
+    edge = np.geomspace(60, 8000, 49)
+    band = [np.where((f >= lo) & (f < hi))[0] for lo, hi in zip(edge, edge[1:])]
+    out = []
+    for i in range(0, len(x) - h, h):
+        p = np.abs(np.fft.rfft(m[i:i + n] * np.hanning(n))) ** 2
+        out.append([np.log10(p[j].mean() + 1e-3) if len(j) else 0 for j in band])
+    out = np.array(out)
+    return out - out.mean(0)
+
+
+def best_loop(x, n):
+    """Where to start and how long to run (at least 60 s) so that the far end sounds most like the start: beats and
+    chords then line up in the crossfade."""
+    f = features(x)
+    g = f / np.sqrt((f * f).sum(1, keepdims=True) + 1e-9)
+    w, best = n * 100 // SR + 100, (-9, 0, 0)
+    for lag in range(6000, len(g) - w - 1):
+        s = (g[:len(g) - lag] * g[lag:]).sum(1)
+        c = np.convolve(s, np.ones(w) / w, 'valid')
+        i = int(c.argmax())
+        best = max(best, (c[i] + .0004 * lag / 100, i, lag))        # a slight preference for longer
+    at, lag = best[1] * SR // 100, best[2] * SR // 100
+    m = x.mean(1)                                                   # then to the sample, within 12 ms
+    d = np.arange(lag - 530, min(len(m) - at - n, lag + 530))
+    e = [float(m[at + i:at + i + n:3] @ m[at:at + n:3]) for i in d]
+    return at, int(d[int(np.argmax(e))]), best[0]
+
+
+def loop(k):
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', os.path.join(OUT, f'lv_{k}.mp3'), '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'])
+    x = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+    w = SR // 4
+    r = np.sqrt((x[:len(x) // w * w] ** 2).reshape(-1, w * 2).mean(1))
+    loud = np.where(r > np.median(r) * .35)[0]                      # cut a quiet lead-in or a dying ending
+    x = x[loud[0] * w:(loud[-1] + 1) * w]
+    n = int(XF * SR)
+    at, size, match = best_loop(x, n)
+    x = x[at:]
+    t = np.linspace(0, np.pi / 2, n, dtype=np.float32)[:, None]
+    y = x[n:size + n].copy()
+    y[-n:] = x[size:size + n] * np.cos(t) ** 2 + x[:n] * np.sin(t) ** 2
+    fmt = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-']
+    y *= 10 ** ((LUFS - loudness(fmt, y.tobytes())) / 20)
+    y = np.tanh(y / .95) * .95 if np.abs(y).max() > .95 else y
+    pad = int(.2 * SR)                                              # overlap both ends, so the player can loop anywhere inside it
+    path = os.path.join(AUDIO, f'music_{k}.mp3')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', *fmt, '-c:a', 'libmp3lame', '-b:a', '96k', path],
+                   input=np.concatenate([y[-pad:], y, y[:pad]]).astype(np.float32).tobytes(), check=True)
+    print(f'{k}: from {at / SR:.1f} s, loop {size / SR:.2f} s, match {match:.2f}, {loudness(["-i", path])} LUFS, {os.path.getsize(path) // 1024} KB', flush=True)
+    return k, round(size / SR, 6)
+
+
+if __name__ == '__main__':
+    with ThreadPoolExecutor(2) as p:                                # the plan allows two requests at once
+        list(p.map(make, BRIEF))
+    with ThreadPoolExecutor(3) as p:
+        path = os.path.join(AUDIO, 'music.json')
+        sizes = json.load(open(path)) if os.path.exists(path) else {}
+        sizes.update(p.map(loop, [k for k in BRIEF if k not in sizes or k in sys.argv]))     # finished loops are left alone
+    with open(path, 'w') as out:       # exact loop lengths, in seconds
+        json.dump(sizes, out)

@@ -1,0 +1,104 @@
+{
+ "fps": 24,
+ "length": 98.84,
+ "captions": [],
+ "cues": [],
+ "lines": [
+  {
+   "t0": 12.2,
+   "t1": 15.46,
+   "who": "kat",
+   "text": "Well, well... Look who finally made it."
+  },
+  {
+   "t0": 16.16,
+   "t1": 18.23,
+   "who": "hero",
+   "text": "Katrina Stone, I presume?"
+  },
+  {
+   "t0": 18.58,
+   "t1": 22.26,
+   "who": "kat",
+   "text": "That'd be me. Welcome to the end of the road."
+  },
+  {
+   "t0": 23.06,
+   "t1": 25.07,
+   "who": "hero",
+   "text": "I've come for the Atlas pages."
+  },
+  {
+   "t0": 25.42,
+   "t1": 27.49,
+   "who": "kat",
+   "text": "Yeah. Figured as much."
+  },
+  {
+   "t0": 30.09,
+   "t1": 40.28,
+   "who": "kat",
+   "text": "Look, I've got nothin' personal against you. Truth be told, I'm impressed you made it this far. But I made an agreement with Dr Dissection."
+  },
+  {
+   "t0": 40.53,
+   "t1": 43.01,
+   "who": "hero",
+   "text": "You're helping him steal the Atlas?"
+  },
+  {
+   "t0": 43.36,
+   "t1": 52.18,
+   "who": "kat",
+   "text": "I agreed to safeguard these pages. That's all. I gave him my word. And where I come from, that still means somethin'."
+  },
+  {
+   "t0": 52.78,
+   "t1": 54.95,
+   "who": "hero",
+   "text": "He's using you, Katrina."
+  },
+  {
+   "t0": 55.95,
+   "t1": 68.05,
+   "who": "kat",
+   "text": "Maybe. Maybe not. But I don't break a contract just because someone asks me nicely. And I definitely don't let strangers walk into my home and take what they've come for."
+  },
+  {
+   "t0": 69.15,
+   "t1": 71.51,
+   "who": "hero",
+   "text": "Then I guess we're doing this the hard way."
+  },
+  {
+   "t0": 72.41,
+   "t1": 78.58,
+   "who": "kat",
+   "text": "Well now. Was wonderin' when you'd say that. Let's see what you've learned on your little journey."
+  },
+  {
+   "t0": 78.93,
+   "t1": 85.44,
+   "who": "kat",
+   "text": "You've spent all this time runnin' around bones. Let's find out if you actually know what you're lookin' at."
+  },
+  {
+   "t0": 89.84,
+   "t1": 91.09,
+   "who": "kat",
+   "text": "Ready, radiographer?"
+  },
+  {
+   "t0": 91.59,
+   "t1": 92.18,
+   "who": "hero",
+   "text": "Ready."
+  },
+  {
+   "t0": 92.68,
+   "t1": 94.24,
+   "who": "kat",
+   "text": "Then let's get started."
+  }
+ ]
+}

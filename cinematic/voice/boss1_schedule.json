@@ -1,0 +1,186 @@
+{
+ "length": 98.84,
+ "beats": {
+  "mouth": 3.7,
+  "vault": 4.3,
+  "stop": 9.45,
+  "at_ped": 9.7,
+  "turn": 10.6,
+  "turned": 13.1,
+  "step": 27.79,
+  "step_end": 29.79,
+  "doubt": 55.05,
+  "circle": 68.65,
+  "circle_end": 78.78,
+  "roll": 72.61,
+  "tremor": 85.74,
+  "glow": 86.04,
+  "display": 87.34,
+  "display_on": 88.24,
+  "stance": 89.44,
+  "face_off": 94.04,
+  "title": 95.14
+ },
+ "lines": [
+  {
+   "n": 0,
+   "who": "kat",
+   "mood": "wry",
+   "shot": 1,
+   "id": "b1_00",
+   "start": 12.2,
+   "end": 15.46,
+   "text": "Well, well... Look who finally made it."
+  },
+  {
+   "n": 1,
+   "who": "hero",
+   "mood": "determined",
+   "shot": 1,
+   "id": "b1_01",
+   "start": 16.16,
+   "end": 18.23,
+   "text": "Katrina Stone, I presume?"
+  },
+  {
+   "n": 2,
+   "who": "kat",
+   "mood": "wry",
+   "shot": 1,
+   "id": "b1_02",
+   "start": 18.58,
+   "end": 22.26,
+   "text": "That'd be me. Welcome to the end of the road."
+  },
+  {
+   "n": 3,
+   "who": "hero",
+   "mood": "determined",
+   "shot": 2,
+   "id": "b1_03",
+   "start": 23.06,
+   "end": 25.07,
+   "text": "I've come for the Atlas pages."
+  },
+  {
+   "n": 4,
+   "who": "kat",
+   "mood": "serious",
+   "shot": 2,
+   "id": "b1_04",
+   "start": 25.42,
+   "end": 27.49,
+   "text": "Yeah. Figured as much."
+  },
+  {
+   "n": 5,
+   "who": "kat",
+   "mood": "serious",
+   "shot": 2,
+   "id": "b1_05",
+   "start": 30.09,
+   "end": 40.28,
+   "text": "Look, I've got nothin' personal against you. Truth be told, I'm impressed you made it this far. But I made an agreement with Dr Dissection."
+  },
+  {
+   "n": 6,
+   "who": "hero",
+   "mood": "shocked",
+   "shot": 2,
+   "id": "b1_06",
+   "start": 40.53,
+   "end": 43.01,
+   "text": "You're helping him steal the Atlas?"
+  },
+  {
+   "n": 7,
+   "who": "kat",
+   "mood": "annoyed",
+   "shot": 2,
+   "id": "b1_07",
+   "start": 43.36,
+   "end": 52.18,
+   "text": "I agreed to safeguard these pages. That's all. I gave him my word. And where I come from, that still means somethin'."
+  },
+  {
+   "n": 8,
+   "who": "hero",
+   "mood": "determined",
+   "shot": 2,
+   "id": "b1_08",
+   "start": 52.78,
+   "end": 54.95,
+   "text": "He's using you, Katrina."
+  },
+  {
+   "n": 9,
+   "who": "kat",
+   "mood": "serious",
+   "shot": 2,
+   "id": "b1_09",
+   "start": 55.95,
+   "end": 68.05,
+   "text": "Maybe. Maybe not. But I don't break a contract just because someone asks me nicely. And I definitely don't let strangers walk into my home and take what they've come for."
+  },
+  {
+   "n": 10,
+   "who": "hero",
+   "mood": "determined",
+   "shot": 3,
+   "id": "b1_10",
+   "start": 69.15,
+   "end": 71.51,
+   "text": "Then I guess we're doing this the hard way."
+  },
+  {
+   "n": 11,
+   "who": "kat",
+   "mood": "wry",
+   "shot": 3,
+   "id": "b1_11",
+   "start": 72.41,
+   "end": 78.58,
+   "text": "Well now. Was wonderin' when you'd say that. Let's see what you've learned on your little journey."
+  },
+  {
+   "n": 12,
+   "who": "kat",
+   "mood": "wry",
+   "shot": 3,
+   "id": "b1_12",
+   "start": 78.93,
+   "end": 85.44,
+   "text": "You've spent all this time runnin' around bones. Let's find out if you actually know what you're lookin' at."
+  },
+  {
+   "n": 13,
+   "who": "kat",
+   "mood": "serious",
+   "shot": 3,
+   "id": "b1_13",
+   "start": 89.84,
+   "end": 91.09,
+   "text": "Ready, radiographer?"
+  },
+  {
+   "n": 14,
+   "who": "hero",
+   "mood": "determined",
+   "shot": 3,
+   "id": "b1_14",
+   "start": 91.59,
+   "end": 92.18,
+   "text": "Ready."
+  },
+  {
+   "n": 15,
+   "who": "kat",
+   "mood": "wry",
+   "shot": 3,
+   "id": "b1_15",
+   "start": 92.68,
+   "end": 94.24,
+   "text": "Then let's get started."
+  }
+ ]
+}

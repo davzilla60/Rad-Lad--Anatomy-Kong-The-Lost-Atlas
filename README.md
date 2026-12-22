@@ -1,13 +1,20 @@
-# Anatomy Kong: The Lost Atlas
+# The Lost Atlas
+
+(Formerly "Anatomy Kong: The Lost Atlas". The repo, file and film names keep the old name so existing links still work.)
 
 A Rad-Lad retro jungle platformer that teaches anatomy. Dr Dissection has stolen the Atlas of Anatomy and scattered its pages across Anatomia; the great chapters are guarded by his five lieutenants. You play a radiographer who is pulled into this world to put it right.
 
 ## Now playable
 - Opening cinematic, "The Theft of the Atlas" (about 2 minutes, skippable): the corridor and golden vault door, Dr Dissection taking the Atlas, the radiographer's arrival, the pages swirling and bursting across the night sky of Anatomia, the lieutenants, Dr Dissection's portal exit, and the last page landing in the radiographer's hands. Letterboxed, with camera moves, auto-advancing subtitles, close-up panels from the concept art, and a synthesised score.
-- World 1, Fossil Falls, Level 1-1 "Welcome to the Jungle": run, jump, roll attack, vine climbing, golden bone tokens, 2 Atlas pages, a lightbox checkpoint and an exit hut.
+- World 1, Fossil Falls: 1-1 "Welcome to the Jungle" (arm and hand), 1-2 "Shin Deep" (hip to foot, a waterfall gorge with moving logs and swinging weights) and 1-3 "Get a Backbone" (skull, spine and trunk, in the fossil caves with crumbling slabs, lifts and roll tunnels). "An Unwelcome Visitor" plays after 1-3. Layouts are in `BUILD` in game.html.
+- Fossil Falls 1-4 "Disc Jockey" (along the giant's spine, tail to skull: springy discs, and the tips of the spinous processes make a high road), 1-5 "Phalanx Peaks" (a climb up and over its five fingers; the only level that scrolls upwards, with a marrow cave in the ring finger) and 1-6 "Ribcage Rumble" (inside the chest: curved rib bridges, and tremors that shake splinters loose). Ten images each.
+- Skeletons: ten a level, each carrying one real X-ray, CT or MRI image with a bone glowing (`FOSSIL` in game.html). A wrong answer gives a hint and another try. Image sources: `assets/xray/SOURCES.md`.
+- Enemies: Knuckle Crab, Vertebat and Osteophyte, plus the Marrow Marksman (fires bone arrows: jump them or roll under), the Bone Bat (sleeps overhead, then swoops) and the Rib Guard (its ribcage shield bounces you off the front: jump over it or strike from behind). Touching one asks a quick question.
+- Music: a loop for the vault and one for each level setting (jungle, waterfalls, caves, spine, peaks, ribcage), made with ElevenLabs Music (`cinematic/voice/level_music.py`).
+- Level buttons on the title screen for the levels already reached. For testing, add `#editor` for a menu of every cutscene and level (with no-damage and next-skeleton buttons; progress isn't saved), or `#1-1` to `#1-6` to the address and press Start.
 - Anatomy challenge: name the glowing bone at the plinth to rebuild the bone bridge.
 - Enemy quizzes: bump into an enemy and it asks a Fossil Falls anatomy question (`QBANK` in game.html). Right defeats it; wrong costs a heart, shows the answer, and the enemy stays.
-- Markers: "A Bone to Pick" (bridge on your first answer) "No Bones About It" (clear 1-1) and "Anatomically Correct" (clear 1-1 with no wrong enemy answers).
+- Markers: "A Bone to Pick", "No Bones About It", "Anatomically Correct", "Best Foot Forward", "Showing Some Backbone", "Got Your Back", "High Five", "Rib-Roaring Success" and "Picture Perfect" (`MARKERS` in game.html).
 
 ## Controls
 Arrows/WASD run and climb, Z/Space jump, X/Shift roll (for speed; it no longer defeats enemies), Up reads a plinth, Esc skips the intro. Touch: d-pad plus JUMP and ROLL buttons.
