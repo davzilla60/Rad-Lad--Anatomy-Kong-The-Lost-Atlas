@@ -429,6 +429,12 @@ function mulberry(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 
 function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
 function approach(v, t, d){ return v < t ? Math.min(t, v + d) : Math.max(t, v - d); }
 function snap(v){ return Math.round(v * RS) / RS; }
+// films, voices and music stream from jsDelivr, which can refuse a project this size: then the same file comes straight from GitHub
+function mirror(u){ var m = /^https:\/\/cdn\.jsdelivr\.net\/gh\/([^\/]+\/[^\/@]+)@[^\/]+\/(.+)$/.exec(u); return m ? "https://raw.githubusercontent.com/" + m[1] + "/main/" + m[2] : ""; }
+function fetchMedia(u){
+  function get(x){ return fetch(x).then(function(r){ if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }); }
+  return get(u).catch(function(e){ var b = mirror(u); if (!b) throw e; return get(b); });
+}
 function say_live(t){ $("live").textContent = t; }
 
 /* ======================================================================
@@ -536,7 +542,7 @@ var MUS = { n:null,
     a = SFX.ctx;
     if (!m.bufs[k]){
       if (!m.loading[k] && window.fetch){ m.loading[k] = true;
-        fetch(m.url(k)).then(function(r){ if (!r.ok) throw r.status; return r.arrayBuffer(); })
+        fetchMedia(m.url(k))
           .then(function(b){ return new Promise(function(ok, no){ a.decodeAudioData(b, ok, no); }); })
           .then(function(buf){ m.bufs[k] = buf; m.loading[k] = false; if (m.want === k) m.track(k); })
           .catch(function(){ m.loading[k] = false; }); }
@@ -3071,7 +3077,7 @@ function videoCutscene(T, src, card){
   return new Promise(function(res){
     var v = $("cineVid"), done = false, ci = 0, sub = $("sub");
     function finish(r){
-      if (done) return; done = true; VIDC = null;
+      if (done) return; done = true; VIDC = null; if (blob) setTimeout(function(){ URL.revokeObjectURL(blob); }, 1000);
       v.pause(); v.classList.remove("on"); sub.classList.remove("on", "cap", "top"); $("bSkip").hidden = true; MUS.drone(false);
       if (r !== "ended" || !card){ res(r); return; }
       var tc = $("cineTitle"); tc.classList.add("on"); void tc.offsetWidth; tc.classList.add("show");
@@ -3079,17 +3085,29 @@ function videoCutscene(T, src, card){
     }
     function cue(n){ if (n === "drone_on") MUS.drone(true); else if (n === "drone_off") MUS.drone(false); else if (n === "flourish") MUS.flourish(); else SFX.play(n); }
     VIDC = { skip:function(){ finish("skipped"); } };
-    v.onerror = function(){ finish("fail"); };
+    var stage = 0, blob = "";
+    // refused: try GitHub directly, then as a whole download (for browsers that won't stream it from there), then give up
+    function next(){
+      if (done) return; var b = mirror(src); stage++;
+      if (!b || stage > 2){ finish("fail"); return; }
+      if (stage === 1){ v.src = b; start(); return; }
+      fetchMedia(b).then(function(d){ if (done) return; blob = URL.createObjectURL(new Blob([d], { type:"video/mp4" })); v.src = blob; start(); }).catch(function(){ finish("fail"); });
+    }
+    function start(){
+      var at = stage, pr = v.play();
+      if (pr && pr.catch) pr.catch(function(e){            // a browser that won't play sound yet: play it silent (a file that won't load is onerror's job)
+        if (done || at !== stage || !e || e.name !== "NotAllowedError") return;
+        if (v.muted){ finish("fail"); return; }
+        v.muted = true; var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(e2){ if (at === stage && e2 && e2.name === "NotAllowedError") finish("fail"); });
+      });
+    }
+    v.onerror = next;
     v.onended = function(){ finish("ended"); };
     v.src = src;
     v.muted = !SFX.on; v.volume = 1;                      // the film carries the voices
     S.mode = "video"; S.fade = S.fadeTo = 1; $("bSkip").hidden = false;
     v.classList.add("on");
-    var pr = v.play();
-    if (pr && pr.catch) pr.catch(function(){               // a browser that won't play sound yet: play it silent
-      if (v.muted){ finish("fail"); return; }
-      v.muted = true; var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){ finish("fail"); });
-    });
+    start();
     (function tick(){
       if (done) return;
       var ct = v.currentTime, L = null, C = null;
@@ -3344,7 +3362,7 @@ function loadVO(){
   if (VO.loading || !TUT_VOICE || !SFX.ensure() || !window.fetch) return; VO.loading = true;
   ["f", "fight"].forEach(function(gk){
     var u = gk === "fight" ? ASSETS.fight_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
-    fetch(u).then(function(r){ return r.arrayBuffer(); })
+    fetchMedia(u)
       .then(function(b){ return new Promise(function(ok, no){ SFX.ctx.decodeAudioData(b, ok, no); }); })
       .then(function(buf){ VO.buf[gk] = buf; }).catch(function(){});
   });
