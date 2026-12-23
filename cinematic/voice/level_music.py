@@ -1,4 +1,4 @@
-"""Music for Fossil Falls 1-1 to 1-6, made with Eleven Music and turned into seamless loops.
+"""Music for Fossil Falls 1-1 to 1-6 and the two halves of the 1-10 boss fight (skull, marrow), made with Eleven Music and turned into seamless loops.
 
   python level_music.py            makes any missing track (music_out/lv_*.mp3), then all the loops
   python level_music.py falls             builds that loop again
@@ -50,6 +50,14 @@ BRIEF = {
             'A deep heartbeat-like drum pulse, driving tribal toms, rattling bone xylophone and marimba riffs, low '
             'brass stabs, a daring string melody and gritty 16-bit synth bass. Tense, energetic and fun, never '
             'frightening. Minor key, about 132 BPM. ' + COMMON,
+    'skull': 'Agile, cocky boss battle music for a duel with a tough, charming cowgirl guardian inside a giant fossil skull. '
+             'A fast twangy baritone guitar riff, galloping hand drums and stomps, handclaps, rattling bone xylophone, sharp '
+             'plucked bass and gritty 16-bit synth stabs. Playful but serious, punchy, always pushing forward. '
+             'Minor key, about 144 BPM. ' + COMMON,
+    'marrow': 'Huge, dramatic boss battle music for a fight against a towering avatar made of the bones of an island. '
+              'Pounding taiko and tom drums, low growling brass, urgent string ostinato, a dark wordless choir, rattling '
+              'bone percussion and distorted 16-bit synth bass under a bold heroic melody. Epic and desperate with a hint '
+              'of sorrow, never horror. Minor key, about 150 BPM. ' + COMMON,
 }
 
 

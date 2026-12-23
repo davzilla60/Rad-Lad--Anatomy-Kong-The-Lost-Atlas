@@ -56,3 +56,5 @@ cinematic/voice/music_in/
 cinematic/mixamo/Running.fbx
 cinematic/anim/run_probe.py
 cinematic/tripo/marrow_master/view_*.png
+# 1-10 boss sprites: the raw renders and film still they are cut from
+cinematic/anim/fight_sprites/

@@ -115,6 +115,34 @@ html,body{background:#0d0a14;height:100%}
 @keyframes ak-up{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
 @keyframes ak-bob{50%{transform:translateY(3px)}}
 
+/* 1-10: the boss's name, hearts and lines, along the top (over the questions as well) */
+#ak .bossbar{position:absolute;left:calc(var(--u)*5);right:calc(var(--u)*5);top:calc(var(--u)*3);z-index:30;display:flex;gap:calc(var(--u)*3);align-items:center;padding:calc(var(--u)*1.6) calc(var(--u)*3);
+  background:rgba(18,13,28,.86);border:2px solid #b8722a;border-radius:calc(var(--u)*2.5);font-family:var(--pix);pointer-events:none}
+#ak .bossbar[hidden]{display:none}
+#ak .bossbar.mm{border-color:#c8482a}
+#ak .bossbar img{flex:none;width:calc(var(--u)*21);height:calc(var(--u)*21);image-rendering:pixelated;border-radius:calc(var(--u)*1.5);background:#2a1a24;object-fit:cover}
+#ak .bossbar>div{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:calc(var(--u)*4)}
+#ak .bossbar b{font-size:max(12px,calc(var(--u)*6));color:var(--gold);white-space:nowrap}
+#ak .bossbar p{grid-column:1/-1;font-size:max(12px,calc(var(--u)*5.6));line-height:1.25;min-height:1.25em;color:#e8dcf4;opacity:.75}
+#ak .bossbar.say p{color:#fff;opacity:1}
+#ak .bossbar .hearts{margin:0;gap:calc(var(--u)*1)}
+#ak .bossbar .hearts i{width:calc(var(--u)*7.4);height:calc(var(--u)*6.4)}
+#ak .bossbar .hearts i.lost{animation:ak-lost .6s ease-out}
+#ak .bossbar.hit{animation:ak-shake .35s linear}
+@keyframes ak-lost{0%{transform:scale(2);background:#fff}100%{transform:none}}
+@keyframes ak-shake{0%,100%{transform:none}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+#ak .boss .hint{top:calc(var(--u)*34)}
+#ak .boss .banner{top:34%}
+#ak .boss .skip{bottom:auto !important;top:calc(var(--u)*34) !important}
+#ak .boss .dlg.on ~ .ed-bar{display:none}
+#ak .boss #quiz{padding-top:calc(var(--u)*32);align-items:flex-start}
+#ak .boss .q-main h3{font-size:max(15px,calc(var(--u)*6.6))}
+#ak .boss .q-main{gap:calc(var(--u)*2.2)}
+#ak .boss .q-opts{gap:calc(var(--u)*1.8)}
+#ak .boss .q-opts button{font-size:max(13px,calc(var(--u)*5.4));padding:calc(var(--u)*1.7) calc(var(--u)*3)}
+#ak .boss .q-main .row{margin-top:0}
+@media (prefers-reduced-motion:reduce){#ak .bossbar.hit{animation:none}}
+
 /* cards: quiz + level end */
 #ak .card{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:calc(var(--u)*5);z-index:25;background:rgba(8,5,14,.6)}
 #ak .card.on{display:flex}
@@ -129,7 +157,7 @@ html,body{background:#0d0a14;height:100%}
 #ak .q-main h3{font-weight:700;font-size:max(15px,calc(var(--u)*7.4));line-height:1.25;color:var(--gold)}
 #ak .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.5)}
 #ak .q-opts button{font-family:var(--pix);font-weight:600;font-size:max(14px,calc(var(--u)*6.4));padding:calc(var(--u)*2.5) calc(var(--u)*3);border:2px solid var(--frame);border-radius:7px;background:#221834;text-align:left;line-height:1.2}
-#ak .q-opts button kbd{font-family:var(--pix);color:var(--dim);margin-right:calc(var(--u)*2)}
+#ak .q-opts button kbd{font-family:var(--sans);color:var(--dim);margin-right:calc(var(--u)*2)}
 #ak .q-opts button:hover:not(:disabled){border-color:var(--gold)}
 #ak .q-opts button:disabled{opacity:.35;cursor:default;text-decoration:line-through}
 #ak .q-opts button.right{border-color:var(--ok);color:var(--ok);opacity:1;text-decoration:none}
@@ -156,6 +184,10 @@ html,body{background:#0d0a14;height:100%}
 @media (max-width:620px) and (orientation:portrait){          /* phones held upright: the question gets the whole screen */
   #ak #quiz{position:fixed;padding:10px;z-index:60}
   #ak #quiz .card-in{padding:12px}
+  #ak .bossbar{left:4px;right:4px;top:4px;padding:3px 6px;gap:6px}
+  #ak .bossbar img{width:30px;height:30px}
+  #ak .boss:has(#quiz.on) .bossbar{position:fixed;left:10px;right:10px;top:10px;z-index:61}
+  #ak .boss #quiz{padding-top:84px}
   #ak #quiz .q-wrap{flex-direction:column;gap:12px}
   #ak #quiz .q-fig,#ak #quiz.film .q-fig,#ak #quiz.wide .q-fig{width:100%;align-items:center}
   #ak #quiz .q-fig canvas{width:auto;max-width:100%;max-height:38vh}
@@ -169,7 +201,7 @@ html,body{background:#0d0a14;height:100%}
 #ak .btn[hidden]{display:none}
 #ak .btn:disabled{opacity:.6;cursor:wait;filter:saturate(.5)}
 #ak .end h2{font-family:var(--pix);font-weight:700;color:var(--gold);font-size:max(22px,calc(var(--u)*13));line-height:1}
-#ak .end .sub{font-family:var(--pix);font-weight:600;font-size:max(12px,calc(var(--u)*5));color:var(--leaf);margin:calc(var(--u)*2) 0 calc(var(--u)*5);letter-spacing:1px}
+#ak .end .sub{display:block;position:static;text-align:left;font-family:var(--pix);font-weight:600;font-size:max(12px,calc(var(--u)*5));color:var(--leaf);margin:calc(var(--u)*2) 0 calc(var(--u)*5);letter-spacing:1px}
 #ak .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*2.5);margin-bottom:calc(var(--u)*5)}
 #ak .stats div{background:#221834;border:1px solid var(--frame);border-radius:6px;padding:calc(var(--u)*3);font-family:var(--pix);text-align:center}
 #ak .stats span{display:block;font-size:max(10px,calc(var(--u)*4));color:var(--dim);margin-bottom:calc(var(--u)*1.5);letter-spacing:1px}
@@ -294,6 +326,7 @@ html,body{background:#0d0a14;height:100%}
       <div class="prompt" id="prompt" role="status"></div>
       <div class="banner" id="banner"><b id="bannerT"></b><small id="bannerS"></small></div>
 
+      <div class="bossbar" id="bossBar" hidden><img id="bossPort" alt=""><div><b id="bossName"></b><div class="hearts" id="bossHearts" role="img"></div><p id="bossText"></p></div></div>
       <div class="dlg" id="dlg" role="dialog" aria-live="polite">
         <img id="dlgPort" alt="">
         <div class="dlg-body"><b id="dlgName"></b><p id="dlgText"></p></div>
@@ -318,7 +351,7 @@ html,body{background:#0d0a14;height:100%}
       </div></div>
 
       <div class="card end" id="end"><div class="card-in">
-        <h2>Level cleared!</h2>
+        <h2 id="endT">Level cleared!</h2>
         <div class="sub" id="eSub"></div>
         <div class="stats" id="eStats"></div>
         <div class="emarks" id="eMarks"></div>
@@ -380,6 +413,8 @@ var B1_TIMING = /*__B1_TIMING__*/null;         // "The End of the Road" (before 
 var B2_TIMING = /*__B2_TIMING__*/null;         // "The Heart of the Island" (after Katrina is first beaten), cinematic/anim/timing_b2.json
 var UV_TIMING = /*__UV_TIMING__*/null;         // "An Unwelcome Visitor" (Fossil Falls, after 1-3), cinematic/anim/timing_uv.json
 var TUT_VOICE = /*__TUT_VOICE__*/null;         // tutorial lines: where each sits in assets/audio/tut_voice_<g>.mp3 (cinematic/voice/tut_pack.py)
+
+var FIGHT_VOICE = /*__FIGHT_VOICE__*/null;     // the 1-10 fight: assets/audio/fight_voice.mp3 (cinematic/voice/fight_gen.py)
 
 // The world runs in 16 px tiles on a 384x224 view; everything is drawn at RS x that
 // resolution, so art can carry half-pixel detail like the concept sprites.
@@ -997,6 +1032,8 @@ async function buildSprites(){
   SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs();
   SPR.skel = [0, 1, 2, 3].map(function(f){ return skelSpr(f); });
   SPR.skelX = [0, 1, 2, 3].map(function(f){ return skelSpr(f, true); });
+  SPR.mMarrow = markMarrow(); SPR.bk = {}; SPR.bm = {}; for (var bn in ASSETS) if (/^b[km]_(?!port)/.test(bn)) SPR[bn.slice(0, 2)][bn.slice(3)] = await loadImg(ASSETS[bn]);
+  SPR.arena = [await loadImg(ASSETS.arena1), await loadImg(ASSETS.arena2)];
   SPR.xr = {}; for (var xf in FILMS) SPR.xr[xf] = await loadImg(ASSETS["xr_" + xf]);
   SPR.film = {}; for (var xk in SPR.xr) SPR.film[xk] = filmSpr(xk);
   SPR.bits = skelBits();
@@ -1020,7 +1057,8 @@ var LEVELS = {
   "1-3":{ name:"Get a Backbone", about:"Skull, spine and trunk", theme:"cave", mark:"backbone", next:"1-4" },
   "1-4":{ name:"Disc Jockey", about:"Along the giant's spine", theme:"spine", mark:"disc", next:"1-5" },
   "1-5":{ name:"Phalanx Peaks", about:"Up the giant's fingers", theme:"peaks", rows:30, mark:"hand", next:"1-6" },
-  "1-6":{ name:"Ribcage Rumble", about:"Inside the giant's chest", theme:"ribs", mark:"rumble", next:null }
+  "1-6":{ name:"Ribcage Rumble", about:"Inside the giant's chest", theme:"ribs", mark:"rumble", next:null },
+  "1-10":{ name:"Heart of the Island", about:"Boss: Katrina, then the Marrow Master", theme:"boss", mark:"marrow", next:null, boss:true }      // 1-7 to 1-9 are still to come: only the editor menu opens it for now
 };
 function lvSet(x, y, v){ if (x >= 0 && x < LV.cols && y >= 0 && y < LV.rows) LV.g[y * LV.cols + x] = v; }
 function lvEnt(kind, tx, ty, o){ var e = { kind:kind, x:tx * T + 8, y:ty * T + 16, alive:true, home:tx * T + 8, dir:-1, t:Math.random() * 6 }; for (var k in o || {}) e[k] = o[k]; LV.ents.push(e); return e; }
@@ -1182,6 +1220,7 @@ function buildLevel(id){
   id = id || "1-1"; LV.theme = "jungle"; LV.films = 0; LV.pits = []; LV.rows = 14; LV.joints = []; LV.verts = []; LV.spins = []; LV.fingers = []; LV.zones = []; LV.hi = []; LV.fallen = []; LV.arch = []; LV.skullX = 0; LV.soil = null; LV.rumble = false;
   if (id === "tut"){ buildTut(); return; }
   if (id === "vault"){ buildVault(); return; }
+  if (LEVELS[id].boss){ buildArena(); return; }
   LV.theme = LEVELS[id].theme; var k = kit(LEVELS[id].rows); LV.id = id; LV.name = LEVELS[id].name; LV.pageTotal = 2;
   BUILD[id](k); k.end();
 }
@@ -1835,6 +1874,7 @@ function drawMotes(){
 function shadow(x, y, r){ g.fillStyle = "rgba(10,24,10,.32)"; g.beginPath(); g.ellipse(x, y, r, 1.6, 0, 0, 7); g.fill(); }
 function buildLevelArt(){
   if (LV.id === "vault"){ LVC = vaultArt(); return; }
+  if (LV.theme === "boss"){ LVC = mk(W * RS, H * RS); return; }
   var rnd = mulberry(42), c = mk(LV.cols * T * RS, LV.rows * T * RS), x = c.getContext("2d");
   x.scale(RS, RS); x.lineCap = "round"; x.lineJoin = "round";
   function P(px, py, w, h, col){ x.fillStyle = col; x.fillRect(px, py, w, h); }
@@ -2322,6 +2362,7 @@ function update(dt){
     var n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
     for (var i = 0; i < n; i++){ if (S.mode === "play") step(h); else if (S.mode === "ko") koStep(h); else exitStep(h); }
   }
+  if (S.boss){ var bo = S.boss; bo.time += dt; bo.hurt = Math.max(0, bo.hurt - dt); bo.shake = Math.max(0, bo.shake - dt * 1.4); if (S.mode === "bash") bashStep(dt); }
   if (S.mode === "cut") cineStep(dt);
   if (S.mode === "arrive") arriveStep(dt);
   if (S.bridgeT >= 0){
@@ -2490,6 +2531,7 @@ function ribGuardStep(e, dt){
   e.clang = .35;
 }
 function afterMove(dt){
+  if (S.boss) bossStep(dt);
   if (S.arrows.length) arrowsStep(dt);
   LV.zones.forEach(function(z){ if (!z.on && P.x > z.x * T && S.mode === "play" && S.bannerT <= 0){ z.on = true; banner(z.t, z.s); S.bannerT = 2.8; } });
   LV.ents.forEach(function(e){
@@ -2558,7 +2600,7 @@ function afterMove(dt){
     }
   });
   var pl = S.mode === "play" && nearPlinth(), nd = S.mode === "play" && nearDoor();
-  hint(pl && S.bridgeN === 0 && S.bridgeT < 0 ? "Press " + actKeys("up") + " to read the plinth" : nd ? "Press " + actKeys("up") + " to read the door" : "");
+  hint(pl && S.bridgeN === 0 && S.bridgeT < 0 ? "Press " + actKeys("up") + " to read the plinth" : nd ? "Press " + actKeys("up") + " to read the door" : S.boss ? bossHint() : "");
   if (S.promptK && (nd || S.hintT)) $("prompt").classList.remove("on"); else if (S.promptK) $("prompt").classList.add("on");
   if (P.y > LV.rows * T + 30) pitfall();
   if (P.x >= LV.exitX && P.ground && S.mode === "play"){ S.mode = "exit"; S.exitT = 0; P.vx = 0; P.roll = 0; finishLevel(); }
@@ -2575,7 +2617,7 @@ function hurt(fromX, force){
   P.vx = (P.x < fromX ? -1 : 1) * 120; P.vy = -200; P.ground = false;
 }
 function knockOut(){
-  S.mode = "ko"; S.koT = 0; S.kos++; P.ko = true; P.vy = -280; P.vx = 0; P.roll = 0; P.climb = false; SFX.play("ko");
+  S.mode = "ko"; S.koT = 0; S.kos++; P.ko = true; P.vy = -280; P.vx = 0; P.roll = 0; P.climb = false; SFX.play("ko"); if (S.boss) bossSay(BSAY[S.boss.who].ko);
 }
 function koStep(dt){
   S.koT += dt; P.vy = Math.min(MAXF, P.vy + GRAV * dt); P.y += P.vy * dt;
@@ -2590,7 +2632,7 @@ function pitfall(){
 function respawn(){
   if (S.hearts <= 0) S.hearts = 3;
   var at = S.cp || LV.start; resetPlayer(at); P.inv = 1.2; S.arrows = []; S.rocks = []; S.rum = 0; S.rumT = 6;
-  S.cam = clamp(P.x - W / 2, 0, LV.cols * T - W); S.mode = "play"; hud(); fade(0);
+  S.cam = clamp(P.x - W / 2, 0, LV.cols * T - W); S.mode = "play"; if (S.boss) bossRound(); hud(); fade(0);
 }
 function nearPlinth(){
   for (var i = 0; i < LV.ents.length; i++){ var e = LV.ents[i]; if (e.kind === "plinth" && Math.abs(P.x - e.x) < 14 && Math.abs(P.y - e.y) < 4) return e; }
@@ -2645,6 +2687,7 @@ function render(){
   var cam = snap(S.cam);
   var inVault = LV.id === "vault";
   if (inVault){ tileBg(BG.vFar, .4); tileBg(BG.vMid, .65); }
+  else if (LV.theme === "boss") drawArena();
   else if (LV.theme === "cave"){ tileBg(BG.cFar, .2); tileBg(BG.cMid, .5); }
   else if (LV.theme === "falls"){ g.drawImage(BG.sky, 0, 0, W, H); tileBg(BG.fFar, .15); tileBg(BG.fMid, .4); drawFalls(); drawShafts(); tileBg(BG.fNear, .7); drawPools(cam); }
   else if (LV.theme === "spine"){ g.drawImage(BG.sSky, 0, 0, W, H); tileBg(BG.sFar, .12); tileBg(BG.sMid, .35); drawShafts(); tileBg(BG.sNear, .65); }
@@ -2652,7 +2695,9 @@ function render(){
   else if (LV.theme === "ribs"){ tileBg(BG.rFar, .15); drawHeart(); tileBg(BG.rMid, .4); drawShafts(); tileBg(BG.rNear, .7); }
   else { g.drawImage(BG.sky, 0, 0, W, H); tileBg(BG.far, .15); tileBg(BG.mid, .4); drawShafts(); tileBg(BG.near, .7); }
   var camY = snap(S.camY), shx = S.rum > 0 && LV.rumble && S.mode === "play" ? snap(Math.sin(S.t * 55) * 1.3 * Math.min(1, S.rum)) : 0, shy = shx ? snap(Math.sin(S.t * 47) * .9) : 0;
-  g.setTransform(RS, 0, 0, RS, shx * RS, (shy - camY) * RS);                                       // from here the level itself
+  if (S.boss && S.boss.shake > 0 && !REDUCED){ shx = snap(Math.sin(S.t * 60) * 5 * S.boss.shake); shy = snap(Math.sin(S.t * 49) * 4 * S.boss.shake); }
+  if (S.boss && S.boss.z > 1){ var bz = S.boss.z; g.setTransform(RS * bz, 0, 0, RS * bz, (shx - S.boss.L * bz) * RS, (shy - (H * bz - H)) * RS); }
+  else g.setTransform(RS, 0, 0, RS, shx * RS, (shy - camY) * RS);                                       // from here the level itself
   if (S.jas && S.jas.behind > 0) drawJasper(cam);   // on the hidden path behind the tree line
   g.drawImage(LVC, cam * RS, camY * RS, W * RS, H * RS, 0, camY, W, H);
   if (LV.id === "tut") drawDoor(cam);
@@ -2717,6 +2762,7 @@ function render(){
     }
     if (e.dead && e.y > LV.rows * T + 40) e.dead = false;
   });
+  drawBossBack();
   S.arrows.forEach(function(a){ drawSpr(SPR.arrow, a.x - cam, a.y + 2.5, a.vx < 0); });
   // player
   if (P.x !== undefined && S.mode !== "end" && !(P.inv > 0 && Math.floor(S.t * 16) % 2 && S.mode === "play")){
@@ -2727,13 +2773,15 @@ function render(){
       var gx = SPR.grip / RS, cw = img.width / RS, bobc = Math.floor(P.anim) % 2 ? .5 : 0;
       if (P.face < 0){ g.save(); g.translate(snap(x0 + gx), snap(P.y + 4 - img.height / RS + bobc)); g.scale(-1, 1); g.drawImage(img, 0, 0, cw, img.height / RS); g.restore(); }
       else g.drawImage(img, snap(x0 - gx), snap(P.y + 4 - img.height / RS + bobc), cw, img.height / RS);
-    } else drawSpr(img, x0, P.y + 1 + (img === SPR.hero.idle && Math.floor(S.t * 1.6) % 2 ? .5 : 0), P.face < 0, hi[1]);
+    } else if (P.flat > 0){ var fw2 = img.width / RS * (1 + .5 * P.flat), fh2 = img.height / RS * (1 - .74 * P.flat); g.drawImage(img, x0 - fw2 / 2, P.y + 1 - fh2, fw2, fh2); }          // bashed
+    else drawSpr(img, x0, P.y + 1 + (img === SPR.hero.idle && Math.floor(S.t * 1.6) % 2 ? .5 : 0), P.face < 0, hi[1]);
     g.globalAlpha = 1;
   }
   S.parts.forEach(function(p){ g.fillStyle = p.col; g.fillRect(snap(p.x - cam), snap(p.y), p.s, p.s); });
   if (S.rocks.length) drawRocks(cam);
+  drawBossFront();
   g.setTransform(RS, 0, 0, RS, 0, 0);
-  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks"){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
+  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss"){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
   if (S.portal > 0){ // the rift the radiographer falls through
     var pr = S.portal, px0 = LV.start.x - cam;
     g.fillStyle = "rgba(160,230,255," + pr * .35 + ")"; g.beginPath(); g.ellipse(px0, 28, 26 * pr + 4, 9 * pr + 2, 0, 0, 7); g.fill();
@@ -3201,6 +3249,7 @@ async function codeCutscene(){
 }
 function skipCut(){
   if (VIDC){ SFX.play("select"); VIDC.skip(); return; }
+  if (S.trick){ SFX.play("select"); S.trick.skip = true; barkEnd(); return; }
   if (S.tut && !CINE){                                  // skip the rest of the tutorial
     if (S.mode === "quiz") return;
     SFX.play("select"); S.tut.skip = true; barkEnd(); hidePrompt(); $("bSkip").hidden = true; return;
@@ -3293,8 +3342,8 @@ function drawDoor(cam){
 var VO = { buf:{}, loading:false };
 function loadVO(){
   if (VO.loading || !TUT_VOICE || !SFX.ensure() || !window.fetch) return; VO.loading = true;
-  ["f"].forEach(function(gk){
-    var u = ASSETS["tut_voice_" + gk]; if (!u) return;
+  ["f", "fight"].forEach(function(gk){
+    var u = gk === "fight" ? ASSETS.fight_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
     fetch(u).then(function(r){ return r.arrayBuffer(); })
       .then(function(b){ return new Promise(function(ok, no){ SFX.ctx.decodeAudioData(b, ok, no); }); })
       .then(function(buf){ VO.buf[gk] = buf; }).catch(function(){});
@@ -3304,15 +3353,16 @@ function heroPort(){ return ASSETS.port_hero || ""; }
 // bark(id): play one line; resolves when it is done. An "optional" line is dropped if another is playing.
 function bark(id, optional){
   return new Promise(function(res){
-    var L = TUT_VOICE && TUT_VOICE[id];
+    var fv = FIGHT_VOICE && FIGHT_VOICE[id], L = fv || TUT_VOICE && TUT_VOICE[id];
     if (!L || (optional && S.bark) || (S.tut && !tutLive())){ res(); return; }
     if (S.bark) barkEnd();
-    var gk = "f", seg = L[gk], buf = VO.buf[gk], d = seg ? seg[1] : 0, node = null;
+    var gk = "f", seg = L[gk], buf = VO.buf[fv ? "fight" : gk], d = seg ? seg[1] : 0, node = null;
     if (buf && SFX.on && seg){
       node = SFX.ctx.createBufferSource(); node.buffer = buf; node.connect(SFX.ctx.destination);
       node.start(0, seg[0], seg[1]); MUS.duck(true);
     } else d = Math.max(1.6, L.text.length * .055);
-    S.bark = { L:L, t:0, d:d, res:res, node:node, pf:-1, env:L["env_" + gk] || [] };
+    S.bark = { L:L, t:0, d:d, res:res, node:node, pf:-1, env:L["env_" + gk] || [], el:"dlgText" };
+    if (S.boss && (L.who === "kat" || L.who === "mm")){ S.bark.el = "bossText"; $("bossText").textContent = ""; $("bossBar").classList.add("say"); say_live(WHO[L.who].name + ": " + L.text); return; }      // a boss talks in its own bar, over the questions too
     var w = WHO[L.who], dl = $("dlg");
     $("dlgPort").src = L.who === "jasper" ? (ASSETS.jas_port0 || "") : heroPort();
     $("dlgName").textContent = w.name; $("dlgName").style.color = w.col; $("dlgText").textContent = "";
@@ -3323,7 +3373,7 @@ function bark(id, optional){
 function barkTick(dt){
   var b = S.bark; b.t += dt;
   var n = Math.ceil(b.L.text.length * Math.min(1, b.t / Math.max(.3, b.d * .85)));
-  if ($("dlgText").textContent.length !== n) $("dlgText").textContent = b.L.text.slice(0, n);
+  if ($(b.el).textContent.length !== n) $(b.el).textContent = b.L.text.slice(0, n);
   if (b.L.who === "jasper" && ASSETS.jas_port0){            // his portrait talks with the voice, and blinks
     var v = b.t < b.d ? (b.env[Math.floor(b.t * 30)] || 0) : 0, blink = (S.t % 3.6) < .13;
     var f = blink ? 3 : v > .55 ? 2 : v > .2 ? 1 : 0;
@@ -3335,6 +3385,7 @@ function barkEnd(){
   var b = S.bark; if (!b) return; S.bark = null;
   if (b.node){ try { b.node.stop(); } catch (e){} MUS.duck(false); }
   if (!S.dlg) $("dlg").classList.remove("on", "bark");
+  $("bossBar").classList.remove("say");
   b.res();
 }
 // --- control prompts: name the keys or buttons for whatever the player used last
@@ -3614,7 +3665,7 @@ function loadLevel(id){
 /* ======================================================================
    DIALOGUE (portraits come from the concept sheet)
    ====================================================================== */
-var WHO = { doc:{ name:"Dr Dissection", col:"#d8c8ff" }, hero:{ name:"You", col:"#8fd0ff" }, kat:{ name:"Katrina Stone", col:"#ffc27a" }, jasper:{ name:"Jasper", col:"#f4d59a" } };
+var WHO = { doc:{ name:"Dr Dissection", col:"#d8c8ff" }, hero:{ name:"You", col:"#8fd0ff" }, kat:{ name:"Katrina Stone", col:"#ffc27a" }, jasper:{ name:"Jasper", col:"#f4d59a" }, mm:{ name:"Marrow Master", col:"#ff9a5a" } };
 function say(who, text, expr){
   return new Promise(function(res){
     var w = WHO[who];
@@ -4040,9 +4091,9 @@ function openQuiz(q, ctx){
   $("qPrompt").textContent = q.prompt;
   $("qCap").textContent = q.highlight ? (q.caption || "Atlas plate: adult skeleton, anterior view. Concept drawing.") : foe ? "“" + foe.line + "”" : "";
   $("qFb").innerHTML = ""; $("qGo").hidden = true;
-  var qc = $("qCv"), fq = q.film ? FILMS[q.film] : null, wide = fq && fq.w > fq.h; qc.width = fq ? (wide ? 780 : 480) : 240; qc.height = fq ? Math.round(qc.width * fq.h / fq.w) : 336; qc.style.aspectRatio = fq ? qc.width + "/" + qc.height : "";
+  var qc = $("qCv"), fq = q.film ? FILMS[q.film] : null, vw = q.view || (fq ? [0, 0, fq.w, fq.h] : null), wide = fq && vw[2] - vw[0] > vw[3] - vw[1]; qc.width = fq ? (wide ? 780 : 480) : 240; qc.height = fq ? Math.round(qc.width * (vw[3] - vw[1]) / (vw[2] - vw[0])) : 336; qc.style.aspectRatio = fq ? qc.width + "/" + qc.height : "";
   $("quiz").classList.toggle("film", !!q.film); $("quiz").classList.toggle("wide", !!wide);
-  if (q.film) drawFilm(qc.getContext("2d"), q.film, 0, 0, qc.width, qc.height, q.highlight);
+  if (q.film){ var fz = qc.width / (vw[2] - vw[0]); drawFilm(qc.getContext("2d"), q.film, -vw[0] * fz, -vw[1] * fz, fq.w * fz, fq.h * fz, q.highlight); }
   else if (q.highlight) drawSkeleton($("qCv").getContext("2d"), q.highlight); else drawFoe($("qCv").getContext("2d"), ctx.e.kind);
   var box = $("qOpts"); box.innerHTML = "";
   shuffle(q.options).forEach(function(o, i){
@@ -4059,7 +4110,7 @@ function theBone(o){                                     // "The femur", "A rib"
 }
 function answer(b){
   if (!QZ || QZ.done || b.disabled) return;
-  var q = QZ.q, o = b.dataset.o, foe = QZ.ctx.kind === "foe"; QZ.tries++;
+  var q = QZ.q, o = b.dataset.o, foe = QZ.ctx.kind === "foe", boss = QZ.ctx.kind === "boss"; QZ.tries++;
   var all = Array.prototype.slice.call($("qOpts").children);
   if (o === q.answer){
     QZ.done = QZ.right = true; b.classList.add("right"); SFX.play("right");
@@ -4067,7 +4118,12 @@ function answer(b){
     var ex = Array.isArray(q.explain) ? q.explain : [q.explain];
     $("qFb").innerHTML = '<b class="y">Correct: ' + esc(q.answer) + "</b><ul>" + ex.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
     $("qGo").innerHTML = foe ? "Defeat the " + esc(FOES[QZ.ctx.e.kind].name) + " &#9654;" : esc(q.go || "Rebuild the bridge") + " &#9654;";
-    $("qGo").hidden = false; $("qGo").focus({ preventScroll:true });
+    $("qGo").hidden = false; $("qGo").focus({ preventScroll:true }); if (boss) bossRight();
+  } else if (boss){
+    QZ.done = true; SFX.play("wrong"); bossWrong();
+    all.forEach(function(x){ x.disabled = true; if (x.dataset.o === q.answer) x.classList.add("right"); });
+    $("qFb").innerHTML = '<b class="n">Not quite. The answer is: ' + esc(q.answer) + ".</b> " + esc(q.explain) + " This one will come back.";
+    $("qGo").innerHTML = (S.boss.who === "mm" ? "Brace yourself" : "Look out") + " &#9654;"; $("qGo").hidden = false; $("qGo").focus({ preventScroll:true });
   } else if (foe){
     QZ.done = true; SFX.play("wrong"); S.wrong++;
     all.forEach(function(x){ x.disabled = true; if (x.dataset.o === q.answer) x.classList.add("right"); });
@@ -4083,6 +4139,7 @@ function closeQuiz(){
   if (!QZ || !QZ.done) return;
   $("quiz").classList.remove("on"); var z = QZ; QZ = null; S.mode = "play"; if (!S.tut) MUS.duck(false);
   if (z.ctx.set && z.ctx.i < z.ctx.set.steps.length - 1){ z.ctx.i++; openQuiz(z.ctx.set, z.ctx); return; }
+  if (z.ctx.kind === "boss"){ if (S.boss) bossAfter(z.right); return; }
   if (z.ctx.kind === "door"){ S.doorT = 0; SFX.play("grind"); SFX.play("magic"); say_live("The carved door opens"); return; }
   if (z.ctx.kind === "xskel"){ crumble(z.ctx.e); LV.ents.forEach(function(q){ if (q.kind === "gate" && q.quiz === z.ctx.e.quiz){ q.open = true; SFX.play("grind"); } }); if (z.ctx.e.lv){ S.named++; if (z.tries === 1) S.first++; S.cp = { x:P.x, y:P.y }; hud(); if (S.named === LV.films) banner("ALL IMAGES NAMED", S.first + " of " + LV.films + " first time"); } say_live("The skeleton crumbles into a pile of bones"); return; }
   if (z.ctx.kind === "bridge"){
@@ -4115,13 +4172,14 @@ var MARKERS = [
   { id:"disc", title:"Got Your Back", sub:"Cleared Fossil Falls: Disc Jockey", img:"mDisc" },
   { id:"hand", title:"High Five", sub:"Cleared Fossil Falls: Phalanx Peaks", img:"mHand" },
   { id:"rumble", title:"Rib-Roaring Success", sub:"Cleared Fossil Falls: Ribcage Rumble", img:"mRibs" },
+  { id:"marrow", title:"A Marrow Victory", sub:"Beat Katrina Stone and the Marrow Master", img:"mMarrow" },
   { id:"picture", title:"Picture Perfect", sub:"Named all ten images in a level first time", img:"mFilm" }
 ];
 var MARKIMG = {};
 function hud(pop){
   $("hTok").lastChild.textContent = S.tokens;
   $("hImgCell").hidden = !LV.films; $("hImg").textContent = (S.named || 0) + "/" + LV.films;
-  $("hPage").textContent = Object.keys(S.pages).length + "/" + LV.pageTotal;
+  $("hPage").parentNode.hidden = $("hTok").parentNode.hidden = LV.theme === "boss"; $("hPage").textContent = Object.keys(S.pages).length + "/" + LV.pageTotal;
   var h = $("hHearts"); h.innerHTML = "";
   for (var i = 0; i < 3; i++){ var e = document.createElement("i"); if (i >= S.hearts) e.className = "off"; else if (pop) e.className = "pop"; h.appendChild(e); }
   h.setAttribute("aria-label", S.hearts + " of 3 hearts");
@@ -4147,16 +4205,293 @@ function hint(t){ if (S.hintT === t) return; S.hintT = t; var h = $("hint"); h.t
 function banner(t, s){ $("bannerT").textContent = t; $("bannerS").textContent = s || ""; var b = $("banner"); b.classList.remove("on"); void b.offsetWidth; b.classList.add("on"); S.bannerT = 1.8; }
 
 /* ======================================================================
+   1-10: THE HEART OF THE ISLAND
+   Two fights in one still arena. A boss attacks, runs out of breath (or gets a fist stuck), the player touches it and
+   an image opens: its bones are asked one after another and every right answer takes a heart. A wrong answer is
+   shown, paid for, and asked again at the end of the round.
+   ====================================================================== */
+var GY = 192;                                              // the arena floor
+var WRIST = { film:"ff_scaphoid", caption:"X-ray: left wrist, PA view. The thumb is on the right." };
+var CTSP = "CT: lumbar spine, one axial slice. The front is at the top.";
+function qs(hl, prompt, options, explain, film){ var o = { highlight:hl, prompt:prompt, options:options, answer:options[0], explain:explain }; if (film) o.film = film; return o; }
+var FIGHTS = {
+  kat:{ hearts:10, name:"Katrina Stone", title:"KATRINA STONE", sub:"Guardian of Fossil Falls", music:"skull", port:"bk_port", sets:[
+    { kick:"KNEE MRI", film:"knee_mri", caption:"MRI: one sagittal slice through the knee.", moves:["low", "high", "roll"], steps:[
+      qs("femur", "Name the glowing bone on this knee MRI.", ["Femur", "Tibia", "Patella", "Fibula"], "The femur is the thigh bone. Its rounded condyles rest on the flat top of the tibia."),
+      qs("tibia", "And this one?", ["Tibia", "Fibula", "Femur", "Talus"], "The tibia is the shin bone. It takes the body's weight from the femur down to the ankle.") ] },
+    Object.assign({ kick:"CARPALS, PROXIMAL ROW", moves:["low", "high", "leap", "roll"], steps:[
+      qs("scaphoid", "Name the carpal bones nearest the forearm. Start on the thumb side.", ["Scaphoid", "Lunate", "Trapezium", "Capitate"], "The scaphoid is the largest bone of the proximal row, and the carpal bone most often fractured."),
+      qs("lunate", "Which carpal bone is next to the scaphoid?", ["Lunate", "Triquetrum", "Hamate", "Trapezoid"], "The lunate sits in the middle of the row, against the radius. It is named after the moon."),
+      qs("triquetrum", "Keep going, towards the little finger. Which one is this?", ["Triquetrum", "Pisiform", "Lunate", "Hamate"], "The triquetrum has three corners. The pisiform sits in front of it, so the two overlap on this view."),
+      qs("pisiform", "Which small, round bone overlaps the triquetrum?", ["Pisiform", "Hamate", "Trapezoid", "Scaphoid"], "The pisiform is a sesamoid bone, shaped like a pea. It lies in front of the triquetrum.") ] }, WRIST),
+    Object.assign({ kick:"CARPALS, DISTAL ROW", moves:["low", "low", "high", "leap", "roll"], steps:[
+      qs("trapezium", "Now the row nearest the fingers. Which bone holds up the thumb?", ["Trapezium", "Trapezoid", "Scaphoid", "Lunate"], "The trapezium meets the first metacarpal at a saddle joint, which lets the thumb swing across the palm."),
+      qs("trapezoid", "Which small bone is next to it?", ["Trapezoid", "Trapezium", "Pisiform", "Capitate"], "The trapezoid is the smallest bone of the distal row. It sits under the second metacarpal."),
+      qs("capitate", "Which bone is in the centre of the wrist?", ["Capitate", "Hamate", "Lunate", "Triquetrum"], "The capitate is the largest carpal bone. Its rounded head fits into the lunate."),
+      qs("hamate", "Last one! Which carpal bone is this?", ["Hamate", "Triquetrum", "Pisiform", "Trapezoid"], "The hamate has a hook that points into the palm. It carries the fourth and fifth metacarpals.") ] }, WRIST)
+  ] },
+  mm:{ hearts:20, name:"Marrow Master", title:"MARROW MASTER", sub:"Heart of the Island", music:"marrow", port:"bm_port", sets:[
+    { kick:"FOOT", film:"ff_cuboid", caption:"X-ray: right foot, oblique view.", moves:["slam", "slam"], steps:[
+      qs("navicular", "Which tarsal bone is glowing?", ["Navicular", "Talus", "Cuboid", "Medial cuneiform", "Intermediate cuneiform"], "The navicular is boat-shaped. It cups the head of the talus and meets all three cuneiforms."),
+      qs("medial_cuneiform", "Which tarsal bone is this?", ["Medial cuneiform", "Lateral cuneiform", "Intermediate cuneiform", "Navicular", "Cuboid"], "The medial cuneiform is the largest cuneiform. It carries the first metatarsal."),
+      qs("lateral_cuneiform", "And this one, tucked in the middle of the foot?", ["Lateral cuneiform", "Medial cuneiform", "Intermediate cuneiform", "Cuboid", "Navicular"], "The lateral cuneiform sits between the intermediate cuneiform and the cuboid, under the third metatarsal."),
+      qs("cuboid", "The cuboid is glowing. Which metatarsals does it carry?", ["Fourth and fifth", "Third and fourth", "Second and third", "First and second", "Fifth only"], "The front of the cuboid meets the bases of the fourth and fifth metatarsals. Its back meets the calcaneus.") ] },
+    { kick:"PELVIS AND HIP", film:"ff_ilium", caption:"X-ray: pelvis, AP view, close up on the hip.", view:[0, 215, 400, 452], moves:["sweep", "slam"], steps:[
+      qs("ischium", "Which part of the hip bone is glowing?", ["Ischium", "Ilium", "Body of the pubis", "Superior pubic ramus", "Sacrum"], "The ischium is the lower, back part of the hip bone. We sit on its tuberosity."),
+      qs("sup_ramus", "Which part of the pelvis is this?", ["Superior pubic ramus", "Inferior pubic ramus", "Ischial tuberosity", "Ischial spine", "Iliac crest"], "The superior pubic ramus runs above the obturator foramen, from the acetabulum to the body of the pubis."),
+      qs("fem_neck", "Which part of the femur is glowing?", ["Femoral neck", "Femoral head", "Greater trochanter", "Lesser trochanter", "Intertrochanteric crest"], "The neck joins the head of the femur to the shaft. It is a common place for a hip fracture."),
+      qs("lesser_troch", "Which bony landmark is this?", ["Lesser trochanter", "Greater trochanter", "Ischial tuberosity", "Ischial spine", "Femoral neck"], "The lesser trochanter points inwards, below the neck of the femur, on its back and inner side.") ] },
+    { kick:"ELBOW", film:"ff_radius", caption:"X-ray: left elbow, AP view. The outer (lateral) side is on the right.", moves:["rain", "slam", "slam"], steps:[
+      qs("med_epicondyle", "Which part of the humerus is glowing?", ["Medial epicondyle", "Lateral epicondyle", "Trochlea", "Capitulum", "Olecranon fossa"], "The medial epicondyle is the larger bump, on the inner side. It is easy to feel through the skin."),
+      qs("capitulum", "Which part of the humerus is this?", ["Capitulum", "Trochlea", "Medial epicondyle", "Coronoid fossa", "Lateral epicondyle"], "The capitulum is the rounded, outer part of the joint surface. The head of the radius turns against it."),
+      qs("lat_epicondyle", "And this landmark?", ["Lateral epicondyle", "Medial epicondyle", "Capitulum", "Radial tuberosity", "Radial head"], "The lateral epicondyle is the smaller bump on the outer side of the humerus, just above the capitulum."),
+      qs("radial_head", "The head of the radius is glowing. Which hollow in the ulna does it turn in?", ["Radial notch", "Trochlear notch", "Ulnar notch", "Olecranon fossa", "Coronoid fossa"], "The side of the radial head turns in the radial notch of the ulna when the forearm rotates.") ] },
+    { kick:"LUMBAR VERTEBRA", film:"ff_sp_body", caption:CTSP, moves:["sweep", "rain", "slam"], steps:[
+      qs("sp_pedicle", "Two matching parts of this vertebra are glowing. What are they?", ["Pedicles", "Laminae", "Transverse processes", "Superior articular processes", "Inferior articular processes"], "The pedicles are short, thick bars that join the vertebral body to the arch behind it.", "ff_sp_pedicle"),
+      qs("sp_lamina", "Which part of the vertebral arch is glowing now?", ["Laminae", "Pedicles", "Transverse processes", "Spinous process", "Vertebral body"], "The laminae are flat plates that meet in the midline and close the back of the vertebral canal."),
+      qs("sp_transverse", "And these two, pointing out to the sides?", ["Transverse processes", "Laminae", "Pedicles", "Superior articular processes", "Spinous process"], "The transverse processes point sideways from where the pedicles meet the laminae.", "ff_sp_transverse"),
+      qs("sp_spinous", "Which part points straight back?", ["Spinous process", "Transverse process", "Lamina", "Pedicle", "Inferior articular process"], "The spinous process runs back from the point where the laminae meet. It is the bump you can feel down the spine.") ] },
+    { kick:"SKULL BASE AND NECK", film:"ff_occipital", caption:"CT: one sagittal slice through the skull base and neck. The face is on the left.", view:[70, 265, 540, 580], moves:["rain", "sweep", "slam", "slam"], steps:[
+      qs("dens", "Which bony peg is glowing?", ["Dens of the axis", "Anterior arch of the atlas", "Posterior arch of the atlas", "Body of C3", "Occipital condyle"], "The dens points up from the body of the axis (C2). The atlas turns around it."),
+      qs("atlas_arch", "Which small piece of bone sits just in front of the dens?", ["Anterior arch of the atlas", "Posterior arch of the atlas", "Body of the axis", "Body of C3", "Clivus"], "The anterior arch of the atlas (C1) holds the dens in place from the front. C1 has no body of its own."),
+      qs("clivus", "Which part of the skull base slopes down in front of the brainstem?", ["Clivus", "Hard palate", "Occipital condyle", "Crista galli", "Mastoid process"], "The clivus is made by the sphenoid and the occipital bone. It slopes down to the foramen magnum."),
+      qs("occipital", "The occipital bone is glowing. Which large opening does it surround?", ["Foramen magnum", "Foramen ovale", "Jugular foramen", "Optic canal", "Foramen rotundum"], "The foramen magnum is the opening in the occipital bone where the skull meets the neck.") ] }
+  ] }
+};
+// what they say, and when
+var BSAY = {
+  kat:{ open:"k_open", right:["k_right1", "k_right2", "k_right3"], wrong:["k_wrong1", "k_wrong2"], ko:"k_win", dodge:"k_dodge", at:{ 5:"k_half", 2:"k_low" } },
+  mm:{ right:["m_right1", "m_right2", "m_right3"], wrong:["m_wrong1", "m_wrong2", "m_wrong3"], ko:"m_win", at:{ 15:"m_15", 10:"m_10", 5:"m_5", 2:"m_2" } }
+};
+function buildArena(){                                     // one screen, flat: the floor is in the painting
+  LV.id = "1-10"; LV.name = LEVELS["1-10"].name; LV.theme = "boss"; LV.cols = 24; LV.rows = 14; LV.g = new Uint8Array(24 * 14); LV.ents = []; LV.bx0 = 0; LV.bn = 0; LV.hutX = LV.exitX = 1e9; LV.pageTotal = 0; LV.totalTok = 0;
+  for (var i = 0; i < 24; i++) for (var j = 12; j < 14; j++) LV.g[j * 24 + i] = 1;
+  LV.start = { x:100, y:GY };
+}
+function bossSay(id, optional){ if (id) bark(id, optional); }
+function pickSay(b, k){ var a = BSAY[b.who][k], n = k + "N"; if (!S.bark || k === "wrong") b[n] = b[n] === undefined ? Math.floor(Math.random() * a.length) : b[n] + 1; return a[(b[n] || 0) % a.length]; }
+function bossSetup(who){
+  var F = FIGHTS[who], b = S.boss = { who:who, F:F, hp:F.hearts, roundHp:F.hearts, round:0, st:"wait", t:0, time:0, x:who === "kat" ? 290 : W / 2, y:GY, dir:-1, moves:[], haz:[], fist:null, hurt:0, shake:0, queue:[], z:who === "kat" ? 1.34 : 1 };
+  b.L = W / 2 - W / 2 / b.z; b.R = W - b.L;                  // z: how close the camera is; L and R: the edges of the arena it leaves
+  $("stage").classList.add("boss"); $("bossBar").hidden = false; $("bossPort").src = ASSETS[F.port] || ""; $("bossName").textContent = F.name; $("bossText").textContent = F.sub; $("bossBar").classList.toggle("mm", who === "mm");
+  bossHud(); return b;
+}
+function bossHud(pop){
+  var b = S.boss, h = $("bossHearts"), n = b.F.hearts; h.innerHTML = "";
+  for (var i = 0; i < n; i++){ var e = document.createElement("i"); if (i >= b.hp) e.className = i === b.hp && pop ? "off lost" : "off"; h.appendChild(e); }
+  h.setAttribute("aria-label", b.F.name + ": " + b.hp + " of " + n + " hearts");
+}
+function bossOff(){ S.boss = null; S.trick = null; $("stage").classList.remove("boss"); $("bossBar").hidden = true; }
+function bossRound(){                                      // start, or start again after a knock-out
+  var b = S.boss, set = b.F.sets[b.round]; b.hp = b.roundHp; b.queue = set.steps.map(function(_, i){ return i; }); b.moves = set.moves.slice(); b.haz = []; b.fist = null; b.bash = null; b.hurt = 0;
+  b.st = "idle"; b.t = 0; b.y = GY; if (b.who === "kat"){ b.x = P.x < W / 2 ? b.R - 46 : b.L + 46; b.dir = P.x < b.x ? -1 : 1; } bossHud();
+}
+function shake(b, k){ b.shake = Math.max(b.shake, k); }
+function hitBox(x, y0, y1, r){ return Math.abs(P.x - x) < r + 4 && y1 > P.y - ph() && y0 < P.y; }          // y0 top, y1 bottom
+function go(b, st){ b.st = st; b.t = 0; b.n = 0; }
+
+// ---- each frame of play: attacks
+function bossStep(dt){
+  var b = S.boss; P.x = clamp(P.x, b.L + 9, b.R - 9);
+  b.t += dt;
+  if (b.st === "open"){ if (Math.abs(P.x - (b.who === "kat" ? b.x : b.fist.x)) < 24 && P.y > GY - 26 && P.ground){ P.vx = 0; P.roll = 0; bossAsk(); } return; }
+  if (b.who === "kat") katStep(b, dt); else mmStep(b, dt);
+  hazStep(b, dt);
+}
+function katStep(b, dt){
+  var face = function(){ b.dir = P.x < b.x ? -1 : 1; };
+  switch (b.st){
+    case "idle": face(); if (b.t > .9){ var m = b.moves.shift(); if (!m){ go(b, "tired"); break; } b.bone = m; go(b, m === "roll" ? "crouch" : m === "leap" ? "squat" : "wind"); if (m === "roll" && b.round) bossSay("k_dodge", true); } break;
+    case "wind": face(); if (b.t > .55){ b.haz.push({ k:"bone", x:b.x + b.dir * 14, y:GY - (b.bone === "low" ? 6 : 22), vx:b.dir * (125 + b.round * 18), a:0 }); SFX.play("whoosh"); go(b, "throw"); } break;
+    case "throw": if (b.t > .55) go(b, "idle"); break;
+    case "crouch": face(); if (b.t > .6){ go(b, "roll"); SFX.play("roll"); } break;
+    case "roll": b.x += b.dir * 190 * dt; if (Math.random() < dt * 30) puff(b.x, GY, "#c8b48a");
+      if (P.inv <= 0 && hitBox(b.x, GY - 18, GY, 9)) hurt(b.x);
+      if (b.x < b.L + 24 || b.x > b.R - 24){ b.x = clamp(b.x, b.L + 24, b.R - 24); go(b, "idle"); SFX.play("stomp"); shake(b, .25); } break;
+    case "squat": face(); b.x0 = b.x; if (b.t > .55){ b.x1 = clamp(P.x, b.L + 24, b.R - 24); go(b, "leap"); SFX.play("jump"); } break;
+    case "leap": var u = Math.min(1, b.t / .8); b.x = b.x0 + (b.x1 - b.x0) * u; b.y = GY - Math.sin(u * Math.PI) * 74;
+      if (P.inv <= 0 && u > .5 && hitBox(b.x, b.y - 32, b.y, 9)) hurt(b.x);
+      if (u >= 1){ b.y = GY; go(b, "land"); SFX.play("stomp"); shake(b, .4); [-1, 1].forEach(function(d){ b.haz.push({ k:"wave", x:b.x + d * 10, y:GY, vx:d * 115 }); }); } break;
+    case "land": if (b.t > .9){ if (b.x > b.L + 60 && b.x < b.R - 60){ go(b, "back"); b.dir = b.x < W / 2 ? -1 : 1; } else go(b, "idle"); } break;
+    case "back": b.x += b.dir * 120 * dt; b.run = (b.run || 0) + 120 * dt; if (b.x < b.L + 40 || b.x > b.R - 40) go(b, "idle"); break;
+    case "tired": if (!b.haz.length){ face(); go(b, "open"); bossSay(BSAY.kat.open, true); say_live("Katrina is out of breath. Touch her."); } break;
+  }
+}
+function mmStep(b, dt){
+  var f = b.fist;
+  switch (b.st){
+    case "idle": b.sweep = null; if (b.t > .9){ var m = b.moves.shift(); if (m === "slam"){ b.fist = null; go(b, "raise"); b.tx = P.x; b.side = P.x > W / 2 ? 1 : -1; SFX.play("rattle"); } else if (m === "sweep"){ go(b, "sweepW"); b.side = P.x > W / 2 ? -1 : 1; SFX.play("rattle"); } else { go(b, "rain"); SFX.play("rumble"); shake(b, .5); } } break;
+    case "raise": if (b.t < .85) b.tx += (clamp(P.x, 26, W - 26) - b.tx) * Math.min(1, dt * 7); if (b.t > 1.2){ b.fist = { x:b.tx, y:-10 }; go(b, "slam"); } break;
+    case "slam": f.y = Math.min(GY + 3, f.y + 1500 * dt); if (f.y >= GY + 3){ thump(b); if (P.inv <= 0 && hitBox(f.x, GY - 60, GY, 19)) hurt(f.x); [-1, 1].forEach(function(d){ b.haz.push({ k:"wave", x:f.x + d * 20, y:GY, vx:d * (105 + b.round * 8) }); }); go(b, b.moves.length ? "hold" : "stuck"); } break;
+    case "hold": if (b.t > .6){ f.y -= 300 * dt; if (f.y < -10){ b.fist = null; go(b, "idle"); } } break;
+    case "stuck": if (!b.haz.length){ go(b, "open"); say_live("His fist is stuck. Touch it."); } break;
+    case "sweepW": if (b.t > .95){ b.sweep = b.side > 0 ? -70 : W + 70; go(b, "sweep"); SFX.play("whoosh"); } break;
+    case "sweep": b.sweep += b.side * 235 * dt; if (P.inv <= 0 && hitBox(b.sweep, GY - 60, GY - 16, 52)) hurt(b.sweep - b.side * 60);          // roll under it
+      if (b.sweep < -80 || b.sweep > W + 80) go(b, "idle"); break;
+    case "rain": if (b.n < 3 && b.t > b.n * .95 + .2){ b.n++; shuffle([0, 1, 2, 3, 4, 5, 6, 7]).slice(0, 4).concat([Math.floor(P.x / 48)]).filter(function(c, i, a){ return a.indexOf(c) === i; }).forEach(function(c){ b.haz.push({ k:"shard", x:c * 48 + 24, y:-14, w:.8, vy:0, a:Math.random() * 6 }); }); }
+      if (b.n >= 3 && !b.haz.length) go(b, "idle"); break;
+  }
+}
+function thump(b){ SFX.play("stomp"); SFX.play("rumble"); shake(b, .6); for (var i = 0; i < 16; i++) puff(b.fist.x + (Math.random() - .5) * 46, GY, "#c8b48a"); }
+function hazStep(b, dt){
+  for (var i = b.haz.length - 1; i >= 0; i--){ var h = b.haz[i], hit = false, gone = false;
+    if (h.k === "shard"){ if (h.w > 0){ h.w -= dt; continue; } h.vy += 900 * dt; h.y += h.vy * dt; hit = hitBox(h.x, h.y - 14, h.y, 8); if (h.y >= GY){ gone = true; SFX.play("clack"); for (var k = 0; k < 6; k++) puff(h.x, GY, BONE); } }
+    else { h.x += h.vx * dt; if (h.k === "bone"){ h.a += dt * 14; hit = hitBox(h.x, h.y - 4, h.y + 4, 5); } else hit = hitBox(h.x, GY - 11, GY, 4); gone = h.x < -12 || h.x > W + 12; }
+    if (hit && P.inv <= 0 && S.mode === "play"){ hurt(h.x); if (h.k !== "wave") gone = true; }
+    if (gone) b.haz.splice(i, 1);
+  }
+}
+
+// ---- the questions
+function bossAsk(){
+  var b = S.boss, set = b.F.sets[b.round], n = set.steps.length, q = Object.assign({}, set, set.steps[b.queue[0]], { steps:null });
+  q.kick = set.kick + " · " + (n - b.queue.length + 1) + " OF " + n; q.go = b.queue.length > 1 ? "Next bone" : b.round < b.F.sets.length - 1 ? "Back to the fight" : "Finish it";
+  if (b.queue.length === 1) S.boss.st = "open"; openQuiz(q, { kind:"boss" });
+}
+function bossRight(){
+  var b = S.boss; b.hp--; b.hurt = .7; bossHud(true); $("bossBar").classList.remove("hit"); void $("bossBar").offsetWidth; $("bossBar").classList.add("hit"); S.beaten++; S.asked++;
+  var at = BSAY[b.who].at[b.hp]; if (at) bossSay(at); else if (b.hp > 0 && b.hp % 2) bossSay(pickSay(b, "right"), true);
+}
+function bossWrong(){ var b = S.boss; S.wrong++; S.asked++; bossSay(pickSay(b, "wrong")); }
+function bossAfter(right){
+  var b = S.boss;
+  if (!right){ b.queue.push(b.queue.shift()); S.mode = "bash"; b.bash = { t:0, hit:false, x:P.x, from:b.fist ? b.fist.x : 0 }; if (b.who === "mm" && !b.fist) b.fist = { x:P.x, y:-10 }; return; }
+  b.queue.shift(); if (b.queue.length){ bossAsk(); return; }
+  bossWon();
+}
+function bossWon(){                                        // a round is over
+  var b = S.boss; if (b.hp <= 0){ b.st = "beaten"; b.t = 0; b.haz = []; return; }
+  b.round++; b.roundHp = b.hp; S.cp = null; if (S.hearts < 3){ S.hearts++; hud(true); }
+  bossRound(); P.inv = 1.2; if (b.who === "mm") b.fist = null; banner("ROUND " + (b.round + 1), "Of " + b.F.sets.length);
+}
+// a wrong answer: the fist comes down on her (Katrina throws a bone), then the questions carry on
+function bashStep(dt){
+  var b = S.boss, a = b.bash; a.t += dt; P.vx = 0;
+  if (b.who === "mm"){ var f = b.fist;
+    if (a.t < .4){ f.y = Math.max(-10, f.y - 700 * dt); }
+    else if (a.t < .75){ f.y = -10; f.x = a.x; }
+    else if (!a.hit){ f.x = a.x; f.y = Math.min(GY + 3, f.y + 1700 * dt); if (f.y >= GY + 3){ a.hit = true; a.t = 1; thump(b); P.flat = 1; bossPay(); } }
+    else if (a.t > 1.4){ f.y = Math.max(-10, f.y - 420 * dt); if (a.t > 2.1) P.flat = Math.max(0, (P.flat || 0) - dt * 4); }          // up it goes, and she peels herself off the floor
+    if (a.t > 2.6 && S.mode === "bash"){ P.flat = 0; f.x = clamp(a.from || a.x + 30, 26, W - 26); f.y = GY + 3; b.bash = null; S.mode = "play"; bossAsk(); }
+  } else {
+    if (a.t > .45 && !a.bone && !a.hit) a.bone = { x:b.x, y:GY - 24 };
+    if (a.bone){ var d = P.x < b.x ? -1 : 1; a.bone.x += d * 260 * dt; if ((P.x - a.bone.x) * d < 6){ a.bone = null; a.hit = true; a.t = 1; SFX.play("clank"); shake(b, .3); for (var i = 0; i < 8; i++) spark(P.x, GY - 16); P.inv = 1.4; bossPay(); } }
+    if (a.hit && a.t > 1.75 && S.mode === "bash"){ b.bash = null; S.mode = "play"; bossAsk(); }
+  }
+}
+function bossPay(){ SFX.play("hurt"); if (!S.god) S.hearts--; hud(true); if (S.hearts <= 0){ setTimeout(function(){ if (S.boss && S.mode === "bash"){ P.flat = 0; knockOut(); } }, 1100); } }
+function bossSkip(){ var b = S.boss; if (!b || S.mode !== "play" || b.st === "beaten") return; b.hp -= b.F.sets[b.round].steps.length; bossHud(true); bossWon(); }      // editor
+
+// ---- the whole level, in order
+async function bossLevel(from){
+  var b;
+  function live(){ return S.boss === b && !!b; }
+  loadVO();
+  if (from !== "mm"){
+    if (B1_TIMING && ASSETS.b1_video){ S.fade = S.fadeTo = 1; S.boss = null; await videoCutscene(B1_TIMING, ASSETS.b1_video, false); if (S.mode === "title") return; }
+    b = bossSetup("kat"); resetPlayer(LV.start); P.ground = true; S.mode = "intro"; bossRound(); b.st = "wait"; MUS.track("skull"); await fade(0); if (!live()) return;
+    banner(b.F.title, b.F.sub.toUpperCase()); await after(1.6); if (!live()) return;
+    b.st = "idle"; b.t = 0; S.mode = "play";
+    await waitFor(function(){ return !live() || b.st === "beaten"; }); if (!live()) return;
+    S.mode = "intro"; b.hurt = 0; MUS.track(false); banner("KATRINA IS DOWN!", "But she isn't finished"); await after(2.4); if (!live()) return;
+    await fade(1); if (!live()) return; bossOff();
+    if (B2_TIMING && ASSETS.b2_video){ await videoCutscene(B2_TIMING, ASSETS.b2_video, false); if (S.mode === "title") return; }
+  }
+  b = bossSetup("mm"); S.hearts = 3; hud(); resetPlayer({ x:86, y:GY }); P.ground = true; S.mode = "intro"; bossRound(); b.st = "wait"; S.fade = 1; await fade(0); if (!live()) return;
+  await jasperTrick(b); if (!live()) return;
+  MUS.track("marrow"); b.st = "roar"; shake(b, 1); SFX.play("rumble"); banner(b.F.title, b.F.sub.toUpperCase()); await bark("m_start"); if (!live()) return;
+  b.st = "idle"; b.t = 0; S.mode = "play";
+  await waitFor(function(){ return !live() || b.st === "beaten"; }); if (!live()) return;
+  S.mode = "intro"; b.fist = null; b.hurt = 0; MUS.track(false); await waitFor(function(){ return !S.bark || !live(); }); if (!live()) return;
+  await bark("m_out"); if (!live()) return;
+  b.fall = 0; SFX.play("crumble"); SFX.play("rumble"); shake(b, 1.2); await after(2.6); if (!live()) return;
+  bossEnd();
+}
+// Jasper's trick: the tap of his stick and a voice only she can hear
+async function jasperTrick(b){
+  var k = S.trick = { t:0, skip:false }, go = function(){ return S.boss === b && !k.skip; };
+  $("bSkip").textContent = "Skip ▸▸"; $("bSkip").hidden = false; await after(.7);
+  if (go()){ SFX.play("tap"); await after(.35); SFX.play("magic"); k.on = true; await after(.9); }
+  var L = ["j_psst", "j_what", "j_avatar", "j_how", "j_fist", "j_great"];
+  for (var i = 0; i < L.length && go(); i++){ await bark(L[i]); if (go()) await after(.15); }
+  if (S.trick === k){ S.trick = null; $("bSkip").hidden = true; SFX.play("tap"); }
+}
+function bossEnd(){
+  SFX.play("clear"); unlock("marrow"); var t = Math.round(S.time);
+  $("endT").textContent = "The Marrow Master is beaten!"; $("eSub").textContent = "FOSSIL FALLS · 1-10 " + LV.name.toUpperCase();
+  $("eStats").innerHTML = [["BONES NAMED", S.beaten], ["WRONG ANSWERS", S.wrong], ["KNOCK-OUTS", S.kos], ["TIME", Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2)]].map(function(s){ return "<div><span>" + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
+  $("eMarks").innerHTML = MARKERS.filter(function(m){ return S.unlocked[m.id]; }).map(function(m){ return '<div class="on"><img alt="" src="' + MARKIMG[m.id] + '">' + m.title + "</div>"; }).join("");
+  $("eNext").textContent = "Fossil Falls is safe, for now."; $("eAgain").innerHTML = "Fight again &#9654;"; S.after = "1-10";
+  bossOff(); S.mode = "end"; $("end").classList.add("on"); setTimeout(function(){ $("eAgain").focus({ preventScroll:true }); }, 30);
+}
+function bossHint(){ var b = S.boss; return S.mode !== "play" ? "" : b.st === "open" ? (b.who === "kat" ? "Katrina is out of breath: touch her!" : "His fist is stuck: touch it!") : b.st === "sweepW" ? "Roll under it!" : ""; }
+
+// ---- drawing
+function drawArena(){
+  var b = S.boss, z = b ? b.z : 1; if (b) S.arena = b.who === "mm" ? 1 : 0;
+  g.imageSmoothingEnabled = true; g.drawImage(SPR.arena[S.arena || 0], (W - W / z) / 2 * RS, (H - H / z) * RS, W / z * RS, H / z * RS, 0, 0, W, H); g.imageSmoothingEnabled = false;
+}
+function boneShape(x, y, a, s, glow1){
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s);
+  if (glow1){ g.globalCompositeOperation = "lighter"; glow(0, 0, 11, "rgba(255,190,90,A)", .5); g.globalCompositeOperation = "source-over"; }
+  [["#24140e", 1], ["#efe2c0", 0]].forEach(function(c){ var o = c[1]; g.fillStyle = c[0]; g.fillRect(-5 - o, -1.4 - o, 10 + 2 * o, 2.8 + 2 * o); [[-5, -1.8], [-5, 1.8], [5, -1.8], [5, 1.8]].forEach(function(p){ g.beginPath(); g.arc(p[0], p[1], 2.2 + o, 0, 7); g.fill(); }); });
+  g.fillStyle = "#b89c70"; g.fillRect(-4, .5, 8, .8); g.restore();
+}
+function drawBossBack(){
+  var b = S.boss; if (!b) return; var q = Math.floor(S.t * 5);
+  if (b.who === "kat"){
+    var K = SPR.bk, im = K["idle" + Math.floor(S.t * 1.8) % 2], yb = b.y + 1, x = b.x + (b.hurt > 0 ? Math.sin(S.t * 60) : 0);
+    if (b.st === "beaten" || b.st === "open") im = b.hurt > 0 ? K.hurt : K.kneel; else if (b.st === "wind") im = K.throw0; else if (b.st === "throw") im = K.throw1; else if (b.st === "crouch" || b.st === "squat" || b.st === "land") im = K.tuck; else if (b.st === "leap") im = K.jump; else if (b.st === "back") im = K["run" + Math.floor((b.run || 0) / 5) % 8]; else if (b.st === "roll") im = K.tuck;
+    if (b.bash) im = b.bash.t < .45 ? K.throw0 : b.bash.t < 1.4 ? K.throw1 : K.idle0;
+    shadow(b.x, GY, 8 - (GY - b.y) * .04);
+    if (b.st === "roll"){ g.save(); g.translate(x, GY - 11); g.rotate(b.t * 13 * b.dir); if (b.dir < 0) g.scale(-1, 1); g.drawImage(im, -im.width / RS / 2, -im.height / RS + 11, im.width / RS, im.height / RS); g.restore(); }
+    else drawSpr(im, x, yb, b.dir < 0);
+    if (b.st === "wind") boneShape(b.x - b.dir * 9, GY - 34, S.t * 5, 1, true);
+    if (b.st === "open"){ g.fillStyle = "#bfe6ff"; for (var i = 0; i < 3; i++){ var u = (S.t * 1.3 + i / 3) % 1; g.fillRect(snap(b.x + (i - 1) * 8 + b.dir * u * 3), snap(GY - 30 - u * 9), 1.3, 2); } marker(b.x, GY - 42); }
+    if (b.st === "squat" || b.st === "leap") spot(b.st === "leap" ? b.x1 : P.x, 14);
+    return;
+  }
+  var M = SPR.bm, weak = b.hp <= 5, bob = Math.sin(S.t * 1.7) * 2.5, im2 = weak && b.st !== "roar" ? M.weak : M["idle" + Math.floor(S.t * 2.4) % 4], x2 = b.x + (b.hurt > 0 ? Math.sin(S.t * 70) * 1.6 : 0), a1 = 1;
+  var out = b.fist && b.fist.x > W / 2 || b.st === "raise" && b.side > 0 || (b.st === "sweepW" || b.st === "sweep") && b.side < 0;
+  if (b.hurt > 0) im2 = M.hurt; else if (b.st === "roar" || b.st === "rain") im2 = M.roar; else if (b.st === "raise") im2 = out ? M.windL : M.windR; else if (b.fist || b.st === "sweep") im2 = out ? M.cutL : M.cutR; else if (b.st === "sweepW") im2 = out ? M.windL : M.windR;
+  if (b.fall !== undefined){ b.fall += .016; a1 = Math.max(0, 1 - b.fall / 2.2); im2 = M.hurt; bob += b.fall * b.fall * 14; x2 += Math.sin(S.t * 50); if (Math.random() < .5) S.parts.push({ x:b.x + (Math.random() - .5) * 120, y:40 + Math.random() * 110, vx:(Math.random() - .5) * 40, vy:-20, life:.9, col:BONE, s:2.5, g:320 }); }
+  shadow(b.x, GY + 2, 26); g.globalAlpha = a1; drawSpr(im2, x2, GY - 3 + bob, false); g.globalAlpha = 1;
+  g.globalCompositeOperation = "lighter"; glow(x2, GY - 116 + bob, 15, "rgba(255,150,60,A)", (.25 + .12 * Math.sin(S.t * (weak ? 11 : 4))) * a1); g.globalCompositeOperation = "source-over";
+}
+function spot(x, r){ var k = .35 + .25 * Math.sin(S.t * 18); g.fillStyle = "rgba(255,70,50," + k + ")"; g.beginPath(); g.ellipse(x, GY + 1, r, 3, 0, 0, 7); g.fill(); g.strokeStyle = "rgba(255,190,120,.9)"; g.lineWidth = .7; g.stroke(); }
+function marker(x, y){ var o = Math.sin(S.t * 6) * 2; g.fillStyle = "#2a1404"; g.beginPath(); g.moveTo(x - 6, y - 6 + o); g.lineTo(x + 6, y - 6 + o); g.lineTo(x, y + 3 + o); g.fill(); g.fillStyle = "#ffcf3a"; g.beginPath(); g.moveTo(x - 4, y - 5 + o); g.lineTo(x + 4, y - 5 + o); g.lineTo(x, y + 1 + o); g.fill(); }
+function drawBossFront(){
+  var b = S.boss; if (!b) return; var F = SPR.bm.fist, fw = F.width / RS, fh = F.height / RS;
+  if (b.st === "raise") spot(b.tx, 22);
+  if (b.bash && b.who === "mm" && !b.bash.hit && b.bash.t > .15) spot(b.bash.x, 22);
+  if (b.bash && b.bash.bone) boneShape(b.bash.bone.x, b.bash.bone.y, S.t * 16, 1, true);
+  if (b.fist){ g.drawImage(F, snap(b.fist.x - fw / 2), snap(b.fist.y - fh), fw, fh); if (b.st === "open" && !b.bash){ g.globalCompositeOperation = "lighter"; glow(b.fist.x, GY - 24, 34, "rgba(255,200,90,A)", .18 + .1 * Math.sin(S.t * 6)); g.globalCompositeOperation = "source-over"; marker(b.fist.x, GY - fh * .62); } }
+  if (b.st === "sweepW"){ var ex = b.side > 0 ? 14 : W - 14, bl = Math.floor(S.t * 8) % 2; g.fillStyle = bl ? "#ff5a3a" : "#ffcf3a"; for (var i = 0; i < 3; i++){ var ax = ex + b.side * i * 11; g.beginPath(); g.moveTo(ax - 4 * b.side, GY - 46); g.lineTo(ax + 5 * b.side, GY - 38); g.lineTo(ax - 4 * b.side, GY - 30); g.fill(); } }
+  if (b.st === "sweep"){ g.save(); g.translate(b.sweep, GY - 40); g.rotate(b.side > 0 ? -Math.PI / 2 : Math.PI / 2); g.drawImage(F, -fw / 2, -fh / 2, fw, fh); g.restore(); }
+  b.haz.forEach(function(h){
+    if (h.k === "bone") boneShape(h.x, h.y, h.a, 1.05, true);
+    else if (h.k === "wave"){ var d = Math.sign(h.vx); g.fillStyle = "#24140e"; g.beginPath(); g.moveTo(h.x - 8 * d, GY + 1); g.quadraticCurveTo(h.x - 2 * d, GY - 5, h.x + 3 * d, GY - 13); g.quadraticCurveTo(h.x + 7 * d, GY - 4, h.x + 6 * d, GY + 1); g.fill(); g.fillStyle = "#ffe0a0"; g.beginPath(); g.moveTo(h.x - 5 * d, GY); g.quadraticCurveTo(h.x - d, GY - 4, h.x + 2.6 * d, GY - 10.5); g.quadraticCurveTo(h.x + 5 * d, GY - 3, h.x + 4.5 * d, GY); g.fill(); if (Math.random() < .3) puff(h.x, GY, "#c8b48a"); }
+    else { if (h.w > 0) spot(h.x, 12); else spot(h.x, 9); if (h.w <= 0) boneShape(h.x, h.y - 7, Math.PI / 2 + Math.sin(h.a) * .3, 1.4); }
+  });
+  if (S.trick && S.trick.on){ var t = S.trick.t += .016, k = Math.min(1, t * 2); g.fillStyle = "rgba(60,190,190," + .13 * k + ")"; g.fillRect(-20, -20, W + 40, H + 40); g.globalCompositeOperation = "lighter"; for (i = 0; i < 3; i++){ var u = (t * .45 + i / 3) % 1; g.strokeStyle = "rgba(150,255,235," + (1 - u) * .5 * k + ")"; g.lineWidth = 1.2; g.beginPath(); g.ellipse(P.x, GY, 8 + u * 150, 2 + u * 34, 0, 0, 7); g.stroke(); } g.globalCompositeOperation = "source-over"; }
+}
+function markMarrow(){
+  return bake(16, 16, function(R){
+    R(2, 2, 2, 5, BONEL); R(12, 2, 2, 5, BONEL); R(7, 0, 2, 4, BONEL); R(3, 5, 10, 6, BONE); R(4, 11, 8, 3, BONE); R(5, 7, 2, 2, "#ff7a2a"); R(9, 7, 2, 2, "#ff7a2a"); R(6, 11, 1, 3, "#5a4030"); R(9, 11, 1, 3, "#5a4030"); R(7, 9, 2, 1, "#ffcf3a");
+  });
+}
+
+/* ======================================================================
    FLOW
    ====================================================================== */
 function newRun(id){
-  endTutorial(); S.level = id || S.level || "1-1"; loadLevel(S.level);
+  endTutorial(); bossOff(); S.level = id || S.level || "1-1"; loadLevel(S.level);
   S.tokens = 0; S.hearts = 3; S.kos = 0; S.asked = 0; S.beaten = 0; S.wrong = 0; S.time = 0; S.named = 0; S.first = 0; S.tips = {}; hud();
 }
 var READY = false;
-async function startGame(id){
+async function startGame(id, from){
   if (!READY || (S.mode !== "title" && S.mode !== "end") || (ED && !id)) return;
-  $("ed").classList.remove("on"); $("edBar").hidden = !(ED && LEVELS[id]);
+  $("ed").classList.remove("on"); $("edBar").hidden = !(ED && LEVELS[id]); $("edNext").textContent = LEVELS[id] && LEVELS[id].boss ? "Win this round ▶" : "Next skeleton ▶";
   $("title").classList.remove("on"); $("end").classList.remove("on"); $("bMenu").hidden = false;
   SFX.ensure();
   var tag = location.hash.slice(1); if (LEVELS[tag] && !id) id = tag;                     // testing: #1-1 to #1-6
@@ -4181,6 +4516,7 @@ async function startGame(id){
     S.tutDone = true; await fade(1); endTutorial();
     newRun(); S.mode = "intro";
   }
+  if (LEVELS[LV.id].boss){ bossLevel(from); return; }
   P.ground = true; await fade(0);
   S.portal = 0; S.mode = "play"; banner("FOSSIL FALLS", LV.id + "  " + LV.name); MUS.track(LV.theme);
 }
@@ -4200,7 +4536,7 @@ async function finishLevel(){
   if (nx && !(S.reached[nx])){ S.reached[nx] = true; save("reached", S.reached); }
   unlock(lv.mark); if (S.first === LV.films) unlock("picture"); if (!S.wrong && S.asked) unlock("correct");
   var t = Math.round(S.time), mm = Math.floor(t / 60), ss = ("0" + t % 60).slice(-2);
-  $("eSub").textContent = "FOSSIL FALLS · " + id + " " + LV.name.toUpperCase();
+  $("endT").textContent = "Level cleared!"; $("eSub").textContent = "FOSSIL FALLS · " + id + " " + LV.name.toUpperCase();
   $("eStats").innerHTML = [["IMAGES FIRST TIME", S.first + "/" + LV.films], ["TOKENS", S.tokens + "/" + LV.totalTok], ["ATLAS PAGES", Object.keys(S.pages).length + "/2"], ["ENEMY QUIZZES", S.beaten + "/" + S.asked], ["KNOCK-OUTS", S.kos], ["TIME", mm + ":" + ss]]
     .map(function(s){ return "<div><span>" + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
   $("eMarks").innerHTML = MARKERS.map(function(m){ return '<div class="' + (S.unlocked[m.id] ? "on" : "") + '"><img alt="" src="' + MARKIMG[m.id] + '">' + m.title + "</div>"; }).join("");
@@ -4218,6 +4554,7 @@ function showTitle(){
 // levels already reached can be started straight from the title screen
 function levelPicker(){
   $("tLv").innerHTML = ""; Object.keys(LEVELS).forEach(function(id, i){
+    if (LEVELS[id].boss && !S.unlocked.marrow) return;
     var b = document.createElement("button"), prev = LEVELS[Object.keys(LEVELS)[i - 1]], open = !i || !!S.reached[id] || !!S.unlocked[prev.mark]; b.textContent = id; b.disabled = !open; b.title = open ? LEVELS[id].name + ": " + LEVELS[id].about : "Clear the level before it first";
     b.setAttribute("aria-label", "Level " + id + ", " + b.title); b.onclick = function(){ startGame(id); }; $("tLv").appendChild(b); });
 }
@@ -4230,6 +4567,7 @@ async function edRun(fn){
 function edFilm(t, src){ return function(){ return edRun(async function(){ await videoCutscene(t, src, t === CINE_TIMING); }); }; }
 function edVault(){ return edRun(async function(){ if (!await runVaultTutorial()) return false; await fade(1); }); }
 function edNext(){                                                // clears the skeleton in front of you, or takes you to the next one
+  if (S.boss){ bossSkip(); return; }
   if (S.mode !== "play") return;
   function left(){ return LV.ents.filter(function(e){ return e.kind === "xskel" && e.alive; }).sort(function(a, b){ return a.x - b.x; }); }
   var q = left(), e = q[0]; if (e && Math.abs(P.x - e.x) < 100 && Math.abs(P.y - e.y) < 60){ e.alive = false; e = q[1]; }
@@ -4246,6 +4584,7 @@ function edMenu(){
   film("The Heart of the Island", "When Katrina is first beaten in 1-10", B2_TIMING, ASSETS.b2_video);
   add("edLevels", "The Vault", "Tutorial", edVault);
   Object.keys(LEVELS).forEach(function(id){ add("edLevels", id + " " + LEVELS[id].name, LEVELS[id].about, function(){ startGame(id); }); });
+  add("edLevels", "1-10 Marrow Master", "Straight to the second half", function(){ startGame("1-10", "mm"); });
   $("edNext").onclick = function(){ this.blur(); edNext(); };
   $("edGod").onclick = function(){ this.blur(); S.god = !S.god; this.setAttribute("aria-pressed", S.god); this.textContent = "No damage: " + (S.god ? "on" : "off"); };
 }
@@ -4265,11 +4604,11 @@ document.addEventListener("keydown", function(e){
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   var k = e.key, tag = (e.target && e.target.tagName) || "";
   if (S.mode === "quiz"){
-    if (/^[1-4]$/.test(k)){ var b = $("qOpts").children[+k - 1]; if (b) answer(b); e.preventDefault(); return; }
+    if (/^[1-5]$/.test(k)){ var b = $("qOpts").children[+k - 1]; if (b) answer(b); e.preventDefault(); return; }
     if ((k === "Enter" || k === " ") && QZ && QZ.done && tag !== "BUTTON"){ closeQuiz(); e.preventDefault(); }
     return;
   }
-  if ((CINE || VIDC) && k === "Escape"){ skipCut(); e.preventDefault(); return; }
+  if ((CINE || VIDC || S.trick) && k === "Escape"){ skipCut(); e.preventDefault(); return; }
   if (S.mode === "title" && (k === "Enter" || k === " ") && tag !== "BUTTON"){ startGame(); e.preventDefault(); return; }
   if (S.dlg && (k === "Enter" || k === " " || k === "z" || k === "Z")){ dlgAdvance(); e.preventDefault(); return; }
   var a = KMAP[k];
@@ -4333,14 +4672,14 @@ var IMAGE_CREDITS = [
   ["Knee X-ray", "Häggström M. X-ray of a normal knee by lateral projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_lateral_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["Ankle X-ray", "Häggström M. X-ray of normal ankle, lateral.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_lateral.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["Chest CT", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0197, one axial slice. Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
-  ["Knee MRI", "Adapted from: Vivekanandan JN, Usman JB (2026). A Three-Dimensional Lower Extremity Musculoskeletal Geometry Model of An Asian Male, one sagittal T1 slice. Universiti Malaya Research Data Repository.", "https://doi.org/10.22452/RD/5T6TZ7", "doi:10.22452/RD/5T6TZ7", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["Knee MRI (the vault and 1-10)", "Adapted from: Vivekanandan JN, Usman JB (2026). A Three-Dimensional Lower Extremity Musculoskeletal Geometry Model of An Asian Male, one sagittal T1 slice. Universiti Malaya Research Data Repository.", "https://doi.org/10.22452/RD/5T6TZ7", "doi:10.22452/RD/5T6TZ7", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   // Fossil Falls 1-1 to 1-3
   ["X-ray: clavicle and rib", "Adapted from: Häggström M. Normal posteroanterior (PA) chest radiograph (X-ray).", "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: scapula", "Adapted from: Häggström M. Anteroposterior glenoid (Grashey view) X-ray of a normal shoulder.", "https://commons.wikimedia.org/wiki/File:Anteroposterior_glenoid_(Grashey_view)_X-ray_of_a_normal_shoulder.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: humerus", "Adapted from: Häggström M. X-ray of shoulder with vacuum sign.", "https://commons.wikimedia.org/wiki/File:X-ray_of_shoulder_with_vacuum_sign.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
-  ["X-ray: radius", "Adapted from: Häggström M. X-ray of normal elbow by anteroposterior projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_elbow_by_anteroposterior_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  ["X-ray: radius (and other elbow landmarks, 1-10)", "Adapted from: Häggström M. X-ray of normal elbow by anteroposterior projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_elbow_by_anteroposterior_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: ulna", "Adapted from: Häggström M. X-ray of normal elbow by lateral projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_elbow_by_lateral_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
-  ["X-ray: scaphoid and proximal phalanx", "Adapted from: Häggström M. X-ray of normal hand by dorsoplantar projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  ["X-ray: scaphoid, proximal phalanx and the carpal bones (1-10)", "Adapted from: Häggström M. X-ray of normal hand by dorsoplantar projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: acromion", "Adapted from: Häggström M. Y-projection X-ray of a normal shoulder.", "https://commons.wikimedia.org/wiki/File:Y-projection_X-ray_of_a_normal_shoulder.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: first metacarpal", "Adapted from: Häggström M. X-ray of normal hand by oblique projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_oblique_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: distal phalanx", "Adapted from: Staff at the Department of Radiology, UC San Diego Health. X-ray of the thumb of an 18 year old male - posteroanterior.", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_thumb_of_an_18_year_old_male_-_posteroanterior.jpg", "Wikimedia Commons", "Public domain", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_thumb_of_an_18_year_old_male_-_posteroanterior.jpg"],
@@ -4350,17 +4689,17 @@ var IMAGE_CREDITS = [
   ["X-ray: lateral malleolus", "Adapted from: Häggström M. X-ray of normal ankle - frontal.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_frontal.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: talus", "Adapted from: Häggström M. X-ray of normal ankle - 15 degrees internal rotation.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_15_degrees_internal_rotation.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: navicular", "Adapted from: Häggström M. X-ray of normal right foot by lateral projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_right_foot_by_lateral_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
-  ["X-ray: cuboid", "Adapted from: Häggström M. X-ray of normal right foot by oblique projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_right_foot_by_oblique_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  ["X-ray: cuboid (and other foot bones, 1-10)", "Adapted from: Häggström M. X-ray of normal right foot by oblique projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_right_foot_by_oblique_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: first metatarsal", "Adapted from: Häggström M. X-ray of normal right foot by dorsoplantar projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_right_foot_by_dorsoplantar_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: dens of the axis", "Adapted from: Staff at the Department of Radiology, UC San Diego Health. X-ray of the cervical spine of a 20 year old male - odontoid.", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_odontoid.jpg", "Wikimedia Commons", "Public domain", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_odontoid.jpg"],
   ["X-ray: C5", "Adapted from: Staff at the Department of Radiology, UC San Diego Health. X-ray of the cervical spine of a 20 year old male - lateral.", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_lateral.jpg", "Wikimedia Commons", "Public domain", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_cervical_spine_of_a_20_year_old_male_-_lateral.jpg"],
-  ["X-ray: ilium", "Adapted from: Staff at the Department of Radiology, UC San Diego Health. X-ray of the pelvis of an 18 year old male - case 1 - anteroposterior.", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_1_-_anteroposterior.jpg", "Wikimedia Commons", "Public domain", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_1_-_anteroposterior.jpg"],
+  ["X-ray: ilium (and other pelvis and hip landmarks, 1-10)", "Adapted from: Staff at the Department of Radiology, UC San Diego Health. X-ray of the pelvis of an 18 year old male - case 1 - anteroposterior.", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_1_-_anteroposterior.jpg", "Wikimedia Commons", "Public domain", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_1_-_anteroposterior.jpg"],
   ["CT: femoral head and sacrum", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0329, one slice each. Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
-  ["CT: mandible, atlas, occipital bone and thoracic vertebra", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0790, one slice each. Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["CT: mandible, atlas, occipital bone, thoracic vertebra, and skull base (1-10)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0790, one slice each. Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   ["MRI: L5", "Adapted from: van der Graaf JW, van Hooff ML, Buckens CFM, Rutten M, van Susante JLC, Kroeze RJ, de Kleuver M, van Ginneken B, Lessmann N (2023). Lumbar spine segmentation in MR images: a dataset and a public benchmark (SPIDER), case 100, one sagittal T1 slice. Zenodo.", "https://doi.org/10.5281/zenodo.10159290", "doi:10.5281/zenodo.10159290", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   ["MRI: fibula", "Adapted from: Vivekanandan JN, Usman JB (2026). A Three-Dimensional Lower Extremity Musculoskeletal Geometry Model of An Asian Male, one axial T1 slice. Universiti Malaya Research Data Repository.", "https://doi.org/10.22452/RD/5T6TZ7", "doi:10.22452/RD/5T6TZ7", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   // Fossil Falls 1-4 to 1-6
-  ["CT: spine and chest (1-4 and 1-6)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0145 (single slices, and combined slices for the ribs, clavicle and T12), case s0329 (coccyx) and case s0790 (C7 and axis). Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["CT: spine and chest (1-4, 1-6 and 1-10)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0145 (single slices, and combined slices for the ribs, clavicle and T12), case s0329 (coccyx) and case s0790 (C7 and axis). Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   ["X-ray: wrist and hand bones (1-5)", "Adapted from: Häggström M. X-ray of normal hand by dorsoplantar projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: trapezium", "Adapted from: Häggström M. X-ray of normal hand by oblique projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_oblique_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"]
 ];

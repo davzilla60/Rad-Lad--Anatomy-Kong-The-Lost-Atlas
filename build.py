@@ -42,6 +42,8 @@ def main():
         assets[f.stem] = ref(f)
     for f in sorted((A / "xray").glob("*.jpg")):          # real films the enemies hold up (credits: assets/xray/SOURCES.md)
         assets["xr_" + f.stem] = ref(f)
+    for f in sorted((A / "boss").glob("*.jpg")):          # the 1-10 arena (tools/fight_sprites_post.py)
+        assets[f.stem] = ref(f)
     timing = "null"
     films = {k: f for k, f in FILMS.items() if f.exists()}
     link = lambda f: f.relative_to(ROOT).as_posix() if preview else VIDEO_URL.format(f.name)
@@ -87,6 +89,12 @@ def main():
             f = au / f"tut_voice_{k}.mp3"
             assets["tut_voice_" + k] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
         tut_voice = (au / "tut_voice.json").read_text(encoding="utf-8")
+    # the 1-10 fight's spoken lines (cinematic/voice/fight_gen.py)
+    fight_voice = "null"
+    if (au / "fight_voice.json").exists() and (au / "fight_voice.mp3").exists():
+        f = au / "fight_voice.mp3"
+        assets["fight_voice"] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
+        fight_voice = (au / "fight_voice.json").read_text(encoding="utf-8")
     # the tutorial level's music loop (cinematic/voice/music_pack.py)
     if (au / "tut_music.mp3").exists():
         f = au / "tut_music.mp3"
@@ -96,7 +104,7 @@ def main():
         assets[f.stem] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
     src = (ROOT / "game.html").read_text(encoding="utf-8")
     out = (src.replace("/*__ASSETS__*/{}", json.dumps(assets)).replace("/*__MUSIC_LEN__*/{}", (au / "music.json").read_text()).replace("/*__CINE_TIMING__*/null", timing)
-           .replace("/*__TUT1_TIMING__*/null", tut_timing).replace("/*__TUT_VOICE__*/null", tut_voice)
+           .replace("/*__TUT1_TIMING__*/null", tut_timing).replace("/*__TUT_VOICE__*/null", tut_voice).replace("/*__FIGHT_VOICE__*/null", fight_voice)
            .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing).replace("/*__B1_TIMING__*/null", b1_timing).replace("/*__B2_TIMING__*/null", b2_timing)
            .replace("/*__FILMS__*/{}", (A / "xray" / "films.json").read_text(encoding="utf-8")))
     names = ["_preview.html"] if preview else ["index.html", "anatomy-kong.embed.html"]
