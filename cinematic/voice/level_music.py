@@ -1,4 +1,4 @@
-"""Music for Fossil Falls 1-1 to 1-6 and the two halves of the 1-10 boss fight (skull, marrow), made with Eleven Music and turned into seamless loops.
+"""Music for Fossil Falls 1-1 to 1-6, the two halves of the 1-10 boss fight (skull, marrow) and the World 2 tutorial (muscle), made with Eleven Music and turned into seamless loops.
 
   python level_music.py            makes any missing track (music_out/lv_*.mp3), then all the loops
   python level_music.py falls             builds that loop again
@@ -58,6 +58,10 @@ BRIEF = {
               'Pounding taiko and tom drums, low growling brass, urgent string ostinato, a dark wordless choir, rattling '
               'bone percussion and distorted 16-bit synth bass under a bold heroic melody. Epic and desperate with a hint '
               'of sorrow, never horror. Minor key, about 150 BPM. ' + COMMON,
+    'muscle': 'Bouncy, whimsical adventure music for a friendly tutorial level set in a living landscape of giant muscles and '
+              'tendons. Marimba and kalimba carry a proud, playful tune over an elastic plucked double bass, brushed hand '
+              'percussion, woodblocks and springy tuned drums, with airy fantasy flutes, a friendly clarinet and warm horns '
+              'answering. Curious, sunny and encouraging, with room for dialogue. G major, about 108 BPM. No heartbeat sound. ' + COMMON,
 }
 
 

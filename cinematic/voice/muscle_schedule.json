@@ -1,0 +1,242 @@
+{
+ "length": 149.886,
+ "beats": {
+  "gate": 5.6,
+  "awe": 10.9,
+  "stop": 11.7,
+  "tap1": 12.7,
+  "tap2": 13.6,
+  "tap3": 15.0,
+  "turn": 12.85,
+  "dust": 12.75,
+  "form": 13.75,
+  "formed": 14.8,
+  "step": 15.35,
+  "jin": 15.0,
+  "jstop": 19.82,
+  "confide": 34.11,
+  "look": 40.81,
+  "sweep": 44.31,
+  "bridge": 44.96,
+  "sweep_end": 48.01,
+  "knock1": 77.926,
+  "knock2": 78.326,
+  "pop": 78.376,
+  "unfold": 78.926,
+  "open": 79.626,
+  "aside": 79.476,
+  "aside_end": 81.276,
+  "panel": 109.174,
+  "stop_talk": 116.586,
+  "look_board": 117.036,
+  "look_back": 119.936,
+  "flick": 124.516,
+  "roll": 124.666,
+  "rolled": 126.166,
+  "gone": 126.766,
+  "go": 132.426,
+  "side": 136.036,
+  "walk_end": 147.086,
+  "title": 145.036
+ },
+ "words": {
+  "maximus": 81.183,
+  "minimus": 83.871,
+  "medialis": 86.491,
+  "lateralis": 89.713,
+  "rectus": 92.965,
+  "longus": 94.377,
+  "brevis": 96.687,
+  "biceps": 100.411,
+  "triceps": 101.388,
+  "flexor": 102.17,
+  "extensor": 103.222,
+  "sternocleidomastoid": 104.985,
+  "attachments": 109.674,
+  "fibre orientation": 113.122,
+  "origin": 114.449,
+  "insertion": 115.408
+ },
+ "lines": [
+  {
+   "n": 0,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "m1_00",
+   "start": 15.6,
+   "end": 18.92,
+   "text": "Well, well, well! Look who made it!"
+  },
+  {
+   "n": 1,
+   "who": "hero",
+   "mood": "shocked",
+   "id": "m1_01",
+   "start": 19.27,
+   "end": 21.41,
+   "text": "Jasper! What are you doing here?"
+  },
+  {
+   "n": 2,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "m1_02",
+   "start": 21.76,
+   "end": 25.12,
+   "text": "Just checkin' up on ya! How've ya been getting along?"
+  },
+  {
+   "n": 3,
+   "who": "hero",
+   "mood": "amused",
+   "id": "m1_03",
+   "start": 25.47,
+   "end": 27.95,
+   "text": "I managed to get through Fossil Falls."
+  },
+  {
+   "n": 4,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "m1_04",
+   "start": 28.45,
+   "end": 40.31,
+   "text": "That ya did! Heard you gave Katrina quite the workout! Though between you and me, I reckon she's not quite as bad as she makes herself out to be."
+  },
+  {
+   "n": 5,
+   "who": "hero",
+   "mood": "neutral",
+   "id": "m1_05",
+   "start": 41.21,
+   "end": 43.71,
+   "text": "And what exactly is this place?"
+  },
+  {
+   "n": 6,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "m1_06",
+   "start": 44.41,
+   "end": 53.19,
+   "text": "Welcome to Muscle Mayhem, my friend! Now, ever noticed how muscles have such peculiar names?"
+  },
+  {
+   "n": 7,
+   "who": "hero",
+   "mood": "wry",
+   "id": "m1_07",
+   "start": 53.64,
+   "end": 54.84,
+   "text": "Sometimes."
+  },
+  {
+   "n": 8,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "m1_08",
+   "start": 55.19,
+   "end": 71.896,
+   "text": "There's a reason for that. A lot of their names come from Latin and Greek. Once you learn the clues, the names can tell you where a muscle is, how big it is, what shape it has, or what it does!"
+  },
+  {
+   "n": 9,
+   "who": "jasper",
+   "mood": "wry",
+   "id": "m1_09",
+   "start": 72.246,
+   "end": 77.376,
+   "text": "Well... not everything. But quite a bit!"
+  },
+  {
+   "n": 10,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "m1_10",
+   "start": 80.676,
+   "end": 92.613,
+   "text": "Take maximus: the biggest! Minimus: the smallest! Medialis: toward the middle! Lateralis: toward the side!"
+  },
+  {
+   "n": 11,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "m1_11",
+   "start": 92.733,
+   "end": 104.179,
+   "text": "Rectus means straight. Longus means long. Brevis means short! Then you've got biceps, triceps, flexor, extensor..."
+  },
+  {
+   "n": 12,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "m1_12",
+   "start": 104.229,
+   "end": 111.381,
+   "text": "...and sternocleidomastoid, which tells you rather a lot about its attachments, and\u2014"
+  },
+  {
+   "n": 13,
+   "who": "hero",
+   "mood": "wry",
+   "id": "m1_13",
+   "start": 111.131,
+   "end": 112.101,
+   "text": "Jasper..."
+  },
+  {
+   "n": 14,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "m1_14",
+   "start": 111.551,
+   "end": 116.126,
+   "text": "\u2014we haven't even started on fibre orientation, origin and insertion\u2014"
+  },
+  {
+   "n": 15,
+   "who": "hero",
+   "mood": "shocked",
+   "id": "m1_15",
+   "start": 115.776,
+   "end": 116.736,
+   "text": "JASPER!"
+  },
+  {
+   "n": 16,
+   "who": "jasper",
+   "mood": "shocked",
+   "id": "m1_16",
+   "start": 118.436,
+   "end": 123.816,
+   "text": "Good heavens. This is getting a bit complicated, isn't it?"
+  },
+  {
+   "n": 17,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "m1_17",
+   "start": 127.516,
+   "end": 133.926,
+   "text": "Tell ya what. Forget all this! Come along, let me show ya a trick!"
+  },
+  {
+   "n": 18,
+   "who": "hero",
+   "mood": "shocked",
+   "id": "m1_18",
+   "start": 134.076,
+   "end": 135.886,
+   "text": "Wait, where are we going?"
+  },
+  {
+   "n": 19,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "m1_19",
+   "start": 136.186,
+   "end": 144.686,
+   "text": "Best way to learn anatomy is to get your hands on it! Figuratively speaking, of course. We haven't got the dissection room booked!"
+  }
+ ]
+}

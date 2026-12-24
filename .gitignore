@@ -58,3 +58,18 @@ cinematic/anim/run_probe.py
 cinematic/tripo/marrow_master/view_*.png
 # 1-10 boss sprites: the raw renders and film still they are cut from
 cinematic/anim/fight_sprites/
+cinematic/anim/stills_m1/
+cinematic/anim/muscle_mayhem_intro_draft.mp4
+cinematic/sets/muscle_tex/*.npy
+cinematic/sets/renders/muscle/
+cinematic/voice/muscle_out/*.wav
+cinematic/muscles/turn/
+cinematic/muscles/render/
+cinematic/muscles/__pycache__/
+cinematic/muscles/log_*.txt
+cinematic/muscles/voice.log
+# "The Fine Print" working files
+cinematic/anim/stills_fp/
+cinematic/anim/fine_print_draft.mp4
+cinematic/voice/fine_gen.log
+cinematic/voice/fine_out/*.wav

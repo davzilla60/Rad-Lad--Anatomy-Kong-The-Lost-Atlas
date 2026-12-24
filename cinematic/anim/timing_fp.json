@@ -1,0 +1,410 @@
+{
+ "fps": 24,
+ "length": 330.124,
+ "captions": [],
+ "cues": [],
+ "lines": [
+  {
+   "t0": 8.6,
+   "t1": 9.998,
+   "who": "kat",
+   "text": "Unbelievable."
+  },
+  {
+   "t0": 11.098,
+   "t1": 15.316,
+   "who": "kat",
+   "text": "This whole island. Every obstacle I could throw at 'em."
+  },
+  {
+   "t0": 16.516,
+   "t1": 17.313,
+   "who": "kat",
+   "text": "Even that..."
+  },
+  {
+   "t0": 18.213,
+   "t1": 19.95,
+   "who": "kat",
+   "text": "And I still couldn't stop 'em."
+  },
+  {
+   "t0": 21.05,
+   "t1": 24.111,
+   "who": "kat",
+   "text": "So what in the world am I supposed to do now?"
+  },
+  {
+   "t0": 24.561,
+   "t1": 28.414,
+   "who": "jasper",
+   "text": "Well, for starters, you could try looking a little happier!"
+  },
+  {
+   "t0": 28.464,
+   "t1": 29.263,
+   "who": "kat",
+   "text": "What the\u2014?!"
+  },
+  {
+   "t0": 30.263,
+   "t1": 34.765,
+   "who": "jasper",
+   "text": "Good heavens, young lady! You look like someone just cancelled Christmas!"
+  },
+  {
+   "t0": 34.965,
+   "t1": 36.179,
+   "who": "kat",
+   "text": "Who the hell are you?"
+  },
+  {
+   "t0": 36.419,
+   "t1": 39.196,
+   "who": "jasper",
+   "text": "Jasper! Pleasure to make your acquaintance!"
+  },
+  {
+   "t0": 40.196,
+   "t1": 41.702,
+   "who": "kat",
+   "text": "How'd you get in here?"
+  },
+  {
+   "t0": 41.942,
+   "t1": 43.634,
+   "who": "jasper",
+   "text": "Oh, I've been around."
+  },
+  {
+   "t0": 44.234,
+   "t1": 52.644,
+   "who": "jasper",
+   "text": "Lovely place, by the way. Very spacious. Though I reckon the previous owner had a rather large head."
+  },
+  {
+   "t0": 52.944,
+   "t1": 56.011,
+   "who": "kat",
+   "text": "Look, old man. I'm really not in the mood."
+  },
+  {
+   "t0": 56.251,
+   "t1": 61.086,
+   "who": "jasper",
+   "text": "Ah, yes. Your little disagreement with the radiographer."
+  },
+  {
+   "t0": 61.326,
+   "t1": 62.627,
+   "who": "kat",
+   "text": "You know about that?"
+  },
+  {
+   "t0": 62.867,
+   "t1": 69.294,
+   "who": "jasper",
+   "text": "Oh, I hear things! But what I don't understand is why you're so miserable."
+  },
+  {
+   "t0": 69.534,
+   "t1": 70.97,
+   "who": "kat",
+   "text": "Because I lost!"
+  },
+  {
+   "t0": 71.21,
+   "t1": 77.896,
+   "who": "jasper",
+   "text": "Well, yes. I gathered that much. But isn't that a good thing?"
+  },
+  {
+   "t0": 78.396,
+   "t1": 79.496,
+   "who": "kat",
+   "text": "...A good thing?"
+  },
+  {
+   "t0": 79.746,
+   "t1": 82.847,
+   "who": "jasper",
+   "text": "Why, of course! You're free!"
+  },
+  {
+   "t0": 84.047,
+   "t1": 85.869,
+   "who": "kat",
+   "text": "Free? What are you talkin' about?"
+  },
+  {
+   "t0": 86.269,
+   "t1": 91.484,
+   "who": "jasper",
+   "text": "Your contract, my dear! With that rather peculiar doctor of yours."
+  },
+  {
+   "t0": 91.784,
+   "t1": 93.89,
+   "who": "kat",
+   "text": "How in the world did you get that?!"
+  },
+  {
+   "t0": 94.24,
+   "t1": 98.448,
+   "who": "jasper",
+   "text": "Now then, let's have a little look, shall we? Ah! Here we are!"
+  },
+  {
+   "t0": 97.998,
+   "t1": 99.966,
+   "who": "kat",
+   "text": "Hey! I'm talkin' to you!"
+  },
+  {
+   "t0": 100.166,
+   "t1": 102.045,
+   "who": "jasper",
+   "text": "Read that bit for me, would ya?"
+  },
+  {
+   "t0": 108.645,
+   "t1": 110.461,
+   "who": "kat",
+   "text": "Yeah. So?"
+  },
+  {
+   "t0": 110.701,
+   "t1": 115.576,
+   "who": "jasper",
+   "text": "So, my dear, what did you do? To protect those pages?"
+  },
+  {
+   "t0": 115.816,
+   "t1": 121.222,
+   "who": "kat",
+   "text": "Everything! I set up every defence I could. I fought that radiographer myself!"
+  },
+  {
+   "t0": 121.722,
+   "t1": 126.032,
+   "who": "kat",
+   "text": "I even used the Heart. Something I swore I'd never do."
+  },
+  {
+   "t0": 126.332,
+   "t1": 130.944,
+   "who": "jasper",
+   "text": "Exactly! You took every action you reasonably could."
+  },
+  {
+   "t0": 131.184,
+   "t1": 132.572,
+   "who": "kat",
+   "text": "But the pages..."
+  },
+  {
+   "t0": 132.472,
+   "t1": 135.585,
+   "who": "jasper",
+   "text": "Are gone! And after all your efforts, too."
+  },
+  {
+   "t0": 146.985,
+   "t1": 153.486,
+   "who": "jasper",
+   "text": "Your contract required you to make every necessary effort. It didn't require you to win."
+  },
+  {
+   "t0": 154.986,
+   "t1": 159.305,
+   "who": "jasper",
+   "text": "You fulfilled your end of the bargain, Katrina. You're free."
+  },
+  {
+   "t0": 161.705,
+   "t1": 162.771,
+   "who": "kat",
+   "text": "...I'm free?"
+  },
+  {
+   "t0": 163.371,
+   "t1": 167.31,
+   "who": "jasper",
+   "text": "That's right! No more guarding those dusty old pages."
+  },
+  {
+   "t0": 167.71,
+   "t1": 170.628,
+   "who": "kat",
+   "text": "Huh. So... what now?"
+  },
+  {
+   "t0": 170.868,
+   "t1": 177.626,
+   "who": "jasper",
+   "text": "Well, that's entirely up to you! Though I do believe our radiographer has already moved on."
+  },
+  {
+   "t0": 177.866,
+   "t1": 179.344,
+   "who": "kat",
+   "text": "Moved on? Where?"
+  },
+  {
+   "t0": 179.584,
+   "t1": 184.102,
+   "who": "jasper",
+   "text": "Oh, somewhere rather lively. Muscle Mayhem, I believe!"
+  },
+  {
+   "t0": 184.342,
+   "t1": 186.164,
+   "who": "kat",
+   "text": "Muscle Mayhem?"
+  },
+  {
+   "t0": 186.404,
+   "t1": 190.739,
+   "who": "jasper",
+   "text": "That's the one! Lots of muscles, tendons, moving platforms..."
+  },
+  {
+   "t0": 190.979,
+   "t1": 195.451,
+   "who": "jasper",
+   "text": "Not an ideal place for someone with my knees!"
+  },
+  {
+   "t0": 195.951,
+   "t1": 198.017,
+   "who": "kat",
+   "text": "So they're still collecting pages?"
+  },
+  {
+   "t0": 198.257,
+   "t1": 202.901,
+   "who": "jasper",
+   "text": "Indeed they are. Rather determined little radiographer, wouldn't you say?"
+  },
+  {
+   "t0": 204.001,
+   "t1": 209.86,
+   "who": "jasper",
+   "text": "There's something else, though. That Dr Dissection fellow... curious chap, isn't he?"
+  },
+  {
+   "t0": 210.1,
+   "t1": 211.683,
+   "who": "kat",
+   "text": "That's putting it mildly."
+  },
+  {
+   "t0": 212.133,
+   "t1": 217.004,
+   "who": "jasper",
+   "text": "Sometimes people aren't entirely forthcoming about what they're after."
+  },
+  {
+   "t0": 217.244,
+   "t1": 218.666,
+   "who": "kat",
+   "text": "What are you getting at?"
+  },
+  {
+   "t0": 218.906,
+   "t1": 231.737,
+   "who": "jasper",
+   "text": "Collecting pages from an old anatomy book seems like an awful lot of trouble to go through. Especially for someone who already knows so much about anatomy."
+  },
+  {
+   "t0": 232.237,
+   "t1": 234.612,
+   "who": "kat",
+   "text": "You think he's after something else?"
+  },
+  {
+   "t0": 234.852,
+   "t1": 242.703,
+   "who": "jasper",
+   "text": "Oh, I wouldn't want to make accusations! But if I were you, I'd take a good look around."
+  },
+  {
+   "t0": 242.943,
+   "t1": 243.778,
+   "who": "kat",
+   "text": "At what?"
+  },
+  {
+   "t0": 244.178,
+   "t1": 252.114,
+   "who": "jasper",
+   "text": "Your surroundings, my dear. Sometimes the most interesting things are the ones nobody wants you to notice."
+  },
+  {
+   "t0": 254.414,
+   "t1": 256.551,
+   "who": "kat",
+   "text": "What exactly am I looking for?"
+  },
+  {
+   "t0": 259.551,
+   "t1": 261.965,
+   "who": "kat",
+   "text": "...Jasper? Jasper?!"
+  },
+  {
+   "t0": 263.965,
+   "t1": 268.531,
+   "who": "kat",
+   "text": "How does an old man with a walking stick disappear without making a sound?"
+  },
+  {
+   "t0": 269.431,
+   "t1": 274.586,
+   "who": "kat",
+   "text": "Actually... how'd he get in here in the first place? Strangest old man I've ever met."
+  },
+  {
+   "t0": 278.186,
+   "t1": 285.145,
+   "who": "kat",
+   "text": "Look around, he says. At what? Rocks? Bones? More rocks?"
+  },
+  {
+   "t0": 287.545,
+   "t1": 290.832,
+   "who": "kat",
+   "text": "...Hang on. What in the world..."
+  },
+  {
+   "t0": 299.232,
+   "t1": 300.606,
+   "who": "kat",
+   "text": "Dissection."
+  },
+  {
+   "t0": 301.906,
+   "t1": 302.816,
+   "who": "kat",
+   "text": "You knew."
+  },
+  {
+   "t0": 305.716,
+   "t1": 310.14,
+   "who": "kat",
+   "text": "Why would he be watchin' me? And what exactly was he hoping to see?"
+  },
+  {
+   "t0": 310.94,
+   "t1": 313.038,
+   "who": "kat",
+   "text": "...That sneaky son of a\u2014"
+  },
+  {
+   "t0": 313.638,
+   "t1": 317.624,
+   "who": "kat",
+   "text": "Hah. Alright, Doctor. Let's see what you're really up to."
+  }
+ ]
+}

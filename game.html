@@ -167,6 +167,39 @@ html,body{background:#0d0a14;height:100%}
 #ak .q-fb ul{list-style:none;display:grid;gap:calc(var(--u)*1.5);margin-top:calc(var(--u)*2)}
 #ak .q-fb li{padding-left:calc(var(--u)*4);position:relative}
 #ak .q-fb li::before{content:'';position:absolute;left:0;top:.45em;width:calc(var(--u)*2);height:calc(var(--u)*2);background:var(--gold);transform:rotate(45deg)}
+/* the muscle questions: a model to turn, then a real scan */
+#ak .q-turn,#ak .q-tabs,#ak .q-say,#ak .q-gl{display:none}
+#ak #quiz.mus .q-gl{display:block}
+#ak #quiz.mus{padding:calc(var(--u)*3)} #ak #quiz.mus .card-in{padding:calc(var(--u)*4)}
+#ak #quiz.mus .q-fig{width:calc(var(--u)*160)}
+#ak #quiz.mus #qCv{touch-action:pan-y;cursor:grab}
+#ak #quiz.mus .q-turn:not([hidden]),#ak #quiz.mus .q-tabs:not([hidden]){display:flex;gap:calc(var(--u)*2);align-items:center;justify-content:center;font-family:var(--pix);font-size:max(12px,calc(var(--u)*4.6));color:#bfeee6}
+#ak .q-turn button,#ak .q-tabs button{font-family:var(--pix);font-weight:600;font-size:max(13px,calc(var(--u)*5));padding:calc(var(--u)*1) calc(var(--u)*4);border:2px solid var(--frame);border-radius:6px;background:#221834;color:#fff}
+#ak .q-tabs button{flex:1} #ak .q-tabs button[aria-pressed=true]{border-color:#3fe0cc;background:#12403c}
+#ak #quiz.mus .q-fig small{font-size:max(11px,calc(var(--u)*4));color:#c4bcd6}
+#ak #quiz.mus .q-main{gap:calc(var(--u)*2.4)}
+#ak #quiz.mus .q-opts.three{grid-template-columns:1fr}
+#ak .q-opts .sw{display:inline-block;width:.9em;height:.9em;border-radius:3px;margin-right:.5em;vertical-align:-.1em;border:1px solid #0008}
+#ak .q-opts[hidden]{display:none}
+#ak #quiz.mus .q-fb{min-height:0} #ak #quiz.mus .q-fb p{margin-top:calc(var(--u)*2)} #ak #quiz.mus .q-fb>span{color:#bfeee6}
+#ak .nm{display:flex;gap:calc(var(--u)*1.6);flex-wrap:wrap}
+#ak .nm div{flex:1 1 auto;min-width:0;background:#171026;border:2px solid var(--c);border-radius:7px;padding:calc(var(--u)*1.6) calc(var(--u)*2.6);display:grid;line-height:1.2}
+#ak .nm b{color:var(--c);font-size:max(15px,calc(var(--u)*7))} #ak .nm span{font-size:max(12px,calc(var(--u)*4.6))} #ak .nm small{font-size:max(10px,calc(var(--u)*3.4));color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+#ak #quiz.mus .q-say:not([hidden]){display:flex;gap:calc(var(--u)*2.4);align-items:center;margin-top:auto;background:#0f0b18;border:1px solid var(--frame);border-radius:7px;padding:calc(var(--u)*1.6)}
+#ak .q-say img{flex:none;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:5px;object-fit:cover}
+#ak .sn{font-family:var(--sans);font-weight:800;font-size:.94em}
+#ak .q-say #qSayT{font-family:var(--sans)}
+#ak .q-say p{font-size:max(12px,calc(var(--u)*4.8));line-height:1.25;min-height:3.8em} #ak .q-say b{display:block;font-size:.86em}
+#ak #quiz.mus .q-main .row{margin-top:0} #ak #quiz.mus .q-say[hidden]+.row{margin-top:auto}
+#ak #quiz.mus .btn{font-size:max(13px,calc(var(--u)*5.6)) !important;padding:calc(var(--u)*2) calc(var(--u)*3) !important} #ak #quiz.mus .q-gl{flex:0 0 auto}
+#ak .gloss{z-index:32} #ak .gloss h2{font-family:var(--pix);color:var(--gold);font-size:max(18px,calc(var(--u)*9));margin-bottom:calc(var(--u)*3)}
+#ak .gl{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*3)} #ak .gl section{border:2px solid var(--c);border-radius:7px;padding:calc(var(--u)*2.4);background:#171026}
+#ak .gl h4{font-family:var(--pix);color:var(--c);text-transform:uppercase;letter-spacing:1px;font-size:max(12px,calc(var(--u)*4.8));margin-bottom:calc(var(--u)*1)} #ak .gl div{font-size:max(12px,calc(var(--u)*4.2));line-height:1.25;margin-top:calc(var(--u)*1.2)} #ak .gl b{display:block} #ak .gl span{color:#cfc6e2}
+#ak .gloss .row{margin-top:calc(var(--u)*3)}
+#ak #dlgPort.here{animation:ak-here .7s ease-in-out infinite alternate} @keyframes ak-here{to{box-shadow:0 0 0 4px #ffcf3a,0 0 22px 6px #ffcf3a;transform:scale(1.12)}}
+@media (max-width:620px){#ak .gl{grid-template-columns:1fr 1fr}}
+@media (max-width:620px) and (orientation:portrait){#ak #quiz.mus .q-fig{width:min(290px,84%);margin:0 auto}#ak .q-say img{width:46px;height:46px}#ak #quiz.mus .card-in{padding:8px}}
+@media (prefers-reduced-motion:reduce){#ak #dlgPort.here{animation:none;box-shadow:0 0 0 4px #ffcf3a}}
 @media (max-width:620px){#ak .q-fig{width:calc(var(--u)*50)}}
 /* an X-ray is the question: keep it big enough to read on a phone, and let the answers stack beside it */
 @media (max-width:620px){#ak .film .q-fig{width:min(128px,36%)}#ak .film .q-opts{grid-template-columns:1fr}#ak .film .q-opts button{padding:3px 8px}}
@@ -309,12 +342,13 @@ html,body{background:#0d0a14;height:100%}
 <div id="ak">
   <header class="hud">
     <img id="hLogo" alt="Rad-Lad">
-    <div class="brand"><b>The Lost Atlas</b><small>FOSSIL FALLS</small></div>
+    <div class="brand"><b>The Lost Atlas</b><small id="hWorld">FOSSIL FALLS</small></div>
     <div class="cell"><span>TOKENS</span><output id="hTok"><img id="hTokImg" alt="">0</output></div>
     <div class="cell" id="hImgCell"><span>IMAGES</span><output id="hImg">0/10</output></div>
     <div class="cell"><span>PAGES</span><output id="hPage">0/2</output></div>
     <div class="cell"><span>HEARTS</span><div class="hearts" id="hHearts"></div></div>
     <div class="marks" id="hMarks"></div>
+    <button class="hb" id="bGloss" hidden>Name clues</button>
     <button class="hb" id="bMenu" hidden>Menu</button>
     <button class="hb" id="bSound" aria-pressed="true" aria-label="Sound">Sound</button>
   </header>
@@ -339,16 +373,22 @@ html,body{background:#0d0a14;height:100%}
 
       <div class="card" id="quiz" role="dialog" aria-label="Anatomy challenge"><div class="card-in">
         <div class="q-wrap">
-          <div class="q-fig"><canvas id="qCv" width="240" height="336"></canvas><small id="qCap"></small></div>
+          <div class="q-fig"><canvas id="qCv" width="240" height="336"></canvas>
+            <div class="q-turn" id="qTurn" hidden><button id="qL" aria-label="Turn the model left">&#8634;</button><span>Drag to turn</span><button id="qR" aria-label="Turn the model right">&#8635;</button></div>
+            <div class="q-tabs" id="qTabs" hidden><button id="qTab0" aria-pressed="false">3D model</button><button id="qTab1" aria-pressed="true">Real scan</button></div>
+            <small id="qCap"></small></div>
           <div class="q-main">
             <div class="q-kick" id="qKick"></div>
             <h3 id="qPrompt"></h3>
             <div class="q-opts" id="qOpts"></div>
             <div class="q-fb" id="qFb" aria-live="polite"></div>
-            <div class="row"><button class="btn pri" id="qGo" hidden>Rebuild the bridge &#9654;</button></div>
+            <div class="q-say" id="qSay" hidden><img id="qSayP" alt=""><p><b id="qSayN"></b><span id="qSayT"></span></p></div>
+            <div class="row"><button class="btn q-gl" id="qGl">Name clues</button><button class="btn pri" id="qGo" hidden>Rebuild the bridge &#9654;</button></div>
           </div>
         </div>
       </div></div>
+
+      <div class="card gloss" id="gloss" role="dialog" aria-label="Name clues"><div class="card-in"><h2>Name clues</h2><div class="gl" id="glB"></div><div class="row"><button class="btn pri" id="glX">Back</button></div></div></div>
 
       <div class="card end" id="end"><div class="card-in">
         <h2 id="endT">Level cleared!</h2>
@@ -411,6 +451,8 @@ var TUT1_TIMING = /*__TUT1_TIMING__*/null;     // tutorial Scene 1 (Jasper), cin
 var TUT78_TIMING = /*__TUT78_TIMING__*/null;   // tutorial Scenes 7-8 (the overlook), cinematic/anim/timing_j78.json
 var B1_TIMING = /*__B1_TIMING__*/null;         // "The End of the Road" (before the Level 10 boss), cinematic/anim/timing_b1.json
 var B2_TIMING = /*__B2_TIMING__*/null;         // "The Heart of the Island" (after Katrina is first beaten), cinematic/anim/timing_b2.json
+var M1_TIMING = /*__M1_TIMING__*/null;         // "What's in a Name?" (World 2, Muscle Mayhem, opening), cinematic/anim/timing_m1.json
+var FP_TIMING = /*__FP_TIMING__*/null;         // "The Fine Print" (secret, after Katrina's defeat), cinematic/anim/timing_fp.json
 var UV_TIMING = /*__UV_TIMING__*/null;         // "An Unwelcome Visitor" (Fossil Falls, after 1-3), cinematic/anim/timing_uv.json
 var TUT_VOICE = /*__TUT_VOICE__*/null;         // tutorial lines: where each sits in assets/audio/tut_voice_<g>.mp3 (cinematic/voice/tut_pack.py)
 
@@ -1035,7 +1077,7 @@ async function buildSprites(){
   SPR.crab = [crabSpr(0), crabSpr(1)]; SPR.bat = [batSpr(0), batSpr(1)]; SPR.spiky = [spikySpr(0), spikySpr(1)];
   SPR.marksman = [marksmanSpr(0), marksmanSpr(1)]; SPR.bonebat = [boneBatSpr(0), boneBatSpr(1), boneBatSpr(2)]; SPR.ribguard = [ribGuardSpr(0), ribGuardSpr(1)]; SPR.arrow = arrowSpr();
   SPR.token = tokenSpr(); SPR.page = pageSpr(); SPR.lbOff = lightboxSpr(false); SPR.lbOn = lightboxSpr(true); SPR.plinth = plinthSpr(); SPR.plank = plankSpr();
-  SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs();
+  SPR.mMuscle = markMuscle(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs();
   SPR.skel = [0, 1, 2, 3].map(function(f){ return skelSpr(f); });
   SPR.skelX = [0, 1, 2, 3].map(function(f){ return skelSpr(f, true); });
   SPR.mMarrow = markMarrow(); SPR.bk = {}; SPR.bm = {}; for (var bn in ASSETS) if (/^b[km]_(?!port)/.test(bn)) SPR[bn.slice(0, 2)][bn.slice(3)] = await loadImg(ASSETS[bn]);
@@ -1226,6 +1268,7 @@ function buildLevel(id){
   id = id || "1-1"; LV.theme = "jungle"; LV.films = 0; LV.pits = []; LV.rows = 14; LV.joints = []; LV.verts = []; LV.spins = []; LV.fingers = []; LV.zones = []; LV.hi = []; LV.fallen = []; LV.arch = []; LV.skullX = 0; LV.soil = null; LV.rumble = false;
   if (id === "tut"){ buildTut(); return; }
   if (id === "vault"){ buildVault(); return; }
+  if (id === "mm"){ buildMuscle(); return; }
   if (LEVELS[id].boss){ buildArena(); return; }
   LV.theme = LEVELS[id].theme; var k = kit(LEVELS[id].rows); LV.id = id; LV.name = LEVELS[id].name; LV.pageTotal = 2;
   BUILD[id](k); k.end();
@@ -1233,7 +1276,8 @@ function buildLevel(id){
 // moving logs and crumbling slabs: things the player can stand on that aren't tiles
 function floats(dt){
   LV.ents.forEach(function(e){
-    if (e.kind === "mover"){
+    if (e.kind === "mover" && e.m){ musMove(e, dt);
+    } else if (e.kind === "mover"){
       var ox = e.x, oy = e.y, u; e.t += dt; u = (1 - Math.cos(e.t / e.per * 6.283)) / 2; e.x = e.bx + e.mx * u; e.y = e.by + e.my * u;
       if (P.on === e && P.ground){ P.x += e.x - ox; P.y = e.y; }
     } else if (e.kind === "disc"){ if (e.sq > 0) e.sq = Math.max(0, e.sq - dt * 2.2);
@@ -1258,6 +1302,7 @@ function landFloat(oldB, l, r, was){
     if ((e.kind !== "mover" && e.kind !== "slab") || e.gone > 0 || r < e.x || l > e.x + e.n * T || oldB > e.y + 3 || P.y < e.y) continue;
     P.y = e.y; P.vy = 0; P.ground = true; P.on = e;
     if (e.kind === "slab" && !e.shake){ e.shake = .75; SFX.play("clack"); }
+    if (e.m === "spring" && e.k >= 1){ boing(e); P.sprung = true; }
     return true;
   }
   return false;
@@ -1560,6 +1605,7 @@ function drawPools(cam){                                         // plunge pools
   });
 }
 function drawFloat(e, cam){
+  if (e.m){ drawMus(e, cam); return; }
   var x = snap(e.x - cam), y = snap(e.y), w = e.n * T;
   if (e.kind === "mover"){
     g.fillStyle = lin(g, 0, y, 0, y + 9, LV.theme !== "falls" && LV.theme !== "jungle" ? [[0, "#d8c8a4"], [.35, "#9a866a"], [1, "#4a3c30"]] : [[0, "#d09050"], [.4, "#9a6232"], [1, "#4e2e14"]]); g.fillRect(x, y, w, 8);
@@ -1880,6 +1926,7 @@ function drawMotes(){
 function shadow(x, y, r){ g.fillStyle = "rgba(10,24,10,.32)"; g.beginPath(); g.ellipse(x, y, r, 1.6, 0, 0, 7); g.fill(); }
 function buildLevelArt(){
   if (LV.id === "vault"){ LVC = vaultArt(); return; }
+  if (LV.id === "mm"){ LVC = musArt(); return; }
   if (LV.theme === "boss"){ LVC = mk(W * RS, H * RS); return; }
   var rnd = mulberry(42), c = mk(LV.cols * T * RS, LV.rows * T * RS), x = c.getContext("2d");
   x.scale(RS, RS); x.lineCap = "round"; x.lineJoin = "round";
@@ -2321,7 +2368,7 @@ function buildCineArt(){
    STATE
    ====================================================================== */
 var S = { mode:"title", t:0, fade:1, fadeTo:1, fadeRes:null, cam:0, tokens:0, pages:{}, hearts:3, kos:0, time:0, cp:null,
-  bridgeN:0, bridgeT:-1, portal:0, unlocked:load("markers", {}), reached:load("reached", {}), level:"1-1", named:0, first:0, after:"1-1", parts:[], waiters:[], dlg:null, hintT:"", bannerT:0, koT:0, exitT:0,
+  bridgeN:0, bridgeT:-1, portal:0, unlocked:load("markers", {}), reached:load("reached", {}), secret:false, unlockedSecret:load("secret", false), level:"1-1", named:0, first:0, after:"1-1", parts:[], waiters:[], dlg:null, hintT:"", bannerT:0, koT:0, exitT:0,
   doorK:0, doorT:-1, jas:null, bark:null, tut:null, bones:[], arrows:[], tips:{}, camY:0, rocks:[], rum:0, rumN:0, rumT:6 };
 var P = {};
 function camYFor(){ var h = (LV.rows || 14) * T; return h > H ? clamp(P.y - H * .6, 0, h - H) : 0; }          // levels taller than the screen scroll up and down too
@@ -2423,7 +2470,7 @@ function step(dt){
     if (P.roll > 0){ P.vx = P.face * 165; P.roll = 0; P.rollJump = false; }
     var dsc = P.ground && onDisc(); if (dsc) boing(dsc); else { P.vy = -JUMPV; P.jbuf = 0; P.coy = 0; P.ground = false; SFX.play("jump"); }
   }
-  var g = GRAV; if (P.vy < 0 && !held("jump")) g *= 2.4;
+  var g = GRAV; if (P.vy >= 0) P.sprung = false; else if (!held("jump") && !P.sprung) g *= 2.4;
   P.vy = Math.min(MAXF, P.vy + g * dt);
   var fell = P.vy; moveX(dt); moveY(dt);
   if (P.ground && fell > 120 && LV.theme !== "jungle"){ dsc = onDisc(); if (dsc){ dsc.sq = Math.max(dsc.sq, .6); tipOnce("disc", "SPRINGY DISC", "Jump from a disc to go extra high"); if (held("jump")) boing(dsc); } }
@@ -2544,6 +2591,7 @@ function afterMove(dt){
     if (!e.alive){ if (e.dead){ e.dvy += GRAV * dt; e.y += e.dvy * dt; e.x += e.dvx * dt; } return; }
     if (e.kind === "mover" || e.kind === "slab" || e.kind === "disc" || e.kind === "rib") return;
     e.t += dt;
+    if (e.kind === "mdisp" || e.kind === "mgate"){ musEnt(e, dt); return; }
     if (e.kind === "crab" || e.kind === "spiky"){
       var sp = e.kind === "crab" ? 26 : 16;
       var ahead = Math.floor((e.x + e.dir * 8) / T), row = Math.floor(e.y / T);
@@ -2631,7 +2679,7 @@ function koStep(dt){
 }
 function pitfall(){
   if (S.mode !== "play") return;
-  if (!S.god) S.hearts--; hud(true); SFX.play("fall");
+  if (LV.id === "mm") bark("w_fall", true); else if (!S.god) S.hearts--; hud(true); SFX.play("fall");
   if (S.hearts <= 0) S.kos++;
   S.mode = "ko"; S.koT = 1.6; P.ko = false;
 }
@@ -2694,6 +2742,7 @@ function render(){
   var inVault = LV.id === "vault";
   if (inVault){ tileBg(BG.vFar, .4); tileBg(BG.vMid, .65); }
   else if (LV.theme === "boss") drawArena();
+  else if (LV.theme === "muscle") drawMusBack(cam);
   else if (LV.theme === "cave"){ tileBg(BG.cFar, .2); tileBg(BG.cMid, .5); }
   else if (LV.theme === "falls"){ g.drawImage(BG.sky, 0, 0, W, H); tileBg(BG.fFar, .15); tileBg(BG.fMid, .4); drawFalls(); drawShafts(); tileBg(BG.fNear, .7); drawPools(cam); }
   else if (LV.theme === "spine"){ g.drawImage(BG.sSky, 0, 0, W, H); tileBg(BG.sFar, .12); tileBg(BG.sMid, .35); drawShafts(); tileBg(BG.sNear, .65); }
@@ -2701,10 +2750,12 @@ function render(){
   else if (LV.theme === "ribs"){ tileBg(BG.rFar, .15); drawHeart(); tileBg(BG.rMid, .4); drawShafts(); tileBg(BG.rNear, .7); }
   else { g.drawImage(BG.sky, 0, 0, W, H); tileBg(BG.far, .15); tileBg(BG.mid, .4); drawShafts(); tileBg(BG.near, .7); }
   var camY = snap(S.camY), shx = S.rum > 0 && LV.rumble && S.mode === "play" ? snap(Math.sin(S.t * 55) * 1.3 * Math.min(1, S.rum)) : 0, shy = shx ? snap(Math.sin(S.t * 47) * .9) : 0;
+  if (LV.theme === "muscle" && MF.end > S.t){ var ms = MF.end - S.t; shx = snap(Math.sin(S.t * 55) * 1.6 * ms); shy = snap(Math.sin(S.t * 43) * 1.2 * ms); }
   if (S.boss && S.boss.shake > 0 && !REDUCED){ shx = snap(Math.sin(S.t * 60) * 5 * S.boss.shake); shy = snap(Math.sin(S.t * 49) * 4 * S.boss.shake); }
   if (S.boss && S.boss.z > 1){ var bz = S.boss.z; g.setTransform(RS * bz, 0, 0, RS * bz, (shx - S.boss.L * bz) * RS, (shy - (H * bz - H)) * RS); }
   else g.setTransform(RS, 0, 0, RS, shx * RS, (shy - camY) * RS);                                       // from here the level itself
   if (S.jas && S.jas.behind > 0) drawJasper(cam);   // on the hidden path behind the tree line
+  if (LV.theme === "muscle") drawMusFront(cam);
   g.drawImage(LVC, cam * RS, camY * RS, W * RS, H * RS, 0, camY, W, H);
   if (LV.id === "tut") drawDoor(cam);
   if (inVault){
@@ -2732,7 +2783,9 @@ function render(){
   LV.ents.forEach(function(e){
     if (!e.alive && !e.dead) return;
     var sx = e.x - cam;
+    if (e.m && e.kind === "mover"){ if (sx < W + 60 && sx > -(e.nn + 6) * T) drawFloat(e, cam); return; }
     if (e.kind === "mover" || e.kind === "slab"){ if (sx < W && sx > -80) drawFloat(e, cam); return; }
+    if (e.kind === "mdisp" || e.kind === "mgate"){ if (sx > -110 && sx < W + 70) drawMusEnt(e, cam); return; }
     if (e.kind === "disc"){ if (sx < W && sx > -80) drawDisc(e, cam); return; }
     if (e.kind === "rib"){ if (sx < W && sx > -e.w) drawRib(e, cam); return; }
     if (e.lv && e.up < 1){ if (sx > -30 && sx < W + 30) drawRise(e, sx); return; }
@@ -2787,7 +2840,7 @@ function render(){
   if (S.rocks.length) drawRocks(cam);
   drawBossFront();
   g.setTransform(RS, 0, 0, RS, 0, 0);
-  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss"){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
+  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle"){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
   if (S.portal > 0){ // the rift the radiographer falls through
     var pr = S.portal, px0 = LV.start.x - cam;
     g.fillStyle = "rgba(160,230,255," + pr * .35 + ")"; g.beginPath(); g.ellipse(px0, 28, 26 * pr + 4, 9 * pr + 2, 0, 0, 7); g.fill();
@@ -3300,7 +3353,7 @@ async function arrival(){
 // --- Jasper on the path
 function jasStep(dt){
   var j = S.jas;
-  j.behind = approach(j.behind, j.bt, dt * 2.2);
+  j.behind = approach(j.behind, j.bt, dt * 2.2); if (j.at !== undefined) j.a = approach(j.a, j.at, dt * 1.7);
   if (j.tx !== null){
     var d = j.tx - j.x;
     if (Math.abs(d) < .8){ j.x = j.tx; j.tx = null; }
@@ -3312,7 +3365,7 @@ function jasStep(dt){
     }
   } else {
     j.anim = 0;
-    if (P.x !== undefined && Math.abs(P.x - j.x) > 6 && j.behind < .5) j.face = P.x > j.x ? 1 : -1;   // he keeps an eye on you
+    if (j.look) j.face = 1; else if (P.x !== undefined && Math.abs(P.x - j.x) > 6 && j.behind < .5) j.face = P.x > j.x ? 1 : -1;   // he keeps an eye on you
   }
 }
 function jasWalk(tx, spd){ var j = S.jas; j.tx = tx; j.spd = spd || 34; return waitFor(function(){ return !S.jas || S.jas.tx === null; }); }
@@ -3320,8 +3373,8 @@ function drawJasper(cam){
   var j = S.jas, sx = j.x - cam; if (sx < -40 || sx > W + 40) return;
   var walking = j.tx !== null, img = walking ? SPR.jas.walk[Math.floor(j.anim / .9 * 6) % 6] : SPR.jas.idle[Math.floor(S.t * .7) % 2];
   var b = j.behind, sc = 1 - .14 * b, yb = j.y + 1 - 7 * b;
-  if (b < .05) shadow(sx, j.y, 7);
-  g.globalAlpha = 1 - .4 * b;
+  var al = j.a === undefined ? 1 : j.a; if (b < .05 && al > .5) shadow(sx, j.y, 7);
+  g.globalAlpha = (1 - .4 * b) * al;
   drawSprS(img, snap(sx), snap(yb), j.face < 0, sc);
   g.globalAlpha = 1;
 }
@@ -3360,8 +3413,8 @@ function drawDoor(cam){
 var VO = { buf:{}, loading:false };
 function loadVO(){
   if (VO.loading || !TUT_VOICE || !SFX.ensure() || !window.fetch) return; VO.loading = true;
-  ["f", "fight"].forEach(function(gk){
-    var u = gk === "fight" ? ASSETS.fight_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
+  ["f", "fight", "mus"].forEach(function(gk){
+    var u = gk === "fight" ? ASSETS.fight_voice : gk === "mus" ? ASSETS.muscle_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
     fetchMedia(u)
       .then(function(b){ return new Promise(function(ok, no){ SFX.ctx.decodeAudioData(b, ok, no); }); })
       .then(function(buf){ VO.buf[gk] = buf; }).catch(function(){});
@@ -3371,10 +3424,10 @@ function heroPort(){ return ASSETS.port_hero || ""; }
 // bark(id): play one line; resolves when it is done. An "optional" line is dropped if another is playing.
 function bark(id, optional){
   return new Promise(function(res){
-    var fv = FIGHT_VOICE && FIGHT_VOICE[id], L = fv || TUT_VOICE && TUT_VOICE[id];
+    var fv = FIGHT_VOICE && FIGHT_VOICE[id], mv = LV.id === "mm" && MUSV && MUSV[id], L = mv || fv || TUT_VOICE && TUT_VOICE[id];
     if (!L || (optional && S.bark) || (S.tut && !tutLive())){ res(); return; }
     if (S.bark) barkEnd();
-    var gk = "f", seg = L[gk], buf = VO.buf[fv ? "fight" : gk], d = seg ? seg[1] : 0, node = null;
+    var gk = "f", seg = L[gk], buf = VO.buf[mv ? "mus" : fv ? "fight" : gk], d = seg ? seg[1] : 0, node = null;
     if (buf && SFX.on && seg){
       node = SFX.ctx.createBufferSource(); node.buffer = buf; node.connect(SFX.ctx.destination);
       node.start(0, seg[0], seg[1]); MUS.duck(true);
@@ -3384,7 +3437,7 @@ function bark(id, optional){
     var w = WHO[L.who], dl = $("dlg");
     $("dlgPort").src = L.who === "jasper" ? (ASSETS.jas_port0 || "") : heroPort();
     $("dlgName").textContent = w.name; $("dlgName").style.color = w.col; $("dlgText").textContent = "";
-    dl.classList.remove("done", "top"); dl.classList.add("on", "bark");
+    dl.classList.remove("done", "top"); dl.classList.add("on", "bark"); if (QZ && QZ.q.mus) barkHost();
     say_live(w.name + ": " + L.text);
   });
 }
@@ -3395,7 +3448,7 @@ function barkTick(dt){
   if (b.L.who === "jasper" && ASSETS.jas_port0){            // his portrait talks with the voice, and blinks
     var v = b.t < b.d ? (b.env[Math.floor(b.t * 30)] || 0) : 0, blink = (S.t % 3.6) < .13;
     var f = blink ? 3 : v > .55 ? 2 : v > .2 ? 1 : 0;
-    if (f !== b.pf){ b.pf = f; $("dlgPort").src = ASSETS["jas_port" + f]; }
+    if (f !== b.pf){ b.pf = f; $(b.el === "qSayT" ? "qSayP" : "dlgPort").src = ASSETS["jas_port" + f]; }
   }
   if (b.t >= b.d + .45) barkEnd();
 }
@@ -3403,7 +3456,7 @@ function barkEnd(){
   var b = S.bark; if (!b) return; S.bark = null;
   if (b.node){ try { b.node.stop(); } catch (e){} MUS.duck(false); }
   if (!S.dlg) $("dlg").classList.remove("on", "bark");
-  $("bossBar").classList.remove("say");
+  $("bossBar").classList.remove("say"); $("qSay").hidden = true;
   b.res();
 }
 // --- control prompts: name the keys or buttons for whatever the player used last
@@ -3672,7 +3725,7 @@ async function runVaultTutorial(){
 function endTutorial(){
   if (S.tut) S.tut.alive = false;
   S.tut = null; S.jas = null; hidePrompt(); barkEnd(); if (SFX.ctx) MUS.track(false);
-  $("bSkip").hidden = true; $("bSkip").innerHTML = "Skip &#9656;&#9656;";
+  $("bSkip").hidden = true; $("bSkip").innerHTML = "Skip &#9656;&#9656;"; $("bGloss").hidden = true; $("gloss").classList.remove("on"); $("quiz").classList.remove("mus"); $("dlgPort").classList.remove("here");
 }
 function loadLevel(id){
   buildLevel(id); buildLevelArt();
@@ -4097,6 +4150,7 @@ function nextQuestion(){
 }
 // ctx.kind: "bridge" (retry until right) or "foe" (one answer: right defeats it, wrong costs a heart)
 function openQuiz(q, ctx){
+  if (q.mus){ openMus(q, ctx); return; }
   if (q.steps){                                          // several bones on one image, asked in turn
     ctx.set = q; ctx.i = ctx.i || 0; var last = ctx.i === q.steps.length - 1;
     q = Object.assign({}, q, q.steps[ctx.i], { steps:null, kick:q.kick + " · BONE " + (ctx.i + 1) + " OF " + q.steps.length });
@@ -4128,6 +4182,7 @@ function theBone(o){                                     // "The femur", "A rib"
 }
 function answer(b){
   if (!QZ || QZ.done || b.disabled) return;
+  if (QZ.q.mus){ musAnswer(b); return; }
   var q = QZ.q, o = b.dataset.o, foe = QZ.ctx.kind === "foe", boss = QZ.ctx.kind === "boss"; QZ.tries++;
   var all = Array.prototype.slice.call($("qOpts").children);
   if (o === q.answer){
@@ -4155,6 +4210,7 @@ function answer(b){
 }
 function closeQuiz(){
   if (!QZ || !QZ.done) return;
+  if (QZ.q.mus){ musNext(); return; }
   $("quiz").classList.remove("on"); var z = QZ; QZ = null; S.mode = "play"; if (!S.tut) MUS.duck(false);
   if (z.ctx.set && z.ctx.i < z.ctx.set.steps.length - 1){ z.ctx.i++; openQuiz(z.ctx.set, z.ctx); return; }
   if (z.ctx.kind === "boss"){ if (S.boss) bossAfter(z.right); return; }
@@ -4191,13 +4247,14 @@ var MARKERS = [
   { id:"hand", title:"High Five", sub:"Cleared Fossil Falls: Phalanx Peaks", img:"mHand" },
   { id:"rumble", title:"Rib-Roaring Success", sub:"Cleared Fossil Falls: Ribcage Rumble", img:"mRibs" },
   { id:"marrow", title:"A Marrow Victory", sub:"Beat Katrina Stone and the Marrow Master", img:"mMarrow" },
+  { id:"muscle", title:"Muscle Memory", sub:"Finished the Muscle Mayhem tutorial: What’s in a Name?", img:"mMuscle" },
   { id:"picture", title:"Picture Perfect", sub:"Named all ten images in a level first time", img:"mFilm" }
 ];
 var MARKIMG = {};
 function hud(pop){
   $("hTok").lastChild.textContent = S.tokens;
   $("hImgCell").hidden = !LV.films; $("hImg").textContent = (S.named || 0) + "/" + LV.films;
-  $("hPage").parentNode.hidden = $("hTok").parentNode.hidden = LV.theme === "boss"; $("hPage").textContent = Object.keys(S.pages).length + "/" + LV.pageTotal;
+  $("hPage").parentNode.hidden = $("hTok").parentNode.hidden = LV.theme === "boss"; if (LV.id === "mm") $("hPage").parentNode.hidden = true; $("hWorld").textContent = LV.id === "mm" ? "MUSCLE MAYHEM" : "FOSSIL FALLS"; $("hImgCell").firstChild.textContent = LV.id === "mm" ? "MUSCLES" : "IMAGES"; $("hPage").textContent = Object.keys(S.pages).length + "/" + LV.pageTotal;
   var h = $("hHearts"); h.innerHTML = "";
   for (var i = 0; i < 3; i++){ var e = document.createElement("i"); if (i >= S.hearts) e.className = "off"; else if (pop) e.className = "pop"; h.appendChild(e); }
   h.setAttribute("aria-label", S.hearts + " of 3 hearts");
@@ -4439,7 +4496,8 @@ function bossEnd(){
   $("endT").textContent = "The Marrow Master is beaten!"; $("eSub").textContent = "FOSSIL FALLS · 1-10 " + LV.name.toUpperCase();
   $("eStats").innerHTML = [["BONES NAMED", S.beaten], ["WRONG ANSWERS", S.wrong], ["KNOCK-OUTS", S.kos], ["TIME", Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2)]].map(function(s){ return "<div><span>" + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
   $("eMarks").innerHTML = MARKERS.filter(function(m){ return S.unlocked[m.id]; }).map(function(m){ return '<div class="on"><img alt="" src="' + MARKIMG[m.id] + '">' + m.title + "</div>"; }).join("");
-  $("eNext").textContent = "Fossil Falls is safe, for now."; $("eAgain").innerHTML = "Fight again &#9654;"; S.after = "1-10";
+  $("eNext").textContent = "Fossil Falls is safe, for now. Next: World 2, Muscle Mayhem."; $("eAgain").innerHTML = "On to World 2 &#9654;"; S.after = "w2";
+  if (secretEarned() && FP_TIMING && ASSETS.fp_video){ S.secret = !S.unlockedSecret; S.unlockedSecret = true; save("secret", true); }
   bossOff(); S.mode = "end"; $("end").classList.add("on"); setTimeout(function(){ $("eAgain").focus({ preventScroll:true }); }, 30);
 }
 function bossHint(){ var b = S.boss; return S.mode !== "play" ? "" : b.st === "open" ? (b.who === "kat" ? "Katrina is out of breath: touch her!" : "His fist is stuck: touch it!") : b.st === "sweepW" ? "Roll under it!" : ""; }
@@ -4512,6 +4570,7 @@ async function startGame(id, from){
   $("ed").classList.remove("on"); $("edBar").hidden = !(ED && LEVELS[id]); $("edNext").textContent = LEVELS[id] && LEVELS[id].boss ? "Win this round ▶" : "Next skeleton ▶";
   $("title").classList.remove("on"); $("end").classList.remove("on"); $("bMenu").hidden = false;
   SFX.ensure();
+  if (id === "w2"){ if (ED){ $("title").classList.remove("on"); } newRun("1-1"); await startWorld2(true); return; }
   var tag = location.hash.slice(1); if (LEVELS[tag] && !id) id = tag;                     // testing: #1-1 to #1-6
   if (id && LEVELS[id]) S.seenIntro = S.tutDone = true;                                   // a level picked by name skips the story
   newRun(id || "1-1"); S.mode = "intro";
@@ -4575,6 +4634,17 @@ function levelPicker(){
     if (LEVELS[id].boss && !S.unlocked.marrow) return;
     var b = document.createElement("button"), prev = LEVELS[Object.keys(LEVELS)[i - 1]], open = !i || !!S.reached[id] || !!S.unlocked[prev.mark]; b.textContent = id; b.disabled = !open; b.title = open ? LEVELS[id].name + ": " + LEVELS[id].about : "Clear the level before it first";
     b.setAttribute("aria-label", "Level " + id + ", " + b.title); b.onclick = function(){ startGame(id); }; $("tLv").appendChild(b); });
+  if (S.unlocked.marrow || S.reached.w2){ var w = document.createElement("button"); w.textContent = "World 2"; w.title = "Muscle Mayhem: What’s in a Name?"; w.setAttribute("aria-label", w.title); w.onclick = function(){ startGame("w2"); }; $("tLv").appendChild(w); }
+  if (S.unlockedSecret && FP_TIMING && ASSETS.fp_video){ var f = document.createElement("button"); f.textContent = "The Fine Print"; f.title = "Secret scene"; f.setAttribute("aria-label", "Secret scene: The Fine Print"); f.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); edRun(playSecret); } }; $("tLv").appendChild(f); }
+}
+// THE SECRET SCENE, "The Fine Print": after Katrina's defeat. It never changes what comes next.
+// To decide: what unlocks it. Until then this says no, and only the editor plays it. When it says yes, the scene
+// plays once by itself after the 1-10 results, before World 2, and stays on the title screen to watch again.
+// To hand: S.wrong, S.kos, S.beaten, S.time (that fight), S.tokens, S.unlocked (markers), S.reached (levels cleared).
+function secretEarned(){ return false; }
+function playSecret(){ return FP_TIMING && ASSETS.fp_video ? videoCutscene(FP_TIMING, ASSETS.fp_video, false) : Promise.resolve("none"); }
+async function secretThenWorld2(){
+  $("end").classList.remove("on"); S.mode = "intro"; S.secret = false; S.fade = S.fadeTo = 1; await playSecret(); S.mode = "end"; startGame("w2");
 }
 // EDITOR MODE: add #editor to the address
 async function edRun(fn){
@@ -4586,6 +4656,7 @@ function edFilm(t, src){ return function(){ return edRun(async function(){ await
 function edVault(){ return edRun(async function(){ if (!await runVaultTutorial()) return false; await fade(1); }); }
 function edNext(){                                                // clears the skeleton in front of you, or takes you to the next one
   if (S.boss){ bossSkip(); return; }
+  if (LV.id === "mm"){ edNextMuscle(); return; }
   if (S.mode !== "play") return;
   function left(){ return LV.ents.filter(function(e){ return e.kind === "xskel" && e.alive; }).sort(function(a, b){ return a.x - b.x; }); }
   var q = left(), e = q[0]; if (e && Math.abs(P.x - e.x) < 100 && Math.abs(P.y - e.y) < 60){ e.alive = false; e = q[1]; }
@@ -4600,18 +4671,24 @@ function edMenu(){
   film("An Unwelcome Visitor", "After 1-3", UV_TIMING, ASSETS.uv_video);
   film("The End of the Road", "Before the 1-10 boss", B1_TIMING, ASSETS.b1_video);
   film("The Heart of the Island", "When Katrina is first beaten in 1-10", B2_TIMING, ASSETS.b2_video);
+  film("The Fine Print", "Secret, after Katrina’s defeat (unlock to be decided)", FP_TIMING, ASSETS.fp_video);
+  film("What's in a Name?", "World 2 opening, before its tutorial", M1_TIMING, ASSETS.m1_video);
+  add("edFilms", "What's in a Name? + tutorial", "The World 2 opening running on into its tutorial, as in the game", function(){ return edRun(async function(){ await startWorld2(true); return false; }); });
   add("edLevels", "The Vault", "Tutorial", edVault);
   Object.keys(LEVELS).forEach(function(id){ add("edLevels", id + " " + LEVELS[id].name, LEVELS[id].about, function(){ startGame(id); }); });
   add("edLevels", "1-10 Marrow Master", "Straight to the second half", function(){ startGame("1-10", "mm"); });
+  add("edLevels", "World 2 tutorial", "Ten muscle names, with Jasper", function(){ return edRun(async function(){ await startWorld2(false); return false; }); });
   $("edNext").onclick = function(){ this.blur(); edNext(); };
   $("edGod").onclick = function(){ this.blur(); S.god = !S.god; this.setAttribute("aria-pressed", S.god); this.textContent = "No damage: " + (S.god ? "on" : "off"); };
 }
 window.addEventListener("hashchange", function(){ if (ED !== (location.hash === "#editor")) location.reload(); });
 $("tStart").onclick = function(){ startGame(); };
 $("bSkip").onclick = skipCut;
-$("eAgain").onclick = function(){ startGame(S.after); };
+$("eAgain").onclick = function(){ if (S.secret && S.after === "w2") secretThenWorld2(); else startGame(S.after); };
 $("eTitle").onclick = showTitle;
 $("bMenu").onclick = function(){ if (S.mode === "quiz" || S.dlg || CINE || VIDC) return; QZ = null; showTitle(); };
+
+/*__MUSCLE_JS__*/
 
 /* ======================================================================
    INPUT
@@ -4621,7 +4698,11 @@ var KMAP = { ArrowLeft:"left", a:"left", A:"left", ArrowRight:"right", d:"right"
 document.addEventListener("keydown", function(e){
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   var k = e.key, tag = (e.target && e.target.tagName) || "";
+  if ($("gloss").classList.contains("on")){ if (k === "Escape" || k === "g" || k === "G"){ gloss(false); e.preventDefault(); } return; }
+  if (LV.id === "mm" && (k === "g" || k === "G") && (S.mode === "play" || S.mode === "quiz")){ gloss(true); e.preventDefault(); return; }
   if (S.mode === "quiz"){
+    if (QZ && QZ.q.mus && (k === "ArrowLeft" || k === "ArrowRight")){ musTurn(k === "ArrowLeft" ? 1 : -1); e.preventDefault(); return; }
+    if (QZ && QZ.q.pick && /^[a-c]$/i.test(k)){ Array.prototype.forEach.call($("qOpts").children, function(b){ if (b.dataset.o === k.toUpperCase()) answer(b); }); e.preventDefault(); return; }
     if (/^[1-5]$/.test(k)){ var b = $("qOpts").children[+k - 1]; if (b) answer(b); e.preventDefault(); return; }
     if ((k === "Enter" || k === " ") && QZ && QZ.done && tag !== "BUTTON"){ closeQuiz(); e.preventDefault(); }
     return;
@@ -4719,13 +4800,21 @@ var IMAGE_CREDITS = [
   // Fossil Falls 1-4 to 1-6
   ["CT: spine and chest (1-4, 1-6 and 1-10)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0145 (single slices, and combined slices for the ribs, clavicle and T12), case s0329 (coccyx) and case s0790 (C7 and axis). Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   ["X-ray: wrist and hand bones (1-5)", "Adapted from: Häggström M. X-ray of normal hand by dorsoplantar projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
-  ["X-ray: trapezium", "Adapted from: Häggström M. X-ray of normal hand by oblique projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_oblique_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"]
+  ["X-ray: trapezium", "Adapted from: Häggström M. X-ray of normal hand by oblique projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_oblique_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  // World 2 tutorial
+  ["CT: gluteus maximus (World 2)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0204, one axial slice; the outline is the dataset’s own segmentation. Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["CT: biceps and triceps brachii (World 2)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s1045, one axial slice. Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["CT: sternocleidomastoid (World 2)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s1220, one axial slice. Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["MRI: thigh muscles (World 2)", "Adapted from: Wasserthal J, Akinci D’Antonoli T (2026). TotalSegmentator MRI dataset (v3.0.0), case s1230, one axial and one coronal slice. Zenodo.", "https://doi.org/10.5281/zenodo.22688334", "doi:10.5281/zenodo.22688334", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["X-ray: deltoid (World 2)", "Adapted from: Häggström M. Anteroposterior glenoid (Grashey view) X-ray of a normal shoulder.", "https://commons.wikimedia.org/wiki/File:Anteroposterior_glenoid_(Grashey_view)_X-ray_of_a_normal_shoulder.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  ["X-ray: Achilles tendon (World 2)", "Adapted from: Häggström M. X-ray of normal ankle, lateral.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_lateral.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"]
 ];
 function footer(){
   $("foot").innerHTML = "<details><summary>Educational use only; not for clinical decisions. Credits ▸</summary><p>The Lost Atlas, a Rad-Lad game. " +
     "All characters, levels and art are original. Music made with ElevenLabs. Character designs and portraits are from Rad-Lad's concept art for Dr Dissection and the radiographer. " +
-    "</p><p><b>Medical images</b> (each one resized or cropped, with the bone outline added by Rad-Lad)</p><ul>" +
-    IMAGE_CREDITS.map(function(c){ return "<li><b>" + c[0] + ":</b> " + c[1] + " <a href=\"" + c[2] + "\" target=\"_blank\" rel=\"noopener\">" + c[3] + "</a>. Licence: <a href=\"" + c[5] + "\" target=\"_blank\" rel=\"noopener\">" + c[4] + "</a>.</li>"; }).join("") + "</ul></details>";
+    "</p><p><b>Medical images</b> (each one resized or cropped, with the outlines, labels and markers added by Rad-Lad)</p><ul>" +
+    IMAGE_CREDITS.map(function(c){ return "<li><b>" + c[0] + ":</b> " + c[1] + " <a href=\"" + c[2] + "\" target=\"_blank\" rel=\"noopener\">" + c[3] + "</a>. Licence: <a href=\"" + c[5] + "\" target=\"_blank\" rel=\"noopener\">" + c[4] + "</a>.</li>"; }).join("") + "</ul>" +
+    "<p><b>3D muscle models (World 2)</b>: rendered by Rad-Lad, with colours and labels added and some parts hidden or moved apart, from <a href=\"https://github.com/Z-Anatomy/Models-of-human-anatomy\" target=\"_blank\" rel=\"noopener\">Z-Anatomy, the libre 3D atlas of anatomy</a> (CC BY-SA 4.0), which is based on <a href=\"https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html\" target=\"_blank\" rel=\"noopener\">BodyParts3D, The Database Center for Life Science</a> (CC BY-SA 2.1 Japan). These model pictures (assets/muscles/turn_*.webp) are shared under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</p></details>";
 }
 (async function boot(){
   try { await Promise.race([document.fonts.load("700 20px 'Pixelify Sans'"), new Promise(function(r){ setTimeout(r, 1500); })]); } catch (e){}

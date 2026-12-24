@@ -81,6 +81,18 @@ def main():
     if b2.exists() and (CINE / "timing_b2.json").exists():
         assets["b2_video"] = link(b2)
         b2_timing = json.dumps(json.loads((CINE / "timing_b2.json").read_text(encoding="utf-8")))
+    # "What's in a Name?" (World 2, Muscle Mayhem, opening): its own timing
+    m1, m1_timing = CINE / "muscle1.mp4", "null"
+    if m1.exists() and (CINE / "timing_m1.json").exists():
+        assets["m1_video"] = link(m1)
+        m1_timing = json.dumps(json.loads((CINE / "timing_m1.json").read_text(encoding="utf-8")))
+    # "The Fine Print" (secret scene after Katrina's defeat): its own timing. Until the film is rendered, only the preview has it, as the rough draft
+    fp, fp_timing = CINE / "fineprint.mp4", "null"
+    if not fp.exists() and preview:
+        fp = CINE / "fine_print_draft.mp4"
+    if fp.exists() and (CINE / "timing_fp.json").exists():
+        assets["fp_video"] = link(fp)
+        fp_timing = json.dumps(json.loads((CINE / "timing_fp.json").read_text(encoding="utf-8")))
     # the tutorial's spoken lines (cinematic/voice/tut_pack.py): linked like the films
     au = A / "audio"
     tut_voice = "null"
@@ -95,6 +107,15 @@ def main():
         f = au / "fight_voice.mp3"
         assets["fight_voice"] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
         fight_voice = (au / "fight_voice.json").read_text(encoding="utf-8")
+    # the World 2 tutorial: pictures (cinematic/muscles) and spoken lines (cinematic/voice/mtut_gen.py), linked like the films
+    mu, mus_data, mus_voice = A / "muscles", "null", "null"
+    if (mu / "muscles.json").exists():
+        for f in sorted(mu.glob("*.webp")) + sorted(mu.glob("*.jpg")):
+            assets["mus_" + f.stem] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.replace("assets/audio/", "assets/muscles/").format(f.name)
+        mus_data = (mu / "muscles.json").read_text(encoding="utf-8")
+    if (au / "muscle_voice.json").exists() and (au / "muscle_voice.mp3").exists():
+        assets["muscle_voice"] = "assets/audio/muscle_voice.mp3" if preview else AUDIO_URL.format("muscle_voice.mp3")
+        mus_voice = (au / "muscle_voice.json").read_text(encoding="utf-8")
     # the tutorial level's music loop (cinematic/voice/music_pack.py)
     if (au / "tut_music.mp3").exists():
         f = au / "tut_music.mp3"
@@ -102,10 +123,10 @@ def main():
     # a loop for each Fossil Falls setting (cinematic/voice/level_music.py)
     for f in sorted(au.glob("music_*.mp3")):
         assets[f.stem] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
-    src = (ROOT / "game.html").read_text(encoding="utf-8")
+    src = (ROOT / "game.html").read_text(encoding="utf-8").replace("/*__MUSCLE_JS__*/", (ROOT / "src" / "muscle.js").read_text(encoding="utf-8")).replace("/*__MUSCLES__*/null", mus_data).replace("/*__MUSCLE_VOICE__*/null", mus_voice)
     out = (src.replace("/*__ASSETS__*/{}", json.dumps(assets)).replace("/*__MUSIC_LEN__*/{}", (au / "music.json").read_text()).replace("/*__CINE_TIMING__*/null", timing)
            .replace("/*__TUT1_TIMING__*/null", tut_timing).replace("/*__TUT_VOICE__*/null", tut_voice).replace("/*__FIGHT_VOICE__*/null", fight_voice)
-           .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing).replace("/*__B1_TIMING__*/null", b1_timing).replace("/*__B2_TIMING__*/null", b2_timing)
+           .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing).replace("/*__B1_TIMING__*/null", b1_timing).replace("/*__B2_TIMING__*/null", b2_timing).replace("/*__M1_TIMING__*/null", m1_timing).replace("/*__FP_TIMING__*/null", fp_timing)
            .replace("/*__FILMS__*/{}", (A / "xray" / "films.json").read_text(encoding="utf-8")))
     names = ["_preview.html"] if preview else ["index.html", "anatomy-kong.embed.html"]
     for n in names:

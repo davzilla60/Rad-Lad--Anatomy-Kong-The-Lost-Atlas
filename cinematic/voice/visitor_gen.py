@@ -10,7 +10,7 @@ its own direction. Non-verbal tags ([sighs], [groans]...) are left out on purpos
 them as grunts. Takes go to visitor_out/<id>.mp3 + .json (per-character timing for the mouths).
 
 Spoiler guardrails (from the outline): the Heart is never named, the pouch never opened,
-no Marrow Master, no Project Prime.
+no Marrow Master.
 """
 import os
 import sys

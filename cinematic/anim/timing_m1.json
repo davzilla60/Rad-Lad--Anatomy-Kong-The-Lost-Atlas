@@ -1,0 +1,128 @@
+{
+ "fps": 24,
+ "length": 149.886,
+ "captions": [],
+ "cues": [],
+ "lines": [
+  {
+   "t0": 15.6,
+   "t1": 18.92,
+   "who": "jasper",
+   "text": "Well, well, well! Look who made it!"
+  },
+  {
+   "t0": 19.27,
+   "t1": 21.41,
+   "who": "hero",
+   "text": "Jasper! What are you doing here?"
+  },
+  {
+   "t0": 21.76,
+   "t1": 25.12,
+   "who": "jasper",
+   "text": "Just checkin' up on ya! How've ya been getting along?"
+  },
+  {
+   "t0": 25.47,
+   "t1": 27.95,
+   "who": "hero",
+   "text": "I managed to get through Fossil Falls."
+  },
+  {
+   "t0": 28.45,
+   "t1": 40.31,
+   "who": "jasper",
+   "text": "That ya did! Heard you gave Katrina quite the workout! Though between you and me, I reckon she's not quite as bad as she makes herself out to be."
+  },
+  {
+   "t0": 41.21,
+   "t1": 43.71,
+   "who": "hero",
+   "text": "And what exactly is this place?"
+  },
+  {
+   "t0": 44.41,
+   "t1": 53.19,
+   "who": "jasper",
+   "text": "Welcome to Muscle Mayhem, my friend! Now, ever noticed how muscles have such peculiar names?"
+  },
+  {
+   "t0": 53.64,
+   "t1": 54.84,
+   "who": "hero",
+   "text": "Sometimes."
+  },
+  {
+   "t0": 55.19,
+   "t1": 71.896,
+   "who": "jasper",
+   "text": "There's a reason for that. A lot of their names come from Latin and Greek. Once you learn the clues, the names can tell you where a muscle is, how big it is, what shape it has, or what it does!"
+  },
+  {
+   "t0": 72.246,
+   "t1": 77.376,
+   "who": "jasper",
+   "text": "Well... not everything. But quite a bit!"
+  },
+  {
+   "t0": 80.676,
+   "t1": 92.613,
+   "who": "jasper",
+   "text": "Take maximus: the biggest! Minimus: the smallest! Medialis: toward the middle! Lateralis: toward the side!"
+  },
+  {
+   "t0": 92.733,
+   "t1": 104.179,
+   "who": "jasper",
+   "text": "Rectus means straight. Longus means long. Brevis means short! Then you've got biceps, triceps, flexor, extensor..."
+  },
+  {
+   "t0": 104.229,
+   "t1": 111.381,
+   "who": "jasper",
+   "text": "...and sternocleidomastoid, which tells you rather a lot about its attachments, and\u2014"
+  },
+  {
+   "t0": 111.131,
+   "t1": 112.101,
+   "who": "hero",
+   "text": "Jasper..."
+  },
+  {
+   "t0": 111.551,
+   "t1": 116.126,
+   "who": "jasper",
+   "text": "\u2014we haven't even started on fibre orientation, origin and insertion\u2014"
+  },
+  {
+   "t0": 115.776,
+   "t1": 116.736,
+   "who": "hero",
+   "text": "JASPER!"
+  },
+  {
+   "t0": 118.436,
+   "t1": 123.816,
+   "who": "jasper",
+   "text": "Good heavens. This is getting a bit complicated, isn't it?"
+  },
+  {
+   "t0": 127.516,
+   "t1": 133.926,
+   "who": "jasper",
+   "text": "Tell ya what. Forget all this! Come along, let me show ya a trick!"
+  },
+  {
+   "t0": 134.076,
+   "t1": 135.886,
+   "who": "hero",
+   "text": "Wait, where are we going?"
+  },
+  {
+   "t0": 136.186,
+   "t1": 144.686,
+   "who": "jasper",
+   "text": "Best way to learn anatomy is to get your hands on it! Figuratively speaking, of course. We haven't got the dissection room booked!"
+  }
+ ]
+}
