@@ -42,7 +42,7 @@ def main():
         assets[f.stem] = ref(f)
     for f in sorted((A / "xray").glob("*.jpg")):          # real films the enemies hold up (credits: assets/xray/SOURCES.md)
         assets["xr_" + f.stem] = ref(f)
-    for f in sorted((A / "boss").glob("*.jpg")):          # the 1-10 arena (tools/fight_sprites_post.py)
+    for f in sorted((A / "boss").glob("*.jpg")):          # the 1-11 arena (tools/fight_sprites_post.py)
         assets[f.stem] = ref(f)
     timing = "null"
     films = {k: f for k, f in FILMS.items() if f.exists()}
@@ -101,7 +101,7 @@ def main():
             f = au / f"tut_voice_{k}.mp3"
             assets["tut_voice_" + k] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
         tut_voice = (au / "tut_voice.json").read_text(encoding="utf-8")
-    # the 1-10 fight's spoken lines (cinematic/voice/fight_gen.py)
+    # the 1-11 fight's spoken lines (cinematic/voice/fight_gen.py)
     fight_voice = "null"
     if (au / "fight_voice.json").exists() and (au / "fight_voice.mp3").exists():
         f = au / "fight_voice.mp3"
@@ -116,6 +116,12 @@ def main():
     if (au / "muscle_voice.json").exists() and (au / "muscle_voice.mp3").exists():
         assets["muscle_voice"] = "assets/audio/muscle_voice.mp3" if preview else AUDIO_URL.format("muscle_voice.mp3")
         mus_voice = (au / "muscle_voice.json").read_text(encoding="utf-8")
+    # the turning models in 1-10 (tools/fossil/foramen/), linked like the muscle pictures
+    fo, for_data = A / "foramen", "null"
+    if (fo / "foramen.json").exists():
+        for f in sorted(fo.glob("*.webp")):
+            assets["for_" + f.stem] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.replace("assets/audio/", "assets/foramen/").format(f.name)
+        for_data = (fo / "foramen.json").read_text(encoding="utf-8")
     # Jasper's tooth-number lesson in 1-7 (cinematic/voice/dent_gen.py)
     dent_voice = "null"
     if (au / "dent_voice.json").exists() and (au / "dent_voice.mp3").exists():
@@ -128,7 +134,7 @@ def main():
     # a loop for each Fossil Falls setting (cinematic/voice/level_music.py)
     for f in sorted(au.glob("music_*.mp3")):
         assets[f.stem] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
-    src = (ROOT / "game.html").read_text(encoding="utf-8").replace("/*__MUSCLE_JS__*/", (ROOT / "src" / "muscle.js").read_text(encoding="utf-8")).replace("/*__FEMUR_JS__*/", (ROOT / "src" / "femur.js").read_text(encoding="utf-8")).replace("/*__PELVIS_JS__*/", (ROOT / "src" / "pelvis.js").read_text(encoding="utf-8")).replace("/*__DENTAL_JS__*/", (ROOT / "src" / "dental.js").read_text(encoding="utf-8") + (ROOT / "src" / "dental_foes.js").read_text(encoding="utf-8")).replace("/*__DENT_VOICE__*/null", dent_voice).replace("/*__MUSCLES__*/null", mus_data).replace("/*__MUSCLE_VOICE__*/null", mus_voice)
+    src = (ROOT / "game.html").read_text(encoding="utf-8").replace("/*__MUSCLE_JS__*/", (ROOT / "src" / "muscle.js").read_text(encoding="utf-8")).replace("/*__FORAMEN_JS__*/", (ROOT / "src" / "foramen.js").read_text(encoding="utf-8").replace("/*__FORAMEN__*/null", for_data)).replace("/*__FEMUR_JS__*/", (ROOT / "src" / "femur.js").read_text(encoding="utf-8")).replace("/*__PELVIS_JS__*/", (ROOT / "src" / "pelvis.js").read_text(encoding="utf-8")).replace("/*__DENTAL_JS__*/", (ROOT / "src" / "dental.js").read_text(encoding="utf-8") + (ROOT / "src" / "dental_foes.js").read_text(encoding="utf-8")).replace("/*__DENT_VOICE__*/null", dent_voice).replace("/*__MUSCLES__*/null", mus_data).replace("/*__MUSCLE_VOICE__*/null", mus_voice)
     out = (src.replace("/*__ASSETS__*/{}", json.dumps(assets)).replace("/*__MUSIC_LEN__*/{}", (au / "music.json").read_text()).replace("/*__CINE_TIMING__*/null", timing)
            .replace("/*__TUT1_TIMING__*/null", tut_timing).replace("/*__TUT_VOICE__*/null", tut_voice).replace("/*__FIGHT_VOICE__*/null", fight_voice)
            .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing).replace("/*__B1_TIMING__*/null", b1_timing).replace("/*__B2_TIMING__*/null", b2_timing).replace("/*__M1_TIMING__*/null", m1_timing).replace("/*__FP_TIMING__*/null", fp_timing)

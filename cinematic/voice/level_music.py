@@ -77,6 +77,13 @@ BRIEF = {
              'hand drums and toms, clacking bones and shakers, an urgent string ostinato, a soaring brass and wooden flute hero '
              'melody and punchy 16-bit synth bass. Daring, joyful and headlong, never frightening. Minor key with bright major '
              'lifts, about 156 BPM. No heartbeat sound. ' + COMMON,
+    # 1-10 Foramen Fortress
+    'foramen': 'A mysterious, clever puzzle-adventure theme for exploring a vast ancient fortress built inside the giant skull of a sleeping '
+               'titan, with secret passages behind every opening. Pizzicato strings and bass clarinet trading a sly, memorable question-and-answer '
+               'melody, celesta and glass bells echoing far away in a huge stone hall, bone xylophone and wood-block ticking pattern, '
+               'low wordless male choir swells, soft hand drums, hammered dulcimer and warm 16-bit synth bass. Curious, grand and a little '
+               'spooky in a playful way, building towards triumph, never frightening. Minor key with a bright lift in the second half, '
+               'about 108 BPM. No heartbeat sound. ' + COMMON,
 }
 
 

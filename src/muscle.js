@@ -187,7 +187,7 @@ function musFig(){
   $("qTabs").hidden = !QZ.seen; $("qTab0").setAttribute("aria-pressed", !scan); $("qTab1").setAttribute("aria-pressed", scan); $("qTab1").innerHTML = "Real " + sans(q.mod);
 }
 function sans(t){ return '<span class="sn">' + t + "</span>"; }           // in the pixel font CT reads as OT
-function musTurn(d){ if (!QZ || !QZ.q.mus || QZ.view === "scan") return; QZ.fr = ((QZ.fr + d) % 24 + 24) % 24; musFig(); }
+function musTurn(d){ if (QZ && QZ.q.model){ forTurn(d); return; } if (!QZ || !QZ.q.mus || QZ.view === "scan") return; QZ.fr = ((QZ.fr + d) % 24 + 24) % 24; musFig(); }
 function openMus(q, ctx){
   QZ = { q:q, ctx:ctx, tries:0, done:false, right:false, view:"model", fr:q.key === "addm" ? 4 : 0, seen:false };
   S.mode = "quiz"; hint(""); hidePrompt(); KEY = {}; PAD = {}; MUS.duck(true);
@@ -226,7 +226,7 @@ function barkHost(){                                      // a line that is bein
 }
 (function(){                                              // drag to turn the model; tap a muscle to choose it
   var c = $("qCv"), at = null, moved = 0;
-  c.addEventListener("pointerdown", function(e){ if (!QZ || !QZ.q.mus || QZ.view === "scan") return; at = e.clientX; moved = 0; c.setPointerCapture(e.pointerId); });
+  c.addEventListener("pointerdown", function(e){ if (!QZ || !(QZ.q.mus || QZ.q.model) || QZ.view === "scan") return; at = e.clientX; moved = 0; c.setPointerCapture(e.pointerId); });
   c.addEventListener("pointermove", function(e){ if (at === null || !QZ) return; var st = c.getBoundingClientRect().width / 26, n = Math.trunc((e.clientX - at) / st); if (n){ at += n * st; moved += Math.abs(n); musTurn(-n); } });
   c.addEventListener("pointerup", function(e){
     if (at === null) return; at = null; if (moved || !QZ || !QZ.q.pick || QZ.done) return;

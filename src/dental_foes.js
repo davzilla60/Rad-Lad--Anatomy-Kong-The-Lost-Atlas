@@ -22,7 +22,7 @@ function dfoeStep(e, dt){
   if (e.hx === undefined){ e.hx = e.x; dfoeReset(e); }
   if (e.flash > 0) e.flash -= dt;
   if (P.x > e.bar){ P.x = e.bar; if (P.vx > 0) P.vx = 0; }
-  if (P.x < L - 50 && e.st !== "idle") dfoeReset(e);
+  if (P.x < L - (fora() ? 130 : 50) && e.st !== "idle") dfoeReset(e);
   if (here && e.st === "idle") tipOnce(e.form, F.name.toUpperCase(), F.tip);
   e.u += dt;
   if (e.deb.length) debStep(e, dt);

@@ -229,8 +229,9 @@ function drawPelvWalk(e, cam){ setPx(g, pvWalk(e.n), snap(e.x - cam) - 3, snap(e
 function drawStones(cam){ S.rolls.forEach(function(q){ if (q.y === undefined) return; shadow(q.x - cam, q.y, 7); spinSpr(SPR.stone, q.x - cam, q.y - 8, q.a); }); }
 
 // solid bone, cut across: moss and a hard, lit rind on the outside, then the honeycomb inside. Curves and tiles are one shape, with its corners rounded.
-function pelvGround(x){
-  var w = LV.cols * T, h = LV.rows * T, B = hexs(PMARROW), R = hexs(PBONE), i, j;
+function pelvGround(x, pb, pm, ms0, deep){                         // 1-10 brings its own colours
+  var MOSS0 = hexs(ms0 || MOSS);
+  var w = LV.cols * T, h = LV.rows * T, B = hexs(pm || PMARROW), R = hexs(pb || PBONE), i, j;
   for (var x0 = 0; x0 < w; x0 += 768){
     var sw = Math.min(768, w - x0), ex = 30, ey = 30, ww = sw + ex * 2, hh = h + ey * 2, a = new Uint8Array(ww * hh), Z = new Float32Array(ww * hh), F = new Float32Array(ww * hh), p, X, Y, e;
     for (i = 0; i < ww; i++){ X = clamp(x0 - ex + i, 0, w - 1); var tx = Math.floor(X / T), cv = 1e9; LV.curves.forEach(function(q){ if (X >= q.x && X < q.x + q.w) cv = curveY(q, X); });
@@ -242,12 +243,12 @@ function pelvGround(x){
     for (p = 0; p < a.length; p++) if (a[p] && m[p] < .42) a[p] = 0;
     var d = edt(a, ww, hh);
     for (j = 0; j < hh; j++) for (i = 0; i < ww; i++){ p = j * ww + i; if (!a[p]) continue; X = x0 - ex + i; Y = j - ey; e = d[p]; var rind = 13 + vnoise(X * .04, Y * .04) * 6, u = 1 - Math.min(1, e / 12); Z[p] = 12 * Math.sqrt(1 - u * u) + (vnoise(X * .05, Y * .06) - .5) * 7 + (vnoise(X * .3, Y * .3) - .5) * .8 - clamp((e - rind + 3) / 5, 0, 1) * 4; m[p] = rind;
-      if (e > rind){ var gx = X / 15 + vnoise(X * .04, Y * .04) * 1.8, gy = Y / 12, f1 = 9, f2 = 9; for (var q1 = -1; q1 < 2; q1++) for (var q2 = -1; q2 < 2; q2++){ var cx = Math.floor(gx) + q1, cy = Math.floor(gy) + q2, z = Math.hypot(cx + .15 + hash2(cx, cy) * .7 - gx, cy + .15 + hash2(cy + 9, cx) * .7 - gy); if (z < f1){ f2 = f1; f1 = z; } else if (z < f2) f2 = z; } F[p] = 1 - clamp((f2 - f1) / .26, 0, 1); } }
+      if (e > rind && !(e > rind + deep)){ var gx = X / 15 + vnoise(X * .04, Y * .04) * 1.8, gy = Y / 12, f1 = 9, f2 = 9; for (var q1 = -1; q1 < 2; q1++) for (var q2 = -1; q2 < 2; q2++){ var cx = Math.floor(gx) + q1, cy = Math.floor(gy) + q2, z = Math.hypot(cx + .15 + hash2(cx, cy) * .7 - gx, cy + .15 + hash2(cy + 9, cx) * .7 - gy); if (z < f1){ f2 = f1; f1 = z; } else if (z < f2) f2 = z; } F[p] = 1 - clamp((f2 - f1) / .26, 0, 1); } }
     var c = mk(sw, h), y = c.getContext("2d"), D = y.createImageData(sw, h), A = D.data;
     for (i = 0; i < sw; i++){ var top = 999; for (j = 0; j < h; j++){ p = (j + ey) * ww + i + ex; if (!a[p]){ top = 0; continue; } top++; X = x0 + i; Y = j; e = d[p]; var by = BAYER[(Y & 3) * 4 + (X & 3)] / 16 - .47, C, below = e - m[p], nx = (Z[p - 1] - Z[p + 1]) * .5, ny = (Z[p - ww] - Z[p + ww]) * .5, q = 1 / Math.sqrt(nx * nx + ny * ny + 1), L = .2 + .82 * Math.max(0, (nx * -.42 + ny * -.7 + .57) * q);
       var ms = (vnoise(X * .05, 7) - .3) * 17 + (hash2(X, 5) - .5) * 3 + 3;
-      if (e <= 1.2) C = top < 3 && ms > 1 ? MOSS[1] : R[0];
-      else if (top <= ms && top < 40) C = MOSS[top < 3 ? 0 : top < ms - 4 ? 1 : top < ms - 1.4 ? 2 : 3];
+      if (e <= 1.2) C = top < 3 && ms > 1 ? MOSS0[1] : R[0];
+      else if (top <= ms && top < 40) C = MOSS0[top < 3 ? 0 : top < ms - 4 ? 1 : top < ms - 1.4 ? 2 : 3];
       else if (below < 0){ if (top < ms + 2.4 && top < 40) L -= .16; C = R[clamp(1 + Math.floor(L * 7 + by * .6), 1, 7)]; if (hash2(X, Y) > .994) C = R[2]; }
       else if (below < 1.6) C = B[1];
       else { var f = F[p], sl = f - F[p + ww + 1], dk = clamp(below / 95, 0, 1); C = B[clamp(Math.floor((f > .3 ? .62 + f * .16 - sl * .6 - dk * .42 : .3 + (.3 - f) * .3 - dk * .2) * 8 + by * .7), 0, 6)]; }
