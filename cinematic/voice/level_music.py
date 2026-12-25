@@ -1,4 +1,4 @@
-"""Music for Fossil Falls 1-1 to 1-8, the two halves of the 1-10 boss fight (skull, marrow) and the World 2 tutorial (muscle), made with Eleven Music and turned into seamless loops.
+"""Music for Fossil Falls 1-1 to 1-9, the two halves of the 1-10 boss fight (skull, marrow) and the World 2 tutorial (muscle), made with Eleven Music and turned into seamless loops.
 
   python level_music.py            makes any missing track (music_out/lv_*.mp3), then all the loops
   python level_music.py falls             builds that loop again
@@ -72,6 +72,11 @@ BRIEF = {
               'groove of congas, bongos, guiro and claves, a warm upright bass, a bright marimba and vibraphone tune, breathy '
               'flute answers and mellow muted brass, with light 16-bit synth sparkle and a wooden ratchet click now and then. '
               'Curious, grand and playful. Dorian mode, about 104 BPM. No heartbeat sound. ' + COMMON,
+    'femur': 'Breathless, thrilling chase music for a level where the hero sprints across a colossal fossil thigh bone that bridges an '
+             'enormous sunset canyon while it crumbles away behind them. Racing sixteenth-note marimba and acoustic guitar, galloping '
+             'hand drums and toms, clacking bones and shakers, an urgent string ostinato, a soaring brass and wooden flute hero '
+             'melody and punchy 16-bit synth bass. Daring, joyful and headlong, never frightening. Minor key with bright major '
+             'lifts, about 156 BPM. No heartbeat sound. ' + COMMON,
 }
 
 

@@ -1077,7 +1077,7 @@ async function buildSprites(){
   SPR.crab = [crabSpr(0), crabSpr(1)]; SPR.bat = [batSpr(0), batSpr(1)]; SPR.spiky = [spikySpr(0), spikySpr(1)];
   SPR.marksman = [marksmanSpr(0), marksmanSpr(1)]; SPR.bonebat = [boneBatSpr(0), boneBatSpr(1), boneBatSpr(2)]; SPR.ribguard = [ribGuardSpr(0), ribGuardSpr(1)]; SPR.arrow = arrowSpr();
   SPR.token = tokenSpr(); SPR.page = pageSpr(); SPR.lbOff = lightboxSpr(false); SPR.lbOn = lightboxSpr(true); SPR.plinth = plinthSpr(); SPR.plank = plankSpr();
-  SPR.mMuscle = markMuscle(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs(); SPR.mTooth = markTooth(); SPR.mHip = markHip(); SPR.pvb = [await loadImg(ASSETS.pvb_in), await loadImg(ASSETS.pvb_out), await loadImg(ASSETS.pvb_sac)];
+  SPR.mMuscle = markMuscle(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs(); SPR.mTooth = markTooth(); SPR.mHip = markHip(); SPR.mFem = markFem(); SPR.fmb = [await loadImg(ASSETS.fmb_femur), await loadImg(ASSETS.fmb_all)]; SPR.pvb = [await loadImg(ASSETS.pvb_in), await loadImg(ASSETS.pvb_out), await loadImg(ASSETS.pvb_sac)];
   SPR.skel = [0, 1, 2, 3].map(function(f){ return skelSpr(f); });
   SPR.skelX = [0, 1, 2, 3].map(function(f){ return skelSpr(f, true); });
   SPR.mMarrow = markMarrow(); SPR.bk = {}; SPR.bm = {}; for (var bn in ASSETS) if (/^b[km]_(?!port)/.test(bn)) SPR[bn.slice(0, 2)][bn.slice(3)] = await loadImg(ASSETS[bn]);
@@ -1107,14 +1107,15 @@ var LEVELS = {
   "1-5":{ name:"Phalanx Peaks", about:"Up the giant's fingers", theme:"peaks", rows:30, mark:"hand", next:"1-6" },
   "1-6":{ name:"Ribcage Rumble", about:"Inside the giant's chest", theme:"ribs", mark:"rumble", next:"1-7" },
   "1-7":{ name:"Open Wide", about:"Inside the giant's mouth: teeth by number", theme:"dental", mark:"tooth", next:"1-8" },
-  "1-8":{ name:"Pelvic Peril", about:"Across the giant's pelvis", theme:"pelvis", rows:24, mark:"hip", next:null },
-  "1-10":{ name:"Heart of the Island", about:"Boss: Katrina, then the Marrow Master", theme:"boss", mark:"marrow", next:null, boss:true }      // 1-9 is still to come: only the editor menu opens it for now
+  "1-8":{ name:"Pelvic Peril", about:"Across the giant's pelvis", theme:"pelvis", rows:24, mark:"hip", next:"1-9" },
+  "1-9":{ name:"Femur Falls", about:"Over the giant's thigh bone, before it falls", theme:"femur", rows:24, mark:"femur", next:"1-10" },
+  "1-10":{ name:"Heart of the Island", about:"Boss: Katrina, then the Marrow Master", theme:"boss", mark:"marrow", next:null, boss:true }
 };
 function lvSet(x, y, v){ if (x >= 0 && x < LV.cols && y >= 0 && y < LV.rows) LV.g[y * LV.cols + x] = v; }
 function lvEnt(kind, tx, ty, o){ var e = { kind:kind, x:tx * T + 8, y:ty * T + 16, alive:true, home:tx * T + 8, dir:-1, t:Math.random() * 6 }; for (var k in o || {}) e[k] = o[k]; LV.ents.push(e); return e; }
 // the kit keeps a cursor, k.c (column). run() lays ground h tiles deep, gap() leaves a pit, skel() is a stretch of ground with a skeleton on it.
 function kit(rows){
-  var N = LV.rows = rows || 14; LV.cols = 520; LV.g = new Uint8Array(LV.cols * LV.rows); LV.ents = []; LV.pits = []; LV.teeth = []; LV.taught = LV.ended = false; LV.bx0 = 0; LV.bn = 0;
+  var N = LV.rows = rows || 14; LV.cols = 640; LV.g = new Uint8Array(LV.cols * LV.rows); LV.ents = []; LV.pits = []; LV.teeth = []; LV.taught = LV.ended = false; LV.bx0 = 0; LV.bn = 0;
   var k = { c:0, h:3, tile:1, thick:99, z:"lum" };                            // tile 8: giant bone. thick: how many tiles deep the ground is
   k.run = function(n, h){ var x0 = k.c; if (h) k.h = h; for (var x = x0; x < x0 + n; x++) for (var y = N - k.h; y < Math.min(N, N - k.h + k.thick); y++) lvSet(x, y, k.tile);
     if (LV.theme === "spine" && k.tile === 8){ var la = LV.verts[LV.verts.length - 1]; if (la && la.x + la.n === x0 && la.row === N - k.h && la.z === k.z) la.n += n; else LV.verts.push({ x:x0, n:n, row:N - k.h, z:k.z }); }
@@ -1286,7 +1287,7 @@ var BUILD = {
   }
 };
 function buildLevel(id){
-  id = id || "1-1"; LV.theme = "jungle"; LV.films = 0; LV.pits = []; LV.rows = 14; LV.joints = []; LV.verts = []; LV.spins = []; LV.fingers = []; LV.zones = []; LV.hi = []; LV.fallen = []; LV.arch = []; LV.skullX = 0; LV.soil = null; LV.rumble = false; LV.curves = []; LV.foram = []; LV.stones = [];
+  id = id || "1-1"; LV.theme = "jungle"; LV.films = 0; LV.pits = []; LV.rows = 14; LV.joints = []; LV.verts = []; LV.spins = []; LV.fingers = []; LV.zones = []; LV.hi = []; LV.fallen = []; LV.arch = []; LV.skullX = 0; LV.soil = null; LV.rumble = false; LV.curves = []; LV.foram = []; LV.stones = []; LV.chase = []; LV.bugs = []; LV.spurs = []; LV.lows = []; LV.fem = null;
   if (id === "tut"){ buildTut(); return; }
   if (id === "vault"){ buildVault(); return; }
   if (id === "mm"){ buildMuscle(); return; }
@@ -1319,7 +1320,7 @@ function onDisc(){
 }
 function boing(e){ P.vy = -SPRING; P.ground = false; P.coy = 0; P.jbuf = 0; e.sq = 1; SFX.play("boing"); for (var i = 0; i < 6; i++) puff(P.x, P.y, "#9fe8f4"); }
 function landFloat(oldB, l, r, was){
-  for (var q = 0; q < LV.ents.length; q++){ var b = LV.ents[q]; if (b.kind !== "rib" || P.x < b.x || P.x > b.x + b.w || (b.under && P.roll > 0 && was !== b)) continue;
+  for (var q = 0; q < LV.ents.length; q++){ var b = LV.ents[q]; if (b.kind !== "rib" || (b.cut && P.x < b.cut) || P.x < b.x || P.x > b.x + b.w || (b.under && P.roll > 0 && was !== b)) continue;
     var sy = ribY(b, P.x); if (P.y >= sy - (was === b ? 6 : 0) && oldB <= sy + 6){ P.y = sy; P.vy = 0; P.ground = true; P.on = b; return true; } }
   for (var i = 0; i < LV.ents.length; i++){ var e = LV.ents[i];
     if ((e.kind !== "mover" && e.kind !== "slab") || e.gone > 0 || r < e.x || l > e.x + e.n * T || oldB > e.y + 3 || P.y < e.y) continue;
@@ -1631,6 +1632,7 @@ function drawFloat(e, cam){
   if (e.m){ drawMus(e, cam); return; } if (e.hub){ drawPelvWalk(e, cam); return; }
   var x = snap(e.x - cam), y = snap(e.y), w = e.n * T;
   if (e.kind === "mover" && dental()){ drawBrush(e, x, y, w); return; }
+  if (femur()){ drawFemPiece(e, x, y); return; }
   if (e.kind === "mover"){
     g.fillStyle = lin(g, 0, y, 0, y + 9, LV.theme !== "falls" && LV.theme !== "jungle" ? [[0, "#d8c8a4"], [.35, "#9a866a"], [1, "#4a3c30"]] : [[0, "#d09050"], [.4, "#9a6232"], [1, "#4e2e14"]]); g.fillRect(x, y, w, 8);
     g.fillStyle = "rgba(40,20,10,.5)"; for (var i = 1; i < e.n; i++) g.fillRect(x + i * T - .5, y, 1, 8);
@@ -1903,7 +1905,7 @@ function drawRib(e, cam){
 }
 // a level's skeleton climbs up out of the ground when the player comes near
 function drawRise(e, sx){
-  ell(g, sx, e.y - .5, 9, 2.6, { cave:"#54443a", spine:"#a8946c", peaks:"#6a4628", ribs:"#5a3a40", dental:"#d65873", pelvis:"#a78a80" }[LV.theme] || "#6a4628"); ell(g, sx - 3, e.y - 1.6, 4, 1.4, "rgba(255,230,190,.25)");
+  ell(g, sx, e.y - .5, 9, 2.6, { cave:"#54443a", spine:"#a8946c", peaks:"#6a4628", ribs:"#5a3a40", dental:"#d65873", pelvis:"#a78a80", femur:"#a78a80" }[LV.theme] || "#6a4628"); ell(g, sx - 3, e.y - 1.6, 4, 1.4, "rgba(255,230,190,.25)");
   if (e.up <= 0){ ell(g, sx + 3, e.y - 3, 2.6, 2.4, BONE); g.fillStyle = "#2a2018"; g.fillRect(sx + 1.6, e.y - 3.4, 1, 1.2); g.fillRect(sx + 3.8, e.y - 3.4, 1, 1.2); return; }
   var im = SPR.skel[0], h = im.height / RS; g.save(); g.beginPath(); g.rect(sx - 30, e.y - 60, 60, 60); g.clip(); drawSpr(im, sx + Math.sin(S.t * 40) * .5, e.y + .5 + h * (1 - e.up), e.dir < 0); g.restore();
 }
@@ -1960,8 +1962,8 @@ function buildLevelArt(){
   x.scale(RS, RS); x.lineCap = "round"; x.lineJoin = "round";
   function P(px, py, w, h, col){ x.fillStyle = col; x.fillRect(px, py, w, h); }
   var teeth = LV.theme === "dental", cave = LV.theme === "cave", falls = LV.theme === "falls";
-  var peaks = LV.theme === "peaks", ribs = LV.theme === "ribs", pelv = pelvis(), big = LV.theme === "spine" || peaks || ribs || pelv;
-  if (teeth) dentArt(x); if (pelv) pelvArt(x);
+  var peaks = LV.theme === "peaks", ribs = LV.theme === "ribs", pelv = pelvis() || femur(), big = LV.theme === "spine" || peaks || ribs || pelv;
+  if (teeth) dentArt(x); if (pelvis()) pelvArt(x); if (femur()) femurArt(x);
   var depthCol = peaks ? [["#8a5a32", "#744826"], ["#64401f", "#54351d"], ["#4a2d1a", "#3e2616"], ["#322012", "#26180e"]] : ribs ? [["#8a5a58", "#6e4448"], ["#5e3a42", "#4a2d38"], ["#42283a", "#35202f"], ["#2c1a28", "#22141f"]] : cave ? [["#7c6656", "#64503f"], ["#5a4638", "#4a382d"], ["#3f3027", "#33261f"], ["#2b201b", "#211815"]] : falls ? [["#7f857a", "#666d64"], ["#5e665f", "#4d5651"], ["#454e4b", "#38423f"], ["#323b3a", "#273030"]] : [["#9a6238", "#7a4a2a"], ["#7a4a2a", "#623a20"], ["#623a20", "#4e2e18"], ["#4e2e18", "#3e2412"]];
   function ground(tx, ty){ return tileAt(tx, ty) === 1; }
   if (peaks){ drawFingers(x); var line = []; for (var q0 = 0; q0 < LV.cols * T / 2; q0++){ var wx0 = q0 * 2, tc0 = Math.floor(wx0 / T), y0 = LV.rows; while (y0 > 0 && LV.g[(y0 - 1) * LV.cols + tc0] === 1) y0--; line.push(y0 < LV.rows ? y0 * T : null); }
@@ -2064,7 +2066,7 @@ function buildLevelArt(){
   [hx - 2, hx + 46].forEach(function(sx2){ ell(x, sx2 + 3, hy - 5, 4.5, 4.5, "#e8dcc0"); P(sx2, hy - 3, 6, 3, "#d0c4a4"); ell(x, sx2 + 1.6, hy - 5.5, 1.1, 1.3, "#2a2018"); ell(x, sx2 + 4.4, hy - 5.5, 1.1, 1.3, "#2a2018"); });
   // bridge posts either side of the gap
   if (LV.bx0) [(LV.bx0 - 1) * T + 10, (LV.bx0 + LV.bn) * T].forEach(function(bx){ x.fillStyle = lin(x, bx, 0, bx + 4, 0, [[0, "#b07840"], [1, "#5a3418"]]); x.fillRect(bx, 9 * T + 4, 4, 28); ell(x, bx + 2, 9 * T + 4, 2.4, 1.2, "#d8a868"); });
-  LVC = c;
+  LVC = c; if (LV.chase.length) cutSecs();
 }
 // the tutorial's fixed scenery, baked into the level canvas: the vault's door in the cliff,
 // the fallen tree (end-on, its trunk running back into the jungle), the page's pedestal,
@@ -2400,7 +2402,7 @@ var S = { mode:"title", t:0, fade:1, fadeTo:1, fadeRes:null, cam:0, tokens:0, pa
   bridgeN:0, bridgeT:-1, portal:0, unlocked:load("markers", {}), reached:load("reached", {}), secret:false, unlockedSecret:load("secret", false), level:"1-1", named:0, first:0, after:"1-1", parts:[], waiters:[], dlg:null, hintT:"", bannerT:0, koT:0, exitT:0,
   doorK:0, doorT:-1, jas:null, bark:null, tut:null, bones:[], arrows:[], tips:{}, camY:0, rocks:[], rolls:[], rum:0, rumN:0, rumT:6 };
 var P = {};
-function camYFor(){ var h = (LV.rows || 14) * T; return h > H ? clamp(P.y - H * .6, 0, h - H) : 0; }          // levels taller than the screen scroll up and down too
+function camYFor(){ var h = (LV.rows || 14) * T; return h > H ? clamp(P.y - H * (femur() ? .47 : .6), 0, h - H) : 0; }          // levels taller than the screen scroll up and down too
 function resetPlayer(at){
   P = { x:at.x, y:at.y, vx:0, vy:0, w:10, face:1, ground:false, climb:false, roll:0, rollCD:0, rollJump:false, coy:0, jbuf:0, rbuf:0,
     inv:0, grabCD:0, anim:0, ko:false, prevBottom:at.y }; S.camY = camYFor();
@@ -2455,7 +2457,7 @@ function update(dt){
   for (var j = S.parts.length - 1; j >= 0; j--){ var p = S.parts[j]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g || 0) * dt; if (p.life <= 0) S.parts.splice(j, 1); }
   if (S.bannerT > 0){ S.bannerT -= dt; if (S.bannerT <= 0) $("banner").classList.remove("on"); }
   if (P.x !== undefined){
-    var target = clamp(P.x - W / 2 + P.face * 28, 0, LV.cols * T - W);
+    var target = clamp(P.x - W / 2 + (S.run && LV.chase.length ? 52 : P.face * 28), 0, LV.cols * T - W);
     S.cam += (target - S.cam) * Math.min(1, dt * 5); S.camY += (camYFor() - S.camY) * Math.min(1, dt * 6);
   }
   if (S.fade !== S.fadeTo){ S.fade = approach(S.fade, S.fadeTo, dt * (S.fadeSp || 3.2)); if (S.fade === S.fadeTo && S.fadeRes){ var r = S.fadeRes; S.fadeRes = null; r(); } }
@@ -2476,7 +2478,7 @@ function step(dt){
   P.rbuf = pressed("roll") ? .1 : Math.max(0, P.rbuf - dt);
   var upTap = pressed("up");
   P.prevBottom = P.y; if (P.slow > 0) P.slow -= dt; if (S.quake > 0) S.quake -= dt;
-  floats(dt); if (LV.rumble) rumbleStep(dt); if (LV.stones.length) stoneStep(dt);
+  floats(dt); if (LV.rumble) rumbleStep(dt); if (LV.stones.length) stoneStep(dt); if (LV.chase.length) chaseStep(dt);
 
   if (P.climb){ climbStep(dt, dir, U, D); afterMove(dt); return; }
 
@@ -2717,7 +2719,8 @@ function pitfall(){
 }
 function respawn(){
   if (S.hearts <= 0) S.hearts = 3;
-  var at = S.cp || LV.start; resetPlayer(at); P.inv = 1.2; S.arrows = []; S.rocks = []; S.rolls = []; S.rum = 0; S.rumT = 6;
+  var at = S.cp || LV.start; resetPlayer(at); P.inv = 1.2; S.arrows = []; S.rocks = []; S.rolls = []; S.falls = []; S.rum = 0; S.rumT = 6;
+  if (LV.chase.length) chaseReset();
   S.cam = clamp(P.x - W / 2, 0, LV.cols * T - W); S.mode = "play"; if (S.boss) bossRound(); hud(); fade(0);
 }
 function nearPlinth(){
@@ -2782,6 +2785,7 @@ function render(){
   else if (LV.theme === "peaks"){ var up = LV.rows * T - H - S.camY; g.drawImage(BG.pSky, 0, 0, W, H); tileBg(BG.pFar, .1, snap(up * .07)); tileBg(BG.pMid, .3, snap(up * .2)); g.fillStyle = "#4e8a5a"; g.fillRect(0, H - 6 + up * .2, W, H); tileBg(BG.pNear, .55, snap(up * .34)); var cw = BG.pMist.ww, co = -((S.cam * .42 + S.t * 5) % cw); g.globalAlpha = clamp((up - 40) / 120, 0, .85); if (up > 40) for (; co < W; co += cw) g.drawImage(BG.pMist, snap(co), snap(H - 62 + (230 - up) * .3), cw, 80); g.globalAlpha = 1; }
   else if (dental()) drawDentBack();
   else if (pelvis()) drawPelvBack();
+  else if (femur()) drawFemBack();
   else if (LV.theme === "ribs"){ tileBg(BG.rFar, .15); drawHeart(); tileBg(BG.rMid, .4); drawShafts(); tileBg(BG.rNear, .7); }
   else { g.drawImage(BG.sky, 0, 0, W, H); tileBg(BG.far, .15); tileBg(BG.mid, .4); drawShafts(); tileBg(BG.near, .7); }
   var camY = snap(S.camY), shx = S.rum > 0 && LV.rumble && S.mode === "play" ? snap(Math.sin(S.t * 55) * 1.3 * Math.min(1, S.rum)) : 0, shy = shx ? snap(Math.sin(S.t * 47) * .9) : 0;
@@ -2791,8 +2795,8 @@ function render(){
   if (S.boss && S.boss.z > 1){ var bz = S.boss.z; g.setTransform(RS * bz, 0, 0, RS * bz, (shx - S.boss.L * bz) * RS, (shy - (H * bz - H)) * RS); }
   else g.setTransform(RS, 0, 0, RS, shx * RS, (shy - camY) * RS);                                       // from here the level itself
   if (S.jas && S.jas.behind > 0) drawJasper(cam);   // on the hidden path behind the tree line
-  if (LV.theme === "muscle") drawMusFront(cam); if (pelvis()) drawPelvFront(cam);
-  g.drawImage(LVC, cam * RS, camY * RS, W * RS, H * RS, 0, camY, W, H);
+  if (LV.theme === "muscle") drawMusFront(cam); if (pelvis()) drawPelvFront(cam); if (femur()) drawFemFront(cam);
+  g.drawImage(LVC, cam * RS, camY * RS, W * RS, H * RS, 0, camY, W, H); if (LV.chase.length) drawSecs(cam);
   if (LV.id === "tut") drawDoor(cam);
   if (inVault){
     drawVaultDoor(cam);
@@ -2860,7 +2864,7 @@ function render(){
     }
     if (e.dead && e.y > LV.rows * T + 40) e.dead = false;
   });
-  drawBossBack(); if (S.rolls.length) drawStones(cam);
+  drawBossBack(); if (S.rolls.length) drawStones(cam); if (LV.chase.length) drawChase(cam);
   S.arrows.forEach(function(a){ drawSpr(SPR.arrow, a.x - cam, a.y + 2.5, a.vx < 0); });
   // player
   if (P.x !== undefined && S.mode !== "end" && !(P.inv > 0 && Math.floor(S.t * 16) % 2 && S.mode === "play")){
@@ -2879,7 +2883,7 @@ function render(){
   if (S.rocks.length) drawRocks(cam);
   drawBossFront();
   g.setTransform(RS, 0, 0, RS, 0, 0);
-  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (dental()){ drawDentFront(cam); tileBg(BG.dTop, 1.15, 0); } else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle" && !pelvis()){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
+  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (dental()){ drawDentFront(cam); tileBg(BG.dTop, 1.15, 0); } else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle" && !pelvis() && !femur()){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
   if (S.chart) drawDentChart();
   if (S.portal > 0){ // the rift the radiographer falls through
     var pr = S.portal, px0 = LV.start.x - cam;
@@ -3769,7 +3773,7 @@ function endTutorial(){
 }
 function loadLevel(id){ S.chart = null;
   buildLevel(id); buildLevelArt();
-  S.doorK = 0; S.doorT = -1; S.bridgeN = 0; S.bridgeT = -1; S.cp = null; S.parts = []; S.bones = []; S.arrows = []; S.pages = {}; S.rocks = []; S.rolls = []; S.rum = 0; S.rumT = 6;
+  S.doorK = 0; S.doorT = -1; S.bridgeN = 0; S.bridgeT = -1; S.cp = null; S.parts = []; S.bones = []; S.arrows = []; S.pages = {}; S.rocks = []; S.rolls = []; S.falls = []; S.rum = 0; S.rumT = 6;
   resetPlayer(LV.start); S.cam = 0; hud();
 }
 
@@ -4150,7 +4154,38 @@ var FOSSIL = {
     ["The ischial tuberosities are the sit bones. They carry your weight when you sit.", "The hamstring muscles start here."]],
   pv_sacrum:["3D CT", "3D CT: pelvis, seen from the front and slightly above.", "The keystone of the whole basin! Which bone is glowing?", ["Sacrum", "Coccyx", "L5", "Ilium"],
     { Coccyx:"the small tail hanging below it", L5:"the vertebra that sits on top, not shown here", Ilium:"the wing on each side" }, "It’s wedged between the two wings.",
-    ["The sacrum is five vertebrae fused into one.", "It passes the weight of the upper body out to the two hip bones."]]
+    ["The sacrum is five vertebrae fused into one.", "It passes the weight of the upper body out to the two hip bones."]],
+  // 1-9 the giant's femur
+  fm_head:["X-ray", "X-ray: right hip, AP view. The midline is on the right.", "Which part of the femur is glowing?", ["Femoral head", "Femoral neck", "Greater trochanter", "Lateral condyle"],
+    { "Femoral neck":"the narrow part just below the glowing ball", "Greater trochanter":"the big bump at the top left", "Lateral condyle":"at the other end of the bone, at the knee" }, "It’s round, and it sits in a socket.",
+    ["The femoral head is the ball of the hip joint.", "It fits into the acetabulum of the pelvis."]],
+  fm_neck:["3D CT", "3D CT: top of the right femur, seen from the front.", "The ball is joined to the rest of the bone here. Which part is glowing?", ["Femoral neck", "Femoral shaft", "Lesser trochanter", "Femoral head"],
+    { "Femoral shaft":"the long, straight part below", "Lesser trochanter":"the small bump on the inner side, lower down", "Femoral head":"the ball above it, on the right" }, "Heads usually sit on one of these.",
+    ["The femoral neck sets the head at an angle of about 125 degrees to the shaft in adults.", "It’s a common place for a fracture in older people."]],
+  fm_greater:["3D CT", "3D CT: top of the right femur, seen from behind.", "You just climbed over a giant one! Which part is glowing?", ["Greater trochanter", "Lesser trochanter", "Femoral head", "Medial epicondyle"],
+    { "Lesser trochanter":"the smaller bump, lower down on the left", "Femoral head":"the ball at the top left", "Medial epicondyle":"at the other end of the bone, by the knee" }, "It’s the bigger of a pair of bumps.",
+    ["The greater trochanter is on the outer side of the femur. You can feel it at the side of your hip.", "Several muscles that move the hip attach here, including gluteus medius."]],
+  fm_lesser:["X-ray", "X-ray: top of the right femur, AP view. The midline is on the right.", "A smaller bump this time. Which part is glowing?", ["Lesser trochanter", "Greater trochanter", "Femoral neck", "Medial condyle"],
+    { "Greater trochanter":"the big bump at the top left", "Femoral neck":"above it, leading up to the head", "Medial condyle":"at the knee end of the bone" }, "You’ve met its big brother.",
+    ["The lesser trochanter is on the inner, back side of the femur.", "It shows more on an X-ray when the leg is turned outwards, and less when it’s turned in."]],
+  fm_shaft:["3D CT", "3D CT: the whole right femur, seen from the front.", "This is what you’re running along! Which part is glowing?", ["Shaft", "Neck", "Head", "Condyles"],
+    { Neck:"the short, narrow part just below the ball", Head:"the ball at the very top", Condyles:"the two rounded ends at the knee" }, "It’s the long middle part.",
+    ["The shaft of a long bone is also called the diaphysis.", "The femoral shaft bows gently forwards, which helps it carry load."]],
+  fm_linea:["3D CT", "3D CT: shaft of the right femur, seen from behind.", "A long, rough ridge runs down the back of the shaft. What’s it called?", ["Linea aspera", "Iliac crest", "Intertrochanteric crest", "Tibial tuberosity"],
+    { "Iliac crest":"the top edge of the pelvis", "Intertrochanteric crest":"higher up, joining the two trochanters", "Tibial tuberosity":"on the front of the tibia, below the knee" }, "It’s Latin for rough line.",
+    ["The linea aspera is where many of the thigh muscles attach.", "It also thickens the back of the shaft and makes it stronger."]],
+  fm_notch:["3D CT", "3D CT: lower end of the right femur, seen from behind.", "What’s the deep gap between the two rounded ends called?", ["Intercondylar fossa", "Acetabulum", "Olecranon fossa", "Obturator foramen"],
+    { Acetabulum:"the hip socket, in the pelvis", "Olecranon fossa":"at the back of the elbow, on the humerus", "Obturator foramen":"the big opening in the hip bone" }, "Its name means between the condyles.",
+    ["It’s also called the intercondylar notch.", "The cruciate ligaments of the knee attach to its walls."]],
+  fm_medial:["X-ray", "X-ray: right knee, AP view. The fibula is on the left, so the outer side is on the left.", "Which part of the femur is glowing?", ["Medial condyle", "Lateral condyle", "Greater trochanter", "Femoral neck"],
+    { "Lateral condyle":"on the other side, above the fibula", "Greater trochanter":"up at the hip", "Femoral neck":"up at the hip, below the head" }, "Medial means nearer the midline. The fibula is on the outer side.",
+    ["The medial condyle is on the inner side of the knee and rests on the tibia.", "Finding the fibula is a quick way to tell the outer side from the inner side."]],
+  fm_medepi:["3D CT", "3D CT: lower end of the right femur, seen from the front. The inner side is on the right.", "Which bump on the inner side of the knee end is glowing?", ["Medial epicondyle", "Lateral epicondyle", "Lesser trochanter", "Medial malleolus"],
+    { "Lateral epicondyle":"on the outer side, on the left here", "Lesser trochanter":"at the hip end of the femur", "Medial malleolus":"at the ankle, on the tibia" }, "Epi means upon. It sits on the side of a condyle.",
+    ["The medial epicondyle is the bump you can feel on the inner side of your knee.", "The medial collateral ligament attaches here."]],
+  fm_lateral:["CT", "CT: right knee, one axial slice. The front is at the top, and the patient’s right is on the left.", "You made it across! Which part of the femur is glowing on this slice?", ["Lateral condyle", "Medial condyle", "Patella", "Tibia"],
+    { "Medial condyle":"the other rounded part, on the right of the image", Patella:"the separate bone at the front, at the very top", Tibia:"lower down, not on this slice" }, "It’s a right knee, and the patient’s right is on the left. Which side is the outer side?",
+    ["The lateral condyle is on the outer side of the knee.", "Its front edge usually sticks further forward, which helps to keep the patella in its groove."]]
 };
 for (var fz in FOSSIL){ var fd = FOSSIL[fz];
   PUZZLES["ff_" + fz] = { kick:fd[0].toUpperCase() + " CHALLENGE", film:"ff_" + fz, highlight:fz, caption:fd[1], prompt:fd[2], options:fd[3], answer:fd[3][0], where:fd[4], hint:fd[5], explain:fd[6], go:"Crumble the skeleton" };
@@ -4248,7 +4283,7 @@ function drawFoe(cx, kind){
 }
 var QZ = null, BAG = [];
 function nextQuestion(){
-  var bank = dental() ? DBANK : pelvis() ? PBANK : QBANK; if (!BAG.length || BAG.of !== bank){ BAG = shuffle(bank); BAG.of = bank; }
+  var bank = dental() ? DBANK : pelvis() ? PBANK : femur() ? FBANK : QBANK; if (!BAG.length || BAG.of !== bank){ BAG = shuffle(bank); BAG.of = bank; }
   return BAG.pop();
 }
 // ctx.kind: "bridge" (retry until right) or "foe" (one answer: right defeats it, wrong costs a heart)
@@ -4352,6 +4387,7 @@ var MARKERS = [
   { id:"rumble", title:"Rib-Roaring Success", sub:"Cleared Fossil Falls: Ribcage Rumble", img:"mRibs" },
   { id:"tooth", title:"Nothing but the Tooth", sub:"Cleared Fossil Falls: Open Wide", img:"mTooth" },
   { id:"hip", title:"Hip, Hip, Hooray!", sub:"Cleared Fossil Falls: Pelvic Peril", img:"mHip" },
+  { id:"femur", title:"Femur the Merrier", sub:"Cleared Fossil Falls: Femur Falls", img:"mFem" },
   { id:"marrow", title:"A Marrow Victory", sub:"Beat Katrina Stone and the Marrow Master", img:"mMarrow" },
   { id:"muscle", title:"Muscle Memory", sub:"Finished the Muscle Mayhem tutorial: What’s in a Name?", img:"mMuscle" },
   { id:"picture", title:"Picture Perfect", sub:"Named all ten images in a level first time", img:"mFilm" }
@@ -4737,7 +4773,7 @@ function showTitle(){
 // levels already reached can be started straight from the title screen
 function levelPicker(){
   $("tLv").innerHTML = ""; Object.keys(LEVELS).forEach(function(id, i){
-    if (LEVELS[id].boss && !S.unlocked.marrow) return;
+    if (LEVELS[id].boss && !S.unlocked.marrow && !S.reached[id]) return;
     var b = document.createElement("button"), prev = LEVELS[Object.keys(LEVELS)[i - 1]], open = !i || !!S.reached[id] || !!S.unlocked[prev.mark]; b.textContent = id; b.disabled = !open; b.title = open ? LEVELS[id].name + ": " + LEVELS[id].about : "Clear the level before it first";
     b.setAttribute("aria-label", "Level " + id + ", " + b.title); b.onclick = function(){ startGame(id); }; $("tLv").appendChild(b); });
   if (S.unlocked.marrow || S.reached.w2){ var w = document.createElement("button"); w.textContent = "World 2"; w.title = "Muscle Mayhem: What’s in a Name?"; w.setAttribute("aria-label", w.title); w.onclick = function(){ startGame("w2"); }; $("tLv").appendChild(w); }
@@ -4797,6 +4833,7 @@ $("bMenu").onclick = function(){ if (S.mode === "quiz" || S.dlg || CINE || VIDC)
 /*__MUSCLE_JS__*/
 /*__DENTAL_JS__*/
 /*__PELVIS_JS__*/
+/*__FEMUR_JS__*/
 
 /* ======================================================================
    INPUT
@@ -4875,6 +4912,8 @@ document.addEventListener("touchstart", function once(){ if (!TOUCH){ TOUCH = tr
    ====================================================================== */
 // every medical image in the game: what, who, link, link text, licence, licence link. All allow commercial use.
 var IMAGE_CREDITS = [
+  ["X-ray: femoral head, lesser trochanter and medial condyle (1-9)", "Adapted from: Häggström M. X-ray of a normal hip, and X-ray of a normal knee by anteroposterior projection. Cropped, resized, outlined by eye.", "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg", "Wikimedia Commons (knee; the hip is credited below)", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  ["CT and 3D CT: the other seven femur images, and the giant femur in 1-9", "Adapted from: Aldieri A, et al. (2023). HFValid collection, subject Pat001. University of Bologna, AMS Acta. One axial slice, windowed and cropped; 3D views made from the dataset’s femur mask, smoothed between slices, outlined by eye; the bridge and the far bone in the background are the same femur, recoloured, with the shaft drawn out.", "https://doi.org/10.6092/unibo/amsacta/7277", "doi:10.6092/unibo/amsacta/7277", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   ["X-ray: iliac crest (1-8)", "Adapted from: Staff at the Department of Radiology, UC San Diego Health. X-ray of the pelvis of an 18 year old male - case 1 - anteroposterior. Cropped, contrast adjusted, outlined by eye.", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_1_-_anteroposterior.jpg", "Wikimedia Commons", "Public domain", "https://creativecommons.org/publicdomain/mark/1.0/"],
   ["X-ray: ischium and obturator foramen (1-8)", "Adapted from: Häggström M. X-ray of a normal hip. Cropped, resized, outlined by eye.", "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_hip.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["CT and 3D CT: the other seven pelvis images, and the giant pelvis in the 1-8 background", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0971. Zenodo. Two axial slices, windowed and cropped; 3D views made from the dataset’s hip bone and sacrum masks; the background views recoloured. Ilium, pubis and sacrum outlined from the masks (the sacrum’s lower end by eye), the rest by eye.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
@@ -4926,14 +4965,19 @@ var IMAGE_CREDITS = [
 ];
 function footer(){
   $("foot").innerHTML = "<details><summary>Educational use only; not for clinical decisions. Credits ▸</summary><p>The Lost Atlas, a Rad-Lad game. " +
-    "All characters, levels and art are original. Music made with ElevenLabs. Character designs and portraits are from Rad-Lad's concept art for Dr Dissection and the radiographer. " +
+    "The characters, story and levels are Rad-Lad's own, with character designs and portraits from Rad-Lad's concept art. " +
+    "</p><p><b>Made with</b></p><ul>" +
+    "<li><b>Music and character voices:</b> generated with <a href=\"https://elevenlabs.io\" target=\"_blank\" rel=\"noopener\">ElevenLabs</a>.</li>" +
+    "<li><b>3D character models in the films, and the sprites made from them:</b> generated with <a href=\"https://www.tripo3d.ai\" target=\"_blank\" rel=\"noopener\">Tripo</a> from Rad-Lad's character designs, then adapted.</li>" +
+    "<li><b>Character movement in the films and sprites:</b> some clips adapted from <a href=\"https://www.mixamo.com\" target=\"_blank\" rel=\"noopener\">Adobe Mixamo</a>.</li>" +
+    "<li><b>Font:</b> <a href=\"https://github.com/eifetx/Pixelify-Sans\" target=\"_blank\" rel=\"noopener\">Pixelify Sans</a>, copyright 2021 The Pixelify Sans Project Authors. Licence: <a href=\"https://openfontlicense.org\" target=\"_blank\" rel=\"noopener\">SIL Open Font License 1.1</a>.</li></ul><p>" +
     "</p><p><b>Medical images</b> (each one resized or cropped, with the outlines, labels and markers added by Rad-Lad)</p><ul>" +
     IMAGE_CREDITS.map(function(c){ return "<li><b>" + c[0] + ":</b> " + c[1] + " <a href=\"" + c[2] + "\" target=\"_blank\" rel=\"noopener\">" + c[3] + "</a>. Licence: <a href=\"" + c[5] + "\" target=\"_blank\" rel=\"noopener\">" + c[4] + "</a>.</li>"; }).join("") + "</ul>" +
     "<p><b>3D muscle models (World 2)</b>: rendered by Rad-Lad, with colours and labels added and some parts hidden or moved apart, from <a href=\"https://github.com/Z-Anatomy/Models-of-human-anatomy\" target=\"_blank\" rel=\"noopener\">Z-Anatomy, the libre 3D atlas of anatomy</a> (CC BY-SA 4.0), which is based on <a href=\"https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html\" target=\"_blank\" rel=\"noopener\">BodyParts3D, The Database Center for Life Science</a> (CC BY-SA 2.1 Japan). These model pictures (assets/muscles/turn_*.webp) are shared under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</p></details>";
 }
 (async function boot(){
   try { await Promise.race([document.fonts.load("700 20px 'Pixelify Sans'"), new Promise(function(r){ setTimeout(r, 1500); })]); } catch (e){}
-  await buildSprites(); buildBackdrop(); buildThemes(); buildGiant(); buildDental(); buildPelvis(); buildAtmos(); buildCineArt(); buildLevel(); buildLevelArt();
+  await buildSprites(); buildBackdrop(); buildThemes(); buildGiant(); buildDental(); buildPelvis(); buildFemur(); buildAtmos(); buildCineArt(); buildLevel(); buildLevelArt();
   MARKERS.forEach(function(m){ MARKIMG[m.id] = spriteURL(SPR[m.img], 4); });
   $("hTokImg").src = SPR.token.toDataURL();
   $("hLogo").src = ASSETS.logo_mark || ""; $("achLogo").src = ASSETS.logo_mark || "";

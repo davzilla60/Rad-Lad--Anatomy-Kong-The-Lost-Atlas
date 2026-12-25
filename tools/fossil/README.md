@@ -13,3 +13,5 @@ For 1-4 to 1-6: `cut3.py` and `cut4.py` cut the slices and trace the outlines, `
 For 1-7: `dent.py` crops the OPGs, cuts the cone beam CT slices and holds the hand-placed outlines (run with `w` to write the images and `films.json`). It expects the originals in `imaging/` and the scan and its labels as `ct.npy` and `lb.npy`.
 
 For 1-8: `pelvis3d.py` turns the CT masks (TotalSegmentator case s0971, saved as `v_s0971.npz`) into shaded 3D views, `pelvis.py` crops the X-rays, cuts the slices and holds the outlines, and `pelvis_back.py` makes the grey relief pictures (`assets/sprites/pvb_*.png`) that the game colours in for the background.
+
+For 1-9: `femur3d.py` turns the femur mask of HFValid subject Pat001 (`vol.npy`, `seg.npy`) into a smooth shaded surface, `femur_views.py` renders the front and back views and the slices, and `femur.py` crops the X-rays, holds the outlines and makes the bridge pictures `assets/sprites/fmb_*.png` (run `femur.py w` to write).
