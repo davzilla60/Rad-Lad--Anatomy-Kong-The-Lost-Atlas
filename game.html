@@ -1077,7 +1077,7 @@ async function buildSprites(){
   SPR.crab = [crabSpr(0), crabSpr(1)]; SPR.bat = [batSpr(0), batSpr(1)]; SPR.spiky = [spikySpr(0), spikySpr(1)];
   SPR.marksman = [marksmanSpr(0), marksmanSpr(1)]; SPR.bonebat = [boneBatSpr(0), boneBatSpr(1), boneBatSpr(2)]; SPR.ribguard = [ribGuardSpr(0), ribGuardSpr(1)]; SPR.arrow = arrowSpr();
   SPR.token = tokenSpr(); SPR.page = pageSpr(); SPR.lbOff = lightboxSpr(false); SPR.lbOn = lightboxSpr(true); SPR.plinth = plinthSpr(); SPR.plank = plankSpr();
-  SPR.mMuscle = markMuscle(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs(); SPR.mTooth = markTooth();
+  SPR.mMuscle = markMuscle(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs(); SPR.mTooth = markTooth(); SPR.mHip = markHip(); SPR.pvb = [await loadImg(ASSETS.pvb_in), await loadImg(ASSETS.pvb_out), await loadImg(ASSETS.pvb_sac)];
   SPR.skel = [0, 1, 2, 3].map(function(f){ return skelSpr(f); });
   SPR.skelX = [0, 1, 2, 3].map(function(f){ return skelSpr(f, true); });
   SPR.mMarrow = markMarrow(); SPR.bk = {}; SPR.bm = {}; for (var bn in ASSETS) if (/^b[km]_(?!port)/.test(bn)) SPR[bn.slice(0, 2)][bn.slice(3)] = await loadImg(ASSETS[bn]);
@@ -1106,14 +1106,15 @@ var LEVELS = {
   "1-4":{ name:"Disc Jockey", about:"Along the giant's spine", theme:"spine", mark:"disc", next:"1-5" },
   "1-5":{ name:"Phalanx Peaks", about:"Up the giant's fingers", theme:"peaks", rows:30, mark:"hand", next:"1-6" },
   "1-6":{ name:"Ribcage Rumble", about:"Inside the giant's chest", theme:"ribs", mark:"rumble", next:"1-7" },
-  "1-7":{ name:"Open Wide", about:"Inside the giant's mouth: teeth by number", theme:"dental", mark:"tooth", next:null },
-  "1-10":{ name:"Heart of the Island", about:"Boss: Katrina, then the Marrow Master", theme:"boss", mark:"marrow", next:null, boss:true }      // 1-8 and 1-9 are still to come: only the editor menu opens it for now
+  "1-7":{ name:"Open Wide", about:"Inside the giant's mouth: teeth by number", theme:"dental", mark:"tooth", next:"1-8" },
+  "1-8":{ name:"Pelvic Peril", about:"Across the giant's pelvis", theme:"pelvis", rows:24, mark:"hip", next:null },
+  "1-10":{ name:"Heart of the Island", about:"Boss: Katrina, then the Marrow Master", theme:"boss", mark:"marrow", next:null, boss:true }      // 1-9 is still to come: only the editor menu opens it for now
 };
 function lvSet(x, y, v){ if (x >= 0 && x < LV.cols && y >= 0 && y < LV.rows) LV.g[y * LV.cols + x] = v; }
 function lvEnt(kind, tx, ty, o){ var e = { kind:kind, x:tx * T + 8, y:ty * T + 16, alive:true, home:tx * T + 8, dir:-1, t:Math.random() * 6 }; for (var k in o || {}) e[k] = o[k]; LV.ents.push(e); return e; }
 // the kit keeps a cursor, k.c (column). run() lays ground h tiles deep, gap() leaves a pit, skel() is a stretch of ground with a skeleton on it.
 function kit(rows){
-  var N = LV.rows = rows || 14; LV.cols = 400; LV.g = new Uint8Array(LV.cols * LV.rows); LV.ents = []; LV.pits = []; LV.teeth = []; LV.taught = LV.ended = false; LV.bx0 = 0; LV.bn = 0;
+  var N = LV.rows = rows || 14; LV.cols = 520; LV.g = new Uint8Array(LV.cols * LV.rows); LV.ents = []; LV.pits = []; LV.teeth = []; LV.taught = LV.ended = false; LV.bx0 = 0; LV.bn = 0;
   var k = { c:0, h:3, tile:1, thick:99, z:"lum" };                            // tile 8: giant bone. thick: how many tiles deep the ground is
   k.run = function(n, h){ var x0 = k.c; if (h) k.h = h; for (var x = x0; x < x0 + n; x++) for (var y = N - k.h; y < Math.min(N, N - k.h + k.thick); y++) lvSet(x, y, k.tile);
     if (LV.theme === "spine" && k.tile === 8){ var la = LV.verts[LV.verts.length - 1]; if (la && la.x + la.n === x0 && la.row === N - k.h && la.z === k.z) la.n += n; else LV.verts.push({ x:x0, n:n, row:N - k.h, z:k.z }); }
@@ -1285,7 +1286,7 @@ var BUILD = {
   }
 };
 function buildLevel(id){
-  id = id || "1-1"; LV.theme = "jungle"; LV.films = 0; LV.pits = []; LV.rows = 14; LV.joints = []; LV.verts = []; LV.spins = []; LV.fingers = []; LV.zones = []; LV.hi = []; LV.fallen = []; LV.arch = []; LV.skullX = 0; LV.soil = null; LV.rumble = false;
+  id = id || "1-1"; LV.theme = "jungle"; LV.films = 0; LV.pits = []; LV.rows = 14; LV.joints = []; LV.verts = []; LV.spins = []; LV.fingers = []; LV.zones = []; LV.hi = []; LV.fallen = []; LV.arch = []; LV.skullX = 0; LV.soil = null; LV.rumble = false; LV.curves = []; LV.foram = []; LV.stones = [];
   if (id === "tut"){ buildTut(); return; }
   if (id === "vault"){ buildVault(); return; }
   if (id === "mm"){ buildMuscle(); return; }
@@ -1297,6 +1298,8 @@ function buildLevel(id){
 function floats(dt){
   LV.ents.forEach(function(e){
     if (e.kind === "mover" && e.m){ musMove(e, dt);
+    } else if (e.kind === "hub"){ hubStep(e, dt);
+    } else if (e.hub){ hubCarry(e);
     } else if (e.kind === "mover"){
       var ox = e.x, oy = e.y, u; e.t += dt; u = (1 - Math.cos(e.t / e.per * 6.283)) / 2; e.x = e.bx + e.mx * u; e.y = e.by + e.my * u;
       if (P.on === e && P.ground){ P.x += e.x - ox; P.y = e.y; }
@@ -1308,7 +1311,7 @@ function floats(dt){
   });
 }
 // a rib bridge's top edge at world x
-function ribY(e, x){ return e.y - Math.sin(clamp((x - e.x) / e.w, 0, 1) * Math.PI) * e.hgt; }
+function ribY(e, x){ return e.pts ? curveY(e, x) : e.y - Math.sin(clamp((x - e.x) / e.w, 0, 1) * Math.PI) * e.hgt; }
 function onDisc(){
   var ty = Math.floor((P.y + 2) / T), a = tileAt(Math.floor((P.x - 4) / T), ty) === 9, b = tileAt(Math.floor((P.x + 4) / T), ty) === 9;
   if (!a && !b) return null;
@@ -1625,7 +1628,7 @@ function drawPools(cam){                                         // plunge pools
   });
 }
 function drawFloat(e, cam){
-  if (e.m){ drawMus(e, cam); return; }
+  if (e.m){ drawMus(e, cam); return; } if (e.hub){ drawPelvWalk(e, cam); return; }
   var x = snap(e.x - cam), y = snap(e.y), w = e.n * T;
   if (e.kind === "mover" && dental()){ drawBrush(e, x, y, w); return; }
   if (e.kind === "mover"){
@@ -1892,6 +1895,7 @@ function drawDisc(e, cam){
 }
 // a giant's rib to walk over
 function drawRib(e, cam){
+  if (e.pts || e.ball) return;                              // 1-8: painted with the ground, or drawn as a joint
   if (dental()){ drawWire(e, cam); return; }
   function path(o){ g.beginPath(); for (var i = -8; i <= e.w + 8; i += 4){ var wx = e.x + i, y = ribY(e, wx) + (i < 0 ? -i * .9 : i > e.w ? (i - e.w) * .9 : 0) + o; if (i === -8) g.moveTo(wx - cam, y); else g.lineTo(wx - cam, y); } g.stroke(); }
   g.lineCap = "round"; g.strokeStyle = "#3a2624"; g.lineWidth = 13.5; path(6.6); g.strokeStyle = "#a88e6a"; g.lineWidth = 11.5; path(6.6); g.strokeStyle = "#dcc79c"; g.lineWidth = 8; path(4.8); g.strokeStyle = "#fff6dc"; g.lineWidth = 2; path(1.4);
@@ -1899,7 +1903,7 @@ function drawRib(e, cam){
 }
 // a level's skeleton climbs up out of the ground when the player comes near
 function drawRise(e, sx){
-  ell(g, sx, e.y - .5, 9, 2.6, { cave:"#54443a", spine:"#a8946c", peaks:"#6a4628", ribs:"#5a3a40", dental:"#d65873" }[LV.theme] || "#6a4628"); ell(g, sx - 3, e.y - 1.6, 4, 1.4, "rgba(255,230,190,.25)");
+  ell(g, sx, e.y - .5, 9, 2.6, { cave:"#54443a", spine:"#a8946c", peaks:"#6a4628", ribs:"#5a3a40", dental:"#d65873", pelvis:"#a78a80" }[LV.theme] || "#6a4628"); ell(g, sx - 3, e.y - 1.6, 4, 1.4, "rgba(255,230,190,.25)");
   if (e.up <= 0){ ell(g, sx + 3, e.y - 3, 2.6, 2.4, BONE); g.fillStyle = "#2a2018"; g.fillRect(sx + 1.6, e.y - 3.4, 1, 1.2); g.fillRect(sx + 3.8, e.y - 3.4, 1, 1.2); return; }
   var im = SPR.skel[0], h = im.height / RS; g.save(); g.beginPath(); g.rect(sx - 30, e.y - 60, 60, 60); g.clip(); drawSpr(im, sx + Math.sin(S.t * 40) * .5, e.y + .5 + h * (1 - e.up), e.dir < 0); g.restore();
 }
@@ -1956,8 +1960,8 @@ function buildLevelArt(){
   x.scale(RS, RS); x.lineCap = "round"; x.lineJoin = "round";
   function P(px, py, w, h, col){ x.fillStyle = col; x.fillRect(px, py, w, h); }
   var teeth = LV.theme === "dental", cave = LV.theme === "cave", falls = LV.theme === "falls";
-  var peaks = LV.theme === "peaks", ribs = LV.theme === "ribs", big = LV.theme === "spine" || peaks || ribs;
-  if (teeth) dentArt(x);
+  var peaks = LV.theme === "peaks", ribs = LV.theme === "ribs", pelv = pelvis(), big = LV.theme === "spine" || peaks || ribs || pelv;
+  if (teeth) dentArt(x); if (pelv) pelvArt(x);
   var depthCol = peaks ? [["#8a5a32", "#744826"], ["#64401f", "#54351d"], ["#4a2d1a", "#3e2616"], ["#322012", "#26180e"]] : ribs ? [["#8a5a58", "#6e4448"], ["#5e3a42", "#4a2d38"], ["#42283a", "#35202f"], ["#2c1a28", "#22141f"]] : cave ? [["#7c6656", "#64503f"], ["#5a4638", "#4a382d"], ["#3f3027", "#33261f"], ["#2b201b", "#211815"]] : falls ? [["#7f857a", "#666d64"], ["#5e665f", "#4d5651"], ["#454e4b", "#38423f"], ["#323b3a", "#273030"]] : [["#9a6238", "#7a4a2a"], ["#7a4a2a", "#623a20"], ["#623a20", "#4e2e18"], ["#4e2e18", "#3e2412"]];
   function ground(tx, ty){ return tileAt(tx, ty) === 1; }
   if (peaks){ drawFingers(x); var line = []; for (var q0 = 0; q0 < LV.cols * T / 2; q0++){ var wx0 = q0 * 2, tc0 = Math.floor(wx0 / T), y0 = LV.rows; while (y0 > 0 && LV.g[(y0 - 1) * LV.cols + tc0] === 1) y0--; line.push(y0 < LV.rows ? y0 * T : null); }
@@ -1965,7 +1969,7 @@ function buildLevelArt(){
   if (LV.verts.length) drawSpine(x);          // the soil goes on last, so the bones come up out of it
   for (var ty = 0; ty < LV.rows; ty++) for (var tx = 0; tx < LV.cols; tx++){
     var v = LV.g[ty * LV.cols + tx], X = tx * T, Y = ty * T;
-    if (v === 1){ if (peaks || teeth || LV.soil) continue;
+    if (v === 1){ if (peaks || teeth || pelv || LV.soil) continue;
       var top = ty > 0 && !ground(tx, ty - 1), depth = 0;
       for (var d = ty - 1; d >= 0 && ground(tx, d); d--) depth++;
       var dc = depthCol[Math.min(3, depth)];
@@ -2394,7 +2398,7 @@ function buildCineArt(){
    ====================================================================== */
 var S = { mode:"title", t:0, fade:1, fadeTo:1, fadeRes:null, cam:0, tokens:0, pages:{}, hearts:3, kos:0, time:0, cp:null,
   bridgeN:0, bridgeT:-1, portal:0, unlocked:load("markers", {}), reached:load("reached", {}), secret:false, unlockedSecret:load("secret", false), level:"1-1", named:0, first:0, after:"1-1", parts:[], waiters:[], dlg:null, hintT:"", bannerT:0, koT:0, exitT:0,
-  doorK:0, doorT:-1, jas:null, bark:null, tut:null, bones:[], arrows:[], tips:{}, camY:0, rocks:[], rum:0, rumN:0, rumT:6 };
+  doorK:0, doorT:-1, jas:null, bark:null, tut:null, bones:[], arrows:[], tips:{}, camY:0, rocks:[], rolls:[], rum:0, rumN:0, rumT:6 };
 var P = {};
 function camYFor(){ var h = (LV.rows || 14) * T; return h > H ? clamp(P.y - H * .6, 0, h - H) : 0; }          // levels taller than the screen scroll up and down too
 function resetPlayer(at){
@@ -2472,7 +2476,7 @@ function step(dt){
   P.rbuf = pressed("roll") ? .1 : Math.max(0, P.rbuf - dt);
   var upTap = pressed("up");
   P.prevBottom = P.y; if (P.slow > 0) P.slow -= dt; if (S.quake > 0) S.quake -= dt;
-  floats(dt); if (LV.rumble) rumbleStep(dt);
+  floats(dt); if (LV.rumble) rumbleStep(dt); if (LV.stones.length) stoneStep(dt);
 
   if (P.climb){ climbStep(dt, dir, U, D); afterMove(dt); return; }
 
@@ -2615,14 +2619,14 @@ function afterMove(dt){
   LV.zones.forEach(function(z){ if (!z.on && P.x > z.x * T && S.mode === "play" && S.bannerT <= 0){ z.on = true; banner(z.t, z.s); S.bannerT = 2.8; } });
   LV.ents.forEach(function(e){
     if (!e.alive){ if (e.dead){ e.dvy += GRAV * dt; e.y += e.dvy * dt; e.x += e.dvx * dt; } return; }
-    if (e.kind === "mover" || e.kind === "slab" || e.kind === "disc" || e.kind === "rib") return;
+    if (e.kind === "mover" || e.kind === "slab" || e.kind === "disc" || e.kind === "rib" || e.kind === "hub" || e.kind === "lever") return;
     e.t += dt;
     if (e.kind === "mdisp" || e.kind === "mgate"){ musEnt(e, dt); return; }
     if (e.kind === "chomp"){ chompStep(e, dt); return; }
     if (e.kind === "crab" || e.kind === "spiky"){
       var sp = e.kind === "crab" ? 26 : 16;
       var ahead = Math.floor((e.x + e.dir * 8) / T), row = Math.floor(e.y / T);
-      if (solidAt(ahead, row - 1) || !(solidAt(ahead, row) || topAt(ahead, row)) || (dental() && dfoeEdge(e.x + e.dir * 8))) e.dir *= -1;
+      if (solidAt(ahead, row - 1) || !(solidAt(ahead, row) || topAt(ahead, row)) || dfoeEdge(e.x + e.dir * 8)) e.dir *= -1;
       e.x += e.dir * sp * dt;
     } else if (e.kind === "skel"){                      // the tutorial skeleton: a slow, steady patrol
       e.x += e.dir * 22 * dt; if (e.x < e.x0 + 8){ e.x = e.x0 + 8; e.dir = 1; } if (e.x > e.x1 + 8){ e.x = e.x1 + 8; e.dir = -1; }
@@ -2682,7 +2686,7 @@ function afterMove(dt){
     }
   });
   var pl = S.mode === "play" && nearPlinth(), nd = S.mode === "play" && nearDoor();
-  hint(pl && S.bridgeN === 0 && S.bridgeT < 0 ? "Press " + actKeys("up") + " to read the plinth" : nd ? "Press " + actKeys("up") + " to read the door" : S.boss ? bossHint() : "");
+  hint(pl && S.bridgeN === 0 && S.bridgeT < 0 ? "Press " + actKeys("up") + " to read the plinth" : nd ? "Press " + actKeys("up") + " to read the door" : pelvis() && S.mode === "play" && nearLever() ? "Press " + actKeys("up") + " to turn the joint" : S.boss ? bossHint() : "");
   if (S.promptK && (nd || S.hintT)) $("prompt").classList.remove("on"); else if (S.promptK) $("prompt").classList.add("on");
   if (P.y > LV.rows * T + 30) pitfall();
   if (P.x >= LV.exitX && P.ground && S.mode === "play"){ S.mode = "exit"; S.exitT = 0; P.vx = 0; P.roll = 0; finishLevel(); }
@@ -2713,7 +2717,7 @@ function pitfall(){
 }
 function respawn(){
   if (S.hearts <= 0) S.hearts = 3;
-  var at = S.cp || LV.start; resetPlayer(at); P.inv = 1.2; S.arrows = []; S.rocks = []; S.rum = 0; S.rumT = 6;
+  var at = S.cp || LV.start; resetPlayer(at); P.inv = 1.2; S.arrows = []; S.rocks = []; S.rolls = []; S.rum = 0; S.rumT = 6;
   S.cam = clamp(P.x - W / 2, 0, LV.cols * T - W); S.mode = "play"; if (S.boss) bossRound(); hud(); fade(0);
 }
 function nearPlinth(){
@@ -2721,6 +2725,7 @@ function nearPlinth(){
   return null;
 }
 function tryPlinth(){
+  if (pullLever()) return;
   if (nearDoor()){ openQuiz(PUZZLES.door, { kind:"door" }); return; }
   var e = nearPlinth(); if (!e || S.bridgeN > 0 || S.bridgeT >= 0 || S.mode !== "play") return;
   openQuiz(PUZZLES[e.puzzle], { kind:"bridge" });
@@ -2776,6 +2781,7 @@ function render(){
   else if (LV.theme === "spine"){ g.drawImage(BG.sSky, 0, 0, W, H); tileBg(BG.sFar, .12); tileBg(BG.sMid, .35); drawShafts(); tileBg(BG.sNear, .65); }
   else if (LV.theme === "peaks"){ var up = LV.rows * T - H - S.camY; g.drawImage(BG.pSky, 0, 0, W, H); tileBg(BG.pFar, .1, snap(up * .07)); tileBg(BG.pMid, .3, snap(up * .2)); g.fillStyle = "#4e8a5a"; g.fillRect(0, H - 6 + up * .2, W, H); tileBg(BG.pNear, .55, snap(up * .34)); var cw = BG.pMist.ww, co = -((S.cam * .42 + S.t * 5) % cw); g.globalAlpha = clamp((up - 40) / 120, 0, .85); if (up > 40) for (; co < W; co += cw) g.drawImage(BG.pMist, snap(co), snap(H - 62 + (230 - up) * .3), cw, 80); g.globalAlpha = 1; }
   else if (dental()) drawDentBack();
+  else if (pelvis()) drawPelvBack();
   else if (LV.theme === "ribs"){ tileBg(BG.rFar, .15); drawHeart(); tileBg(BG.rMid, .4); drawShafts(); tileBg(BG.rNear, .7); }
   else { g.drawImage(BG.sky, 0, 0, W, H); tileBg(BG.far, .15); tileBg(BG.mid, .4); drawShafts(); tileBg(BG.near, .7); }
   var camY = snap(S.camY), shx = S.rum > 0 && LV.rumble && S.mode === "play" ? snap(Math.sin(S.t * 55) * 1.3 * Math.min(1, S.rum)) : 0, shy = shx ? snap(Math.sin(S.t * 47) * .9) : 0;
@@ -2785,7 +2791,7 @@ function render(){
   if (S.boss && S.boss.z > 1){ var bz = S.boss.z; g.setTransform(RS * bz, 0, 0, RS * bz, (shx - S.boss.L * bz) * RS, (shy - (H * bz - H)) * RS); }
   else g.setTransform(RS, 0, 0, RS, shx * RS, (shy - camY) * RS);                                       // from here the level itself
   if (S.jas && S.jas.behind > 0) drawJasper(cam);   // on the hidden path behind the tree line
-  if (LV.theme === "muscle") drawMusFront(cam);
+  if (LV.theme === "muscle") drawMusFront(cam); if (pelvis()) drawPelvFront(cam);
   g.drawImage(LVC, cam * RS, camY * RS, W * RS, H * RS, 0, camY, W, H);
   if (LV.id === "tut") drawDoor(cam);
   if (inVault){
@@ -2816,6 +2822,7 @@ function render(){
     if (e.m && e.kind === "mover"){ if (sx < W + 60 && sx > -(e.nn + 6) * T) drawFloat(e, cam); return; }
     if (e.kind === "mover" || e.kind === "slab"){ if (sx < W && sx > -80) drawFloat(e, cam); return; }
     if (e.kind === "mdisp" || e.kind === "mgate"){ if (sx > -110 && sx < W + 70) drawMusEnt(e, cam); return; }
+    if (e.kind === "hub" || e.kind === "lever"){ drawPelvEnt(e, cam); return; }
     if (e.kind === "disc"){ if (sx < W && sx > -80) drawDisc(e, cam); return; }
     if (e.kind === "chomp"){ if (sx < W + 30 && sx > -30) drawChomp(e, cam); return; }
     if (e.kind === "rib"){ if (sx < W && sx > -e.w) drawRib(e, cam); return; }
@@ -2853,7 +2860,7 @@ function render(){
     }
     if (e.dead && e.y > LV.rows * T + 40) e.dead = false;
   });
-  drawBossBack();
+  drawBossBack(); if (S.rolls.length) drawStones(cam);
   S.arrows.forEach(function(a){ drawSpr(SPR.arrow, a.x - cam, a.y + 2.5, a.vx < 0); });
   // player
   if (P.x !== undefined && S.mode !== "end" && !(P.inv > 0 && Math.floor(S.t * 16) % 2 && S.mode === "play")){
@@ -2872,7 +2879,7 @@ function render(){
   if (S.rocks.length) drawRocks(cam);
   drawBossFront();
   g.setTransform(RS, 0, 0, RS, 0, 0);
-  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (dental()){ drawDentFront(cam); tileBg(BG.dTop, 1.15, 0); } else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle"){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
+  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (dental()){ drawDentFront(cam); tileBg(BG.dTop, 1.15, 0); } else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle" && !pelvis()){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
   if (S.chart) drawDentChart();
   if (S.portal > 0){ // the rift the radiographer falls through
     var pr = S.portal, px0 = LV.start.x - cam;
@@ -3762,7 +3769,7 @@ function endTutorial(){
 }
 function loadLevel(id){ S.chart = null;
   buildLevel(id); buildLevelArt();
-  S.doorK = 0; S.doorT = -1; S.bridgeN = 0; S.bridgeT = -1; S.cp = null; S.parts = []; S.bones = []; S.arrows = []; S.pages = {}; S.rocks = []; S.rum = 0; S.rumT = 6;
+  S.doorK = 0; S.doorT = -1; S.bridgeN = 0; S.bridgeT = -1; S.cp = null; S.parts = []; S.bones = []; S.arrows = []; S.pages = {}; S.rocks = []; S.rolls = []; S.rum = 0; S.rumT = 6;
   resetPlayer(LV.start); S.cam = 0; hud();
 }
 
@@ -4112,7 +4119,38 @@ var FOSSIL = {
     ["Tooth 75 is the lower left second baby molar.", "Its roots melt away as the adult tooth pushes up. Then it gets wobbly and falls out."]],
   dn_condyle:["OPG", "OPG, close up: the patient’s left jaw joint. The front is on the left.", "An OPG shows the jaw joint too. Which part of the mandible is glowing?", ["Condyle", "Coronoid process", "Angle of the mandible", "Body of the mandible"],
     { "Coronoid process":"the thinner point of bone in front of it", "Angle of the mandible":"the corner at the bottom of the jaw, near the ear", "Body of the mandible":"the part that holds the lower teeth" }, "It’s the rounded top that sits in the joint.",
-    ["The condyle fits under the skull at the temporomandibular joint (TMJ), just in front of the ear.", "When you open wide, it turns and then slides forward."]]
+    ["The condyle fits under the skull at the temporomandibular joint (TMJ), just in front of the ear.", "When you open wide, it turns and then slides forward."]],
+  // 1-8 the giant's pelvis
+  pv_crest:["X-ray", "X-ray: pelvis, AP view, close up. The patient’s right is on the left.", "Which part of the ilium is glowing?", ["Iliac crest", "Iliac fossa", "Ischial spine", "Superior pubic ramus"],
+    { "Iliac fossa":"the smooth hollow below the glowing edge", "Ischial spine":"much lower down, a small point beside the pelvic opening", "Superior pubic ramus":"the bar of bone at the front, near the midline" }, "It’s the ridge you’re about to climb. Put your hands on your hips and you’re touching it.",
+    ["The iliac crest is the long, curved top edge of the ilium.", "Its highest point is level with about the fourth lumbar vertebra, which makes it a handy landmark."]],
+  pv_asis:["3D CT", "3D CT: right hip bone, seen from the side. The front is on the right.", "The front end of the iliac crest is glowing. What is this bump called?", ["Anterior superior iliac spine", "Posterior superior iliac spine", "Ischial spine", "Pubic tubercle"],
+    { "Posterior superior iliac spine":"at the back end of the crest, on the left here", "Ischial spine":"lower down, at the back of the bone", "Pubic tubercle":"at the front, near the midline" }, "Break the name down: front, upper, on the ilium.",
+    ["Radiographers call it the ASIS. You can feel it at the front of your hip.", "It’s used to position the patient for many hip and pelvis X-rays."]],
+  pv_ilium:["CT", "CT: one axial slice through the upper pelvis. The front is at the top, and the patient’s right is on the left.", "Which bone is glowing on this slice?", ["Ilium", "Sacrum", "Ischium", "Pubis"],
+    { Sacrum:"in the middle at the back, between the two long bones", Ischium:"lower down, not on this slice", Pubis:"lower down and at the front, not on this slice" }, "It’s the big wing of the hip bone, cut across.",
+    ["The ilium is the largest of the three parts of the hip bone.", "At the back, it meets the sacrum at the sacroiliac joint."]],
+  pv_acetabulum:["3D CT", "3D CT: right hip bone, seen from the side with the femur taken away.", "You’ve just crossed a ball and socket. Which part of the pelvis is the socket?", ["Acetabulum", "Obturator foramen", "Iliac fossa", "Greater sciatic notch"],
+    { "Obturator foramen":"the hole just below it", "Iliac fossa":"on the inner side of the wing, facing away from us", "Greater sciatic notch":"the wide curve at the back of the bone" }, "The head of the femur sits in it.",
+    ["The ilium, ischium and pubis all meet in the acetabulum.", "The name means a little vinegar cup. It’s deep, which makes the hip very stable."]],
+  pv_ischium:["X-ray", "X-ray: right hip, AP view. The midline is on the right.", "Which part of the hip bone is glowing?", ["Ischium", "Pubis", "Ilium", "Femur"],
+    { Pubis:"nearer the midline, on the other side of the opening", Ilium:"above the hip joint", Femur:"the long bone on the left, with the round head" }, "It’s the lowest part, and you sit on it.",
+    ["The ischium is the lower, back part of the hip bone.", "With the pubis, it forms a ring around the obturator foramen."]],
+  pv_obturator:["X-ray", "X-ray: right hip, AP view. The midline is on the right.", "You just ran through a giant one of these! What is this opening called?", ["Obturator foramen", "Acetabulum", "Foramen magnum", "Sacral foramen"],
+    { Acetabulum:"the socket around the femoral head, above and to the left", "Foramen magnum":"the big hole in the base of the skull", "Sacral foramen":"one of the small holes in the sacrum" }, "Its name means closed off. A membrane covers most of it.",
+    ["The obturator foramen is the large opening between the ischium and the pubis.", "A membrane nearly fills it. The obturator nerve and vessels pass through a small gap at the top."]],
+  pv_spine:["3D CT", "3D CT: right hip bone, seen from the inside. The front is on the left.", "A small point of bone sticks out at the back. What is it?", ["Ischial spine", "Ischial tuberosity", "Anterior superior iliac spine", "Iliac crest"],
+    { "Ischial tuberosity":"the rough, heavy part at the very bottom", "Anterior superior iliac spine":"higher up, at the front", "Iliac crest":"the long top edge of the bone" }, "It’s on the ischium, and it’s pointed.",
+    ["The ischial spine sits between the greater and lesser sciatic notches.", "The sacrospinous ligament runs from it to the sacrum."]],
+  pv_pubis:["CT", "CT: one axial slice low in the pelvis. The front is at the top, and the patient’s right is on the left.", "Which bone is glowing?", ["Pubis", "Ischium", "Sacrum", "Femur"],
+    { Ischium:"further back, on each side", Sacrum:"at the back and higher up, not on this slice", Femur:"out to the side" }, "Its partner is right next to it, at the front.",
+    ["This is the body of the right pubis.", "The thin dark line beside it is the pubic symphysis, where the two sides meet."]],
+  pv_tuberosity:["3D CT", "3D CT: pelvis, seen from behind. The patient’s left is on the left.", "We’re behind the pelvis now. Which rough lump of bone is glowing?", ["Ischial tuberosity", "Ischial spine", "Greater trochanter", "Iliac crest"],
+    { "Ischial spine":"a small point, higher up", "Greater trochanter":"part of the femur, which isn’t shown here", "Iliac crest":"the top edge of the pelvis" }, "Sit up straight and you can feel it.",
+    ["The ischial tuberosities are the sit bones. They carry your weight when you sit.", "The hamstring muscles start here."]],
+  pv_sacrum:["3D CT", "3D CT: pelvis, seen from the front and slightly above.", "The keystone of the whole basin! Which bone is glowing?", ["Sacrum", "Coccyx", "L5", "Ilium"],
+    { Coccyx:"the small tail hanging below it", L5:"the vertebra that sits on top, not shown here", Ilium:"the wing on each side" }, "It’s wedged between the two wings.",
+    ["The sacrum is five vertebrae fused into one.", "It passes the weight of the upper body out to the two hip bones."]]
 };
 for (var fz in FOSSIL){ var fd = FOSSIL[fz];
   PUZZLES["ff_" + fz] = { kick:fd[0].toUpperCase() + " CHALLENGE", film:"ff_" + fz, highlight:fz, caption:fd[1], prompt:fd[2], options:fd[3], answer:fd[3][0], where:fd[4], hint:fd[5], explain:fd[6], go:"Crumble the skeleton" };
@@ -4210,7 +4248,7 @@ function drawFoe(cx, kind){
 }
 var QZ = null, BAG = [];
 function nextQuestion(){
-  var bank = dental() ? DBANK : QBANK; if (!BAG.length || BAG.of !== bank){ BAG = shuffle(bank); BAG.of = bank; }
+  var bank = dental() ? DBANK : pelvis() ? PBANK : QBANK; if (!BAG.length || BAG.of !== bank){ BAG = shuffle(bank); BAG.of = bank; }
   return BAG.pop();
 }
 // ctx.kind: "bridge" (retry until right) or "foe" (one answer: right defeats it, wrong costs a heart)
@@ -4313,6 +4351,7 @@ var MARKERS = [
   { id:"hand", title:"High Five", sub:"Cleared Fossil Falls: Phalanx Peaks", img:"mHand" },
   { id:"rumble", title:"Rib-Roaring Success", sub:"Cleared Fossil Falls: Ribcage Rumble", img:"mRibs" },
   { id:"tooth", title:"Nothing but the Tooth", sub:"Cleared Fossil Falls: Open Wide", img:"mTooth" },
+  { id:"hip", title:"Hip, Hip, Hooray!", sub:"Cleared Fossil Falls: Pelvic Peril", img:"mHip" },
   { id:"marrow", title:"A Marrow Victory", sub:"Beat Katrina Stone and the Marrow Master", img:"mMarrow" },
   { id:"muscle", title:"Muscle Memory", sub:"Finished the Muscle Mayhem tutorial: What’s in a Name?", img:"mMuscle" },
   { id:"picture", title:"Picture Perfect", sub:"Named all ten images in a level first time", img:"mFilm" }
@@ -4757,6 +4796,7 @@ $("bMenu").onclick = function(){ if (S.mode === "quiz" || S.dlg || CINE || VIDC)
 
 /*__MUSCLE_JS__*/
 /*__DENTAL_JS__*/
+/*__PELVIS_JS__*/
 
 /* ======================================================================
    INPUT
@@ -4835,6 +4875,9 @@ document.addEventListener("touchstart", function once(){ if (!TOUCH){ TOUCH = tr
    ====================================================================== */
 // every medical image in the game: what, who, link, link text, licence, licence link. All allow commercial use.
 var IMAGE_CREDITS = [
+  ["X-ray: iliac crest (1-8)", "Adapted from: Staff at the Department of Radiology, UC San Diego Health. X-ray of the pelvis of an 18 year old male - case 1 - anteroposterior. Cropped, contrast adjusted, outlined by eye.", "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_an_18_year_old_male_-_case_1_-_anteroposterior.jpg", "Wikimedia Commons", "Public domain", "https://creativecommons.org/publicdomain/mark/1.0/"],
+  ["X-ray: ischium and obturator foramen (1-8)", "Adapted from: Häggström M. X-ray of a normal hip. Cropped, resized, outlined by eye.", "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_hip.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  ["CT and 3D CT: the other seven pelvis images, and the giant pelvis in the 1-8 background", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0971. Zenodo. Two axial slices, windowed and cropped; 3D views made from the dataset’s hip bone and sacrum masks; the background views recoloured. Ilium, pubis and sacrum outlined from the masks (the sacrum’s lower end by eye), the rest by eye.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   ["OPG: quadrant 3, teeth 12, 36 and 48 (1-7)", "Adapted from: Coronation Dental Specialty Group. Basic panoramic radiograph. Cropped, contrast adjusted, outlined by eye.", "https://commons.wikimedia.org/wiki/File:Basic_panoramic_radiograph.jpg", "Wikimedia Commons", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"],
   ["OPG: baby tooth 75 (1-7)", "Adapted from: Coronation Dental Specialty Group. Mixed dentition pan. Cropped, contrast adjusted, outlined by eye.", "https://commons.wikimedia.org/wiki/File:Mixed_dentition_pan.jpg", "Wikimedia Commons", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"],
   ["OPG: tooth 37 and condyle (1-7)", "Adapted from: Fretes López VR, Adorno CG, Mello Román JC, Vázquez Noguera JL, Gariba Silva R, Legal-Ayala H, Mello-Román JD, Escobar Torres RD, Facon J (2021). Panoramic radiography database, image 379. Zenodo. Cropped, contrast adjusted, outlined by eye.", "https://doi.org/10.5281/zenodo.4457648", "doi:10.5281/zenodo.4457648", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
@@ -4890,7 +4933,7 @@ function footer(){
 }
 (async function boot(){
   try { await Promise.race([document.fonts.load("700 20px 'Pixelify Sans'"), new Promise(function(r){ setTimeout(r, 1500); })]); } catch (e){}
-  await buildSprites(); buildBackdrop(); buildThemes(); buildGiant(); buildDental(); buildAtmos(); buildCineArt(); buildLevel(); buildLevelArt();
+  await buildSprites(); buildBackdrop(); buildThemes(); buildGiant(); buildDental(); buildPelvis(); buildAtmos(); buildCineArt(); buildLevel(); buildLevelArt();
   MARKERS.forEach(function(m){ MARKIMG[m.id] = spriteURL(SPR[m.img], 4); });
   $("hTokImg").src = SPR.token.toDataURL();
   $("hLogo").src = ASSETS.logo_mark || ""; $("achLogo").src = ASSETS.logo_mark || "";

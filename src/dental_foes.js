@@ -12,7 +12,7 @@ var DFOE = {
   wrecker:{ name:"Wisdom Wrecker", tip:"Dodge the rubble until it wears itself out", w:44, end:"The Wisdom Wrecker falls to bits" },
   raider:{ name:"Root Raiders", tip:"Watch the bulge in the gum, then get clear!", w:16, end:"The Root Raiders fall to bits" }
 };
-function dfoeReset(e){ e.st = "idle"; e.u = 0; e.x = e.hx; e.lift = 0; e.cd = .3; e.n = 0; e.k = 0; e.deb = []; e.sp = [0]; e.tt = 0; e.dir = -1; e.b = []; e.flash = 0;
+function dfoeReset(e){ e.st = "idle"; e.u = 0; e.x = e.hx; e.lift = 0; e.cd = .3; e.n = 0; e.k = 0; e.deb = []; e.sp = [0]; e.tt = 0; e.dir = -1; e.b = []; e.flash = 0; e.bo = null; e.wv = []; e.hitG = false; e.wh = 0;
   if (e.form === "plaque") for (var i = 0; i < 7; i++) e.b.push({ x:e.hx - 92 + i * 15, ph:i * 1.7, live:true, f:i % 3 }); }
 function dfoeEdge(x){ return LV.ents.some(function(q){ return q.form && q.alive && x > q.left - 10 && x < q.bar + 40; }); }          // other enemies keep out of a fight
 function dfoeHit(x, y, w, h){ return S.mode === "play" && P.inv <= 0 && Math.abs(P.x - x) < (w + P.w) / 2 && P.y > y - h && P.y - ph() < y; }
@@ -31,6 +31,7 @@ function dfoeStep(e, dt){
     if (e.u > e.stay){ e.st = e.form === "creeper" ? "back" : e.form === "raider" ? "dive" : "idle"; e.u = 0; e.cd = .9; e.n = 0; e.from = e.x; }
     return;
   }
+  if (F.step){ F.step(e, dt, here, dx, L); return; }             // 1-8 (src/pelvis.js)
   if (e.form === "chomper"){
     if (e.st === "idle"){ e.cd -= dt; e.x += e.dir * 24 * dt; if (e.x < e.hx - 40){ e.x = e.hx - 40; e.dir = 1; } if (e.x > e.hx + 18){ e.x = e.hx + 18; e.dir = -1; }
       if (dfoeHit(e.x, e.y, 18, 22)) hurt(e.x); else if (here && e.cd <= 0 && Math.abs(dx) < 104){ e.st = "tell"; e.u = 0; e.dir = dx < 0 ? -1 : 1; SFX.play("rattle"); } }
@@ -70,7 +71,7 @@ function debStep(e, dt){ for (var i = e.deb.length - 1; i >= 0; i--){ var q = e.
   if (u > .55 && dfoeHit(q.x, q.y, 9, 9)){ hurt(q.x); q.t = 9; } if (u >= 1){ for (var k = 0; k < 6; k++) puff(q.x, e.y, "#f2d9ae"); if (q.t < 9) SFX.play("clack"); e.deb.splice(i, 1); } } }
 function dfoeBreak(e){                                          // the right answer: it comes apart, and the film flutters down
   e.alive = false; SFX.play("crumble"); var pl = e.form === "plaque", n = pl ? 0 : e.form === "wrecker" ? 12 : 7, i;
-  for (i = 0; i < n; i++){ var im = SPR.shard[(e.form === "raider" ? 3 : e.form === "creeper" ? 6 : 0) + i % 3]; S.bones.push({ img:im, x:e.x + (Math.random() - .5) * DFOE[e.form].w, y:e.y - 6 - Math.random() * 20, floor:e.y - 1.8, vx:(Math.random() - .5) * 90, vy:-60 - Math.random() * 90, a:Math.random() * 3, va:(Math.random() - .5) * 14, rest:(Math.random() - .5) * .5, wait:.05 + Math.random() * .2, still:false }); }
+  for (i = 0; i < n; i++){ var im = DFOE[e.form].bone ? SPR.pshard[i % 3] : SPR.shard[(e.form === "raider" ? 3 : e.form === "creeper" ? 6 : 0) + i % 3]; S.bones.push({ img:im, x:e.x + (Math.random() - .5) * DFOE[e.form].w, y:e.y - 6 - Math.random() * 20, floor:e.y - 1.8, vx:(Math.random() - .5) * 90, vy:-60 - Math.random() * 90, a:Math.random() * 3, va:(Math.random() - .5) * 14, rest:(Math.random() - .5) * .5, wait:.05 + Math.random() * .2, still:false }); }
   S.bones.push({ img:SPR.film[e.film], x:e.x + e.dir * 6, y:e.y - 18, floor:e.y - SPR.film[e.film].height / RS / 2, fl:0, vx:e.dir * 8, vy:-60, a:0, va:0, rest:0, wait:.1, still:false, flat:true });
   for (i = 0; i < 26; i++) puff(e.x + (Math.random() - .5) * DFOE[e.form].w, e.y - Math.random() * 22, pl ? (i % 2 ? "#d8e86a" : "#8fae3a") : i % 2 ? "#ffffff" : "#dcd6d8");
 }
@@ -112,9 +113,10 @@ function buildDentFoes(){
 function gumBulge(x, y, k){ k *= 1.4; g.fillStyle = "#4a1638"; g.beginPath(); g.ellipse(x, y + 1, 14.4, 7.6 * k + 2.2, 0, Math.PI, 0); g.fill(); g.fillStyle = "#8e2c50"; g.beginPath(); g.ellipse(x, y + 1, 13, 7.6 * k + 1, 0, Math.PI, 0); g.fill(); g.fillStyle = "#eb7c8c"; g.beginPath(); g.ellipse(x, y + 1, 12, 6.8 * k + .6, 0, Math.PI, 0); g.fill(); g.fillStyle = "#ffc4be"; g.fillRect(snap(x - 6), snap(y - 5 * k), 5, 1); g.strokeStyle = "#8e2c50"; g.lineWidth = .8; g.beginPath(); g.moveTo(x + 1, y - 6 * k); g.lineTo(x + 3, y - 3 * k); g.lineTo(x + 1.5, y); g.stroke(); }
 function drawDfoe(e, cam){
   if (e.hx === undefined) return; var x = e.x - cam, y = e.y, dz = e.st === "dizzy", flip = e.dir < 0, sw = dz ? Math.sin(S.t * 5) * .8 : 0, top = 34, i;
-  if (e.form === "creeper"){ var hx = e.hx - cam, sh = e.st === "tell" ? Math.sin(S.t * 60) * 1.1 : 0; drawSpr(BG.hollow, hx + sh, y + 22 * .92); var cf = gumCuff(42); g.save(); g.beginPath(); g.rect(hx - 30, 0, 60, y + 1.5); g.clip(); g.drawImage(cf, hx - 28 + sh, y - 11); g.restore();
+  if (DFOE[e.form].draw) top = DFOE[e.form].draw(e, x, y, dz, flip, sw);
+  else if (e.form === "creeper"){ var hx = e.hx - cam, sh = e.st === "tell" ? Math.sin(S.t * 60) * 1.1 : 0; drawSpr(BG.hollow, hx + sh, y + 22 * .92); var cf = gumCuff(42); g.save(); g.beginPath(); g.rect(hx - 30, 0, 60, y + 1.5); g.clip(); g.drawImage(cf, hx - 28 + sh, y - 11); g.restore();
     if (e.st === "idle" || e.st === "tell"){ var bl = e.st === "idle" && S.t % 3 < .14, big = e.st === "tell" ? 2.6 : 1.7; if (!bl) [-4, 4].forEach(function(q){ ell(g, hx + sh + q + e.dir, y - 23, big, big, "#ffb52e"); ell(g, hx + sh + q + e.dir * 1.6, y - 23, .7, big * .75, "#2a1620"); }); return; } }
-  if (e.form === "wrecker"){ var k = e.k || 0; if (e.st === "idle"){ gumBulge(x, y, .7 + Math.sin(S.t * 2) * .1); gumBulge(x + 15, y, .4); return; }
+  if (DFOE[e.form].draw){} else if (e.form === "wrecker"){ var k = e.k || 0; if (e.st === "idle"){ gumBulge(x, y, .7 + Math.sin(S.t * 2) * .1); gumBulge(x + 15, y, .4); return; }
     g.save(); g.beginPath(); g.rect(x - 60, 0, 120, y + 1); g.clip(); g.translate(x + 6 + (dz ? 0 : Math.sin(S.t * 50) * .7), y - 9 + (1 - k) * 46); g.rotate(-.44 + sw * .02); drawSpr(SPR.wrecker[dz ? 1 : 0], 0, 24); g.restore();
     g.strokeStyle = "#7a1f42"; g.lineWidth = 1.3; [[-30, -48], [-16, -58], [26, 44], [18, 58]].forEach(function(q, n){ var f = clamp(k * 1.6 - n * .15, 0, 1); g.beginPath(); g.moveTo(x + q[0] * .8, y + 1); g.lineTo(x + q[0] + (q[1] - q[0]) * f * .5, y + 5); g.lineTo(x + q[0] + (q[1] - q[0]) * f, y + 3); g.stroke(); });
     for (i = 0; i < 9; i++) drawSpr(SPR.debris[i % 3], x - 30 + i * 7.6, y + 3 + (i * 7 % 3)); top = 52; }
