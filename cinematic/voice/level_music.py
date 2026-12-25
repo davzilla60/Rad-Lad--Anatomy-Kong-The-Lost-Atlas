@@ -62,6 +62,11 @@ BRIEF = {
               'tendons. Marimba and kalimba carry a proud, playful tune over an elastic plucked double bass, brushed hand '
               'percussion, woodblocks and springy tuned drums, with airy fantasy flutes, a friendly clarinet and warm horns '
               'answering. Curious, sunny and encouraging, with room for dialogue. G major, about 108 BPM. No heartbeat sound. ' + COMMON,
+    'dental': 'Cheeky, sparkling music for a level set inside the open mouth of a friendly fossil giant, all white teeth and '
+              'springy pink gums. A clicking, chattering woodblock and castanet groove like teeth tapping, bright xylophone and '
+              'toy piano carrying a cheerful, catchy tune, bouncy tuba and plucked bass, muted trumpet answers, finger snaps and '
+              'light 16-bit synth twinkles like a polished smile. Funny, clean and bubbly. Major key with a swing feel, about '
+              '118 BPM. No drill sounds. ' + COMMON,
 }
 
 

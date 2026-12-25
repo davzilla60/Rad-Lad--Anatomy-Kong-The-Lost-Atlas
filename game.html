@@ -405,7 +405,7 @@ html,body{background:#0d0a14;height:100%}
         <h3>Levels</h3><div class="ed-g" id="edLevels"></div>
         <p>Your saved progress isn't changed in here. Skip or Menu brings you back.</p>
       </div></div>
-      <div class="ed-bar" id="edBar" hidden><button class="hb" id="edGod" aria-pressed="false">No damage: off</button><button class="hb" id="edNext">Next skeleton &#9654;</button></div>
+      <div class="ed-bar" id="edBar" hidden><button class="hb" id="edGod" aria-pressed="false">No damage: off</button><button class="hb" id="edNext">Next image &#9654;</button></div>
       <div class="title on" id="title"><div class="t-in">
         <div class="t-kick">RAD-LAD PRESENTS</div>
         <h1>THE LOST<br>ATLAS</h1>
@@ -1077,7 +1077,7 @@ async function buildSprites(){
   SPR.crab = [crabSpr(0), crabSpr(1)]; SPR.bat = [batSpr(0), batSpr(1)]; SPR.spiky = [spikySpr(0), spikySpr(1)];
   SPR.marksman = [marksmanSpr(0), marksmanSpr(1)]; SPR.bonebat = [boneBatSpr(0), boneBatSpr(1), boneBatSpr(2)]; SPR.ribguard = [ribGuardSpr(0), ribGuardSpr(1)]; SPR.arrow = arrowSpr();
   SPR.token = tokenSpr(); SPR.page = pageSpr(); SPR.lbOff = lightboxSpr(false); SPR.lbOn = lightboxSpr(true); SPR.plinth = plinthSpr(); SPR.plank = plankSpr();
-  SPR.mMuscle = markMuscle(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs();
+  SPR.mMuscle = markMuscle(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs(); SPR.mTooth = markTooth();
   SPR.skel = [0, 1, 2, 3].map(function(f){ return skelSpr(f); });
   SPR.skelX = [0, 1, 2, 3].map(function(f){ return skelSpr(f, true); });
   SPR.mMarrow = markMarrow(); SPR.bk = {}; SPR.bm = {}; for (var bn in ASSETS) if (/^b[km]_(?!port)/.test(bn)) SPR[bn.slice(0, 2)][bn.slice(3)] = await loadImg(ASSETS[bn]);
@@ -1105,14 +1105,15 @@ var LEVELS = {
   "1-3":{ name:"Get a Backbone", about:"Skull, spine and trunk", theme:"cave", mark:"backbone", next:"1-4" },
   "1-4":{ name:"Disc Jockey", about:"Along the giant's spine", theme:"spine", mark:"disc", next:"1-5" },
   "1-5":{ name:"Phalanx Peaks", about:"Up the giant's fingers", theme:"peaks", rows:30, mark:"hand", next:"1-6" },
-  "1-6":{ name:"Ribcage Rumble", about:"Inside the giant's chest", theme:"ribs", mark:"rumble", next:null },
-  "1-10":{ name:"Heart of the Island", about:"Boss: Katrina, then the Marrow Master", theme:"boss", mark:"marrow", next:null, boss:true }      // 1-7 to 1-9 are still to come: only the editor menu opens it for now
+  "1-6":{ name:"Ribcage Rumble", about:"Inside the giant's chest", theme:"ribs", mark:"rumble", next:"1-7" },
+  "1-7":{ name:"Open Wide", about:"Inside the giant's mouth: teeth by number", theme:"dental", mark:"tooth", next:null },
+  "1-10":{ name:"Heart of the Island", about:"Boss: Katrina, then the Marrow Master", theme:"boss", mark:"marrow", next:null, boss:true }      // 1-8 and 1-9 are still to come: only the editor menu opens it for now
 };
 function lvSet(x, y, v){ if (x >= 0 && x < LV.cols && y >= 0 && y < LV.rows) LV.g[y * LV.cols + x] = v; }
 function lvEnt(kind, tx, ty, o){ var e = { kind:kind, x:tx * T + 8, y:ty * T + 16, alive:true, home:tx * T + 8, dir:-1, t:Math.random() * 6 }; for (var k in o || {}) e[k] = o[k]; LV.ents.push(e); return e; }
 // the kit keeps a cursor, k.c (column). run() lays ground h tiles deep, gap() leaves a pit, skel() is a stretch of ground with a skeleton on it.
 function kit(rows){
-  var N = LV.rows = rows || 14; LV.cols = 400; LV.g = new Uint8Array(LV.cols * LV.rows); LV.ents = []; LV.pits = []; LV.bx0 = 0; LV.bn = 0;
+  var N = LV.rows = rows || 14; LV.cols = 400; LV.g = new Uint8Array(LV.cols * LV.rows); LV.ents = []; LV.pits = []; LV.teeth = []; LV.taught = LV.ended = false; LV.bx0 = 0; LV.bn = 0;
   var k = { c:0, h:3, tile:1, thick:99, z:"lum" };                            // tile 8: giant bone. thick: how many tiles deep the ground is
   k.run = function(n, h){ var x0 = k.c; if (h) k.h = h; for (var x = x0; x < x0 + n; x++) for (var y = N - k.h; y < Math.min(N, N - k.h + k.thick); y++) lvSet(x, y, k.tile);
     if (LV.theme === "spine" && k.tile === 8){ var la = LV.verts[LV.verts.length - 1]; if (la && la.x + la.n === x0 && la.row === N - k.h && la.z === k.z) la.n += n; else LV.verts.push({ x:x0, n:n, row:N - k.h, z:k.z }); }
@@ -1142,7 +1143,13 @@ function kit(rows){
   k.high = function(x0, x1){ LV.hi.push([x0, x1]); };                                                                         // tokens along the tips of the spinous processes: the high road
   k.fallen = function(x, n){ var row = N - k.h - 4; for (var i = 0; i < n; i++) for (var j = 0; j < 3; j++) lvSet(x + i, row + j, 8); LV.fallen.push([x, row, n]); };      // a toppled vertebra: only a roll fits under
   k.cave = function(x, row, w, h){ for (var i = 0; i < w; i++) for (var j = 0; j < h; j++) lvSet(x + i, row + j, 0); LV.fingers[LV.fingers.length - 1].cave = [x, row, w, h]; };  // a hollow in the last finger, open on its right
+  k.foe = function(form, q){ var x0 = k.run(17); k.on("xskel", x0 + 12, { film:"ff_" + q, quiz:"ff_" + q, lv:true, up:1, wait:0, ready:false, flash:0, form:form, left:x0 * T, bar:(form === "wrecker" ? x0 + 10 : x0 + 14) * T + 8, deb:[], b:[], sp:[0] }); };          // 1-7: a creature in a skeleton's place
   k.film = function(q, x, row){ lvEnt("xskel", x, row - 1, { film:"ff_" + q, quiz:"ff_" + q, lv:true, up:0, wait:0, ready:false, flash:0 }); };
+  k.tooth = function(x, n, h){ for (var i = 0; i < n; i++) for (var j = 1; j <= h; j++) lvSet(x + i, N - k.h - j, 8); LV.teeth.push({ x:x, n:n, h:h, row:N - k.h - h }); };                 // 1-7: a tooth standing on the current ground
+  k.upper = function(n){ var x0 = k.run(n), low = N - k.h - 2; for (var x = x0; x < x0 + n; x++) for (var y = 0; y <= low; y++) lvSet(x, y, 8); LV.teeth.push({ x:x0, n:n, h:low + 1, row:low + 1, up:true }); return x0; };   // an upper tooth: only a roll fits under
+  k.stand = function(x, n, row){ for (var i = 0; i < n; i++) for (var y = row; y < N; y++) lvSet(x + i, y, 8); LV.teeth.push({ x:x, n:n, h:3, row:row, deep:true }); };                         // a long tooth standing up out of a gap
+  k.chomp = function(x, ph){ k.on("chomp", x, { x:x * T, t:ph || 0 }); };                                                                        // an upper tooth that bites
+  k.sugar = function(x){ k.on("crab", x, { skin:"sugar" }); };
   k.end = function(){
     k.tile = 1; k.thick = 99; if (LV.theme !== "jungle") k.h = 3; var x = k.run(15), all = LV.g, w = LV.cols; LV.hutX = (x + 5) * T; LV.exitX = LV.hutX + 8; LV.start = { x:3 * T, y:(N - 3) * T }; if (LV.verts.length){ LV.skullX = (x + 2) * T + 4; layVerts(); }
     LV.g = new Uint8Array(k.c * LV.rows); for (var y = 0; y < LV.rows; y++) for (var i = 0; i < k.c; i++) LV.g[y * k.c + i] = all[y * w + i];
@@ -1262,6 +1269,19 @@ var BUILD = {
     x = k.roof(6); k.tok(x + 1, x + 4, 10); k.run(3); k.pit(); k.run(3); x = k.gap(11); k.mover(x + 1, 11, 3, 4.4, 0, 4.6); k.tok(x + 5, x + 7, 8); k.on("cp", k.run(4) + 2); k.skel("ch_rib11");
     k.on("cp", k.c - 1); x = k.gap(9); k.rib(x - 1, 11, 42); x = k.run(8); k.on("ribguard", x + 5); x = k.gap(20); k.rib(x - 1, 9, 38); k.slab(x + 9, 10, 2); k.rib(x + 12, 9, 38); k.arc(x, x + 7, 7); k.arc(x + 12, x + 19, 7);
     k.on("cp", k.run(4) + 2); k.skel("ch_rib12");
+  },
+  // the giant's mouth: molars to climb, upper teeth to roll under (some bite), wobbly baby teeth, toothbrushes and a brace wire
+  "1-7":function(k){
+    var x = k.run(20); k.tok(14, 17, 9); k.skel("dn_quad3"); k.pit();
+    x = k.run(17); k.tooth(x + 2, 3, 1); k.tooth(x + 5, 3, 3); k.tooth(x + 10, 3, 2); k.tok(x + 2, x + 4, 8); k.tok(x + 5, x + 7, 6); k.arc(x + 8, x + 12, 7); k.sugar(x + 15); k.foe("chomper", "dn_t36");
+    x = k.gap(15); k.slab(x + 1, 10, 2); k.stand(x + 5, 2, 9); k.slab(x + 9, 9, 2); k.stand(x + 12, 2, 10); k.arc(x + 1, x + 12, 7); k.on("cp", k.run(4) + 2); k.foe("plaque", "dn_t21");
+    x = k.upper(4); k.tok(x + 1, x + 2, 10); x = k.run(19); k.chomp(x + 6); k.tok(x + 5, x + 7, 10); k.tooth(x + 11, 2, 1); k.tooth(x + 13, 2, 2); k.tok(x + 13, x + 14, 7); k.sugar(x + 17); k.foe("creeper", "dn_t12");
+    x = k.run(18); k.tooth(x + 2, 2, 2); k.tooth(x + 6, 3, 3); k.plat(x + 11, 6, 5); k.tok(x + 6, x + 8, 6); k.tok(x + 11, x + 12, 5); k.on("page", x + 14, { id:"p1", y:6 * T }); k.on("spiky", x + 13); k.foe("chomper", "dn_enamel");
+    x = k.gap(17); k.mover(x + 1, 11, 3, 5, 0, 5); k.arc(x + 1, x + 8, 8); k.stand(x + 10, 3, 9); k.stand(x + 14, 2, 10); k.tok(x + 10, x + 12, 8); k.on("cp", k.run(4) + 2); x = k.run(10); k.on("bonebat", x + 5, { y:40 }); k.foe("raider", "dn_t37");
+    x = k.gap(17); k.rib(x - 1, 8, 30); k.slab(x + 8, 10, 2); k.rib(x + 11, 7, 30); k.arc(x, x + 6, 7); k.arc(x + 11, x + 16, 7); k.on("cp", k.run(4) + 2); x = k.run(17); k.tooth(x + 1, 2, 1); k.tooth(x + 4, 3, 2); k.tooth(x + 7, 2, 1); k.tok(x + 4, x + 6, 7); k.sugar(x + 13); k.foe("wrecker", "dn_t48");
+    x = k.gap(14); k.fdisc(x + 2, 11, 2); k.fdisc(x + 7, 10, 2); k.fdisc(x + 12, 11, 2); k.arc(x + 2, x + 8, 6); k.plat(x + 5, 3, 5); k.on("page", x + 7, { id:"p2", y:3 * T }); k.on("cp", k.run(4) + 2); k.foe("creeper", "dn_pulp");
+    x = k.run(25); k.chomp(x + 5); k.chomp(x + 11, 1.6); k.chomp(x + 17, .4); k.tok(x + 7, x + 9, 10); k.tok(x + 13, x + 15, 10); k.sugar(x + 22); x = k.run(9); k.tooth(x + 1, 3, 2); k.tooth(x + 5, 3, 3); k.tok(x + 5, x + 7, 6); k.foe("plaque", "dn_t75");
+    x = k.gap(7); k.mover(x + 2, 11, 3, 0, -4, 4.6); k.on("cp", k.run(3, 6) + 1); x = k.run(9); k.tooth(x + 2, 3, 1); k.tok(x + 2, x + 4, 5); x = k.upper(4); k.run(3); x = k.run(15, 3); k.on("ribguard", x + 9); k.skel("dn_condyle");
   }
 };
 function buildLevel(id){
@@ -1607,6 +1627,7 @@ function drawPools(cam){                                         // plunge pools
 function drawFloat(e, cam){
   if (e.m){ drawMus(e, cam); return; }
   var x = snap(e.x - cam), y = snap(e.y), w = e.n * T;
+  if (e.kind === "mover" && dental()){ drawBrush(e, x, y, w); return; }
   if (e.kind === "mover"){
     g.fillStyle = lin(g, 0, y, 0, y + 9, LV.theme !== "falls" && LV.theme !== "jungle" ? [[0, "#d8c8a4"], [.35, "#9a866a"], [1, "#4a3c30"]] : [[0, "#d09050"], [.4, "#9a6232"], [1, "#4e2e14"]]); g.fillRect(x, y, w, 8);
     g.fillStyle = "rgba(40,20,10,.5)"; for (var i = 1; i < e.n; i++) g.fillRect(x + i * T - .5, y, 1, 8);
@@ -1614,6 +1635,7 @@ function drawFloat(e, cam){
   }
   if (e.gone > 0){ if (e.gone > .4) return; g.globalAlpha = 1 - e.gone / .4; }
   var j = e.shake > 0 ? Math.sin(S.t * 70) * .8 : 0;
+  if (dental()){ var bt = babyTooth(e.n); g.drawImage(bt, x + j - 5, y - 4 + (j ? Math.sin(S.t * 50) * .8 : 0), bt.width, bt.height); g.globalAlpha = 1; return; }
   g.fillStyle = lin(g, 0, y, 0, y + 8, [[0, "#cdb68e"], [.3, "#96806a"], [1, "#4a3c38"]]); g.fillRect(x + j, y, w, 7);
   poly(g, [[x + 3 + j, y + 7], [x + w - 3 + j, y + 7], [x + w * .6 + j, y + 12], [x + w * .35 + j, y + 11]], "#4a3c38");
   strokeP(g, [[x + w * .3 + j, y], [x + w * .42 + j, y + 4], [x + w * .36 + j, y + 9]], "#2c221f", .9); strokeP(g, [[x + w * .72 + j, y], [x + w * .64 + j, y + 6]], "#2c221f", .9);
@@ -1826,7 +1848,8 @@ function marrowCave(x, q){
 }
 // a splinter of bone to stand on: mossy on top, roots hanging beneath
 function boneShelf(x, X, Y, w, seed){
-  var r = mulberry(seed), k = 0; setPx(x, sculpt(w + 6, 16, [{ r:6, f:function(c){ blob(c, [[0, 0], [6, 0], [w, 0], [w + 6, 0], [w + 6, 5], [w - 3, 9], [w * .7, 12 + r() * 3], [w * .42, 10], [w * .2, 13], [5, 8], [0, 5]]); } }], { ox:X, oy:Y, cap:mossCap(.86), pal2:CPAL, cool:function(a, b){ return LV.theme === "peaks" && b < 15 * T ? 1 : 0; } }), X - 3, Y);
+  var r = mulberry(seed), k = 0; setPx(x, sculpt(w + 6, 16, [{ r:6, f:function(c){ blob(c, [[0, 0], [6, 0], [w, 0], [w + 6, 0], [w + 6, 5], [w - 3, 9], [w * .7, 12 + r() * 3], [w * .42, 10], [w * .2, 13], [5, 8], [0, 5]]); } }], { ox:X, oy:Y, pal:dental() ? ENAMEL : null, cap:dental() ? function(a, b, u){ return u < 5 + vnoise(a * .13, 3) * 3 ? hexs(GUMS)[u < 2 ? 1 : u < 4 ? 2 : u < 6 ? 3 : 5] : null; } : mossCap(.86), pal2:CPAL, cool:function(a, b){ return LV.theme === "peaks" && b < 15 * T ? 1 : 0; } }), X - 3, Y);
+  if (dental()) return;
   for (; k < w / 12; k++) ivy(x, X + 3 + r() * (w - 6), Y + 9, 5 + Math.floor(r() * 12), seed + k, LV.theme === "peaks" && Y < 15 * T);
 }
 // backdrops: a whole hand standing out of the trees, in the colours of the distance
@@ -1861,21 +1884,22 @@ function boneTile(x, tx, ty){
 function drawDisc(e, cam){
   var x = e.x - cam, w = e.n * T, k = e.sq > 0 ? Math.sin(e.sq * 14) * e.sq * 4 : 0, h = e.d === 1 ? 12 : e.d * T - 6, y = e.y + k, bl = 2 + Math.abs(k) * .6;
   if (e.d === 1){ ell(g, x + w / 2, e.y + 15, w * .32, 2, "rgba(20,30,50,.25)"); }
-  g.fillStyle = "#1d4a62"; g.beginPath(); g.roundRect(x - bl, y, w + bl * 2, h, 6); g.fill();
-  g.fillStyle = lin(g, 0, y, 0, y + h, [[0, "#9ff0f4"], [.25, "#4fb8d0"], [1, "#246a88"]]); g.beginPath(); g.roundRect(x - bl + 1.2, y + 1.2, w + bl * 2 - 2.4, h - 2.4, 5); g.fill();
+  var pk = dental(); g.fillStyle = pk ? GUMS[0] : "#1d4a62"; g.beginPath(); g.roundRect(x - bl, y, w + bl * 2, h, 6); g.fill();
+  g.fillStyle = lin(g, 0, y, 0, y + h, pk ? [[0, "#ffd0ce"], [.3, "#f58a98"], [1, "#b8425f"]] : [[0, "#9ff0f4"], [.25, "#4fb8d0"], [1, "#246a88"]]); g.beginPath(); g.roundRect(x - bl + 1.2, y + 1.2, w + bl * 2 - 2.4, h - 2.4, 5); g.fill();
   g.strokeStyle = "rgba(20,70,100,.45)"; g.lineWidth = .8; for (var i = 1; i < 4 && h > 20; i++){ g.beginPath(); g.roundRect(x + i * 3, y + i * 3 + 2, w - i * 6, h - i * 6 - 3, 5); g.stroke(); }
-  ell(g, x + w / 2, y + h * .5, w * .24, h * .22, "rgba(210,255,255," + (.45 + Math.sin(S.t * 3 + e.x) * .12) + ")"); g.fillStyle = "rgba(240,255,255,.85)"; g.fillRect(x + 4, y + 2, w * .5, 1.2);
+  ell(g, x + w / 2, y + h * .5, w * .24, h * .22, (pk ? "rgba(255,225,220," : "rgba(210,255,255,") + (.45 + Math.sin(S.t * 3 + e.x) * .12) + ")"); g.fillStyle = "rgba(240,255,255,.85)"; g.fillRect(x + 4, y + 2, w * .5, 1.2);
   if (e.d === 3 && LV.soil){ var m = 1e9, a = e.x / 2; for (var q = 0; q < e.n * T / 2; q++) m = Math.min(m, LV.soil[a + q] || 1e9); m = Math.floor(m) - 8; var lh = LV.rows * T - m; if (m < 1e8) g.drawImage(LVC, (e.x - 4) * RS, m * RS, (w + 8) * RS, lh * RS, e.x - 4 - cam, m, w + 8, lh); }          // the earth in front of it
 }
 // a giant's rib to walk over
 function drawRib(e, cam){
+  if (dental()){ drawWire(e, cam); return; }
   function path(o){ g.beginPath(); for (var i = -8; i <= e.w + 8; i += 4){ var wx = e.x + i, y = ribY(e, wx) + (i < 0 ? -i * .9 : i > e.w ? (i - e.w) * .9 : 0) + o; if (i === -8) g.moveTo(wx - cam, y); else g.lineTo(wx - cam, y); } g.stroke(); }
   g.lineCap = "round"; g.strokeStyle = "#3a2624"; g.lineWidth = 13.5; path(6.6); g.strokeStyle = "#a88e6a"; g.lineWidth = 11.5; path(6.6); g.strokeStyle = "#dcc79c"; g.lineWidth = 8; path(4.8); g.strokeStyle = "#fff6dc"; g.lineWidth = 2; path(1.4);
   g.fillStyle = "rgba(90,60,40,.4)"; for (var i = 14; i < e.w - 8; i += 26) g.fillRect(snap(e.x + i - cam), snap(ribY(e, e.x + i) + 5 + (i % 3)), 5, 1);
 }
 // a level's skeleton climbs up out of the ground when the player comes near
 function drawRise(e, sx){
-  ell(g, sx, e.y - .5, 9, 2.6, { cave:"#54443a", spine:"#a8946c", peaks:"#6a4628", ribs:"#5a3a40" }[LV.theme] || "#6a4628"); ell(g, sx - 3, e.y - 1.6, 4, 1.4, "rgba(255,230,190,.25)");
+  ell(g, sx, e.y - .5, 9, 2.6, { cave:"#54443a", spine:"#a8946c", peaks:"#6a4628", ribs:"#5a3a40", dental:"#d65873" }[LV.theme] || "#6a4628"); ell(g, sx - 3, e.y - 1.6, 4, 1.4, "rgba(255,230,190,.25)");
   if (e.up <= 0){ ell(g, sx + 3, e.y - 3, 2.6, 2.4, BONE); g.fillStyle = "#2a2018"; g.fillRect(sx + 1.6, e.y - 3.4, 1, 1.2); g.fillRect(sx + 3.8, e.y - 3.4, 1, 1.2); return; }
   var im = SPR.skel[0], h = im.height / RS; g.save(); g.beginPath(); g.rect(sx - 30, e.y - 60, 60, 60); g.clip(); drawSpr(im, sx + Math.sin(S.t * 40) * .5, e.y + .5 + h * (1 - e.up), e.dir < 0); g.restore();
 }
@@ -1931,8 +1955,9 @@ function buildLevelArt(){
   var rnd = mulberry(42), c = mk(LV.cols * T * RS, LV.rows * T * RS), x = c.getContext("2d");
   x.scale(RS, RS); x.lineCap = "round"; x.lineJoin = "round";
   function P(px, py, w, h, col){ x.fillStyle = col; x.fillRect(px, py, w, h); }
-  var cave = LV.theme === "cave", falls = LV.theme === "falls";
+  var teeth = LV.theme === "dental", cave = LV.theme === "cave", falls = LV.theme === "falls";
   var peaks = LV.theme === "peaks", ribs = LV.theme === "ribs", big = LV.theme === "spine" || peaks || ribs;
+  if (teeth) dentArt(x);
   var depthCol = peaks ? [["#8a5a32", "#744826"], ["#64401f", "#54351d"], ["#4a2d1a", "#3e2616"], ["#322012", "#26180e"]] : ribs ? [["#8a5a58", "#6e4448"], ["#5e3a42", "#4a2d38"], ["#42283a", "#35202f"], ["#2c1a28", "#22141f"]] : cave ? [["#7c6656", "#64503f"], ["#5a4638", "#4a382d"], ["#3f3027", "#33261f"], ["#2b201b", "#211815"]] : falls ? [["#7f857a", "#666d64"], ["#5e665f", "#4d5651"], ["#454e4b", "#38423f"], ["#323b3a", "#273030"]] : [["#9a6238", "#7a4a2a"], ["#7a4a2a", "#623a20"], ["#623a20", "#4e2e18"], ["#4e2e18", "#3e2412"]];
   function ground(tx, ty){ return tileAt(tx, ty) === 1; }
   if (peaks){ drawFingers(x); var line = []; for (var q0 = 0; q0 < LV.cols * T / 2; q0++){ var wx0 = q0 * 2, tc0 = Math.floor(wx0 / T), y0 = LV.rows; while (y0 > 0 && LV.g[(y0 - 1) * LV.cols + tc0] === 1) y0--; line.push(y0 < LV.rows ? y0 * T : null); }
@@ -1940,7 +1965,7 @@ function buildLevelArt(){
   if (LV.verts.length) drawSpine(x);          // the soil goes on last, so the bones come up out of it
   for (var ty = 0; ty < LV.rows; ty++) for (var tx = 0; tx < LV.cols; tx++){
     var v = LV.g[ty * LV.cols + tx], X = tx * T, Y = ty * T;
-    if (v === 1){ if (peaks || LV.soil) continue;
+    if (v === 1){ if (peaks || teeth || LV.soil) continue;
       var top = ty > 0 && !ground(tx, ty - 1), depth = 0;
       for (var d = ty - 1; d >= 0 && ground(tx, d); d--) depth++;
       var dc = depthCol[Math.min(3, depth)];
@@ -1970,8 +1995,8 @@ function buildLevelArt(){
         if (!solidAt(tx - 1, ty)){ ell(x, X + 1, Y + 4, 2, 3.5, "#4aa832"); }
         if (!solidAt(tx + 1, ty)){ ell(x, X + 15, Y + 4, 2, 3.5, "#4aa832"); }
       }
-    } else if (v === 8){ if (LV.theme !== "spine" && !peaks) boneTile(x, tx, ty);
-    } else if (v === 2 && big && !ribs){ if (tileAt(tx - 1, ty) !== 2){ var pn = 1; while (tileAt(tx + pn, ty) === 2) pn++; boneShelf(x, X, Y, pn * T, tx * 31 + ty); }
+    } else if (v === 8){ if (LV.theme !== "spine" && !peaks && !teeth) boneTile(x, tx, ty);
+    } else if (v === 2 && (teeth || big && !ribs)){ if (tileAt(tx - 1, ty) !== 2){ var pn = 1; while (tileAt(tx + pn, ty) === 2) pn++; boneShelf(x, X, Y, pn * T, tx * 31 + ty); }
     } else if (v === 2){
       var lft = tileAt(tx - 1, ty) !== 2, rgt = tileAt(tx + 1, ty) !== 2;
       P(X, Y + 1, T, 6.5, lin(x, 0, Y + 1, 0, Y + 7.5, [[0, "#d09050"], [.4, "#9a6232"], [1, "#4e2e14"]]));
@@ -1989,7 +2014,7 @@ function buildLevelArt(){
   }
   // undergrowth decorations on the grass
   var rs = mulberry(9);
-  for (var tx2 = 0; tx2 < LV.cols; tx2++){
+  if (!teeth) for (var tx2 = 0; tx2 < LV.cols; tx2++){
     for (var ty2 = 1; ty2 < LV.rows; ty2++){
       if (!ground(tx2, ty2) || solidAt(tx2, ty2 - 1)) continue;
       if (LV.id === "tut" && (tx2 < 5 || Math.abs(tx2 - TUTX.page) < 2)) break;     // keep the vault step and the pedestal clear
@@ -2446,7 +2471,7 @@ function step(dt){
   P.jbuf = pressed("jump") ? .12 : Math.max(0, P.jbuf - dt);
   P.rbuf = pressed("roll") ? .1 : Math.max(0, P.rbuf - dt);
   var upTap = pressed("up");
-  P.prevBottom = P.y;
+  P.prevBottom = P.y; if (P.slow > 0) P.slow -= dt; if (S.quake > 0) S.quake -= dt;
   floats(dt); if (LV.rumble) rumbleStep(dt);
 
   if (P.climb){ climbStep(dt, dir, U, D); afterMove(dt); return; }
@@ -2459,7 +2484,7 @@ function step(dt){
   } else {
     if (dir) P.face = dir;
     if (!P.ground && dir && dir === Math.sign(P.vx) && Math.abs(P.vx) > RUN){ /* keep roll-jump momentum */ }
-    else P.vx = approach(P.vx, dir * RUN, (P.ground ? (dir ? 900 : 1300) : (dir ? 650 : 220)) * dt);
+    else P.vx = approach(P.vx, dir * RUN * (P.slow > 0 ? .42 : 1), (P.ground ? (dir ? 900 : 1300) : (dir ? 650 : 220)) * dt);
   }
   if (P.rbuf > 0 && P.roll <= 0 && P.ground && P.rollCD <= 0){
     P.roll = .42; P.rbuf = 0; P.rollCD = .2; P.rollJump = true; if (dir) P.face = dir; SFX.play("roll");
@@ -2473,7 +2498,7 @@ function step(dt){
   var g = GRAV; if (P.vy >= 0) P.sprung = false; else if (!held("jump") && !P.sprung) g *= 2.4;
   P.vy = Math.min(MAXF, P.vy + g * dt);
   var fell = P.vy; moveX(dt); moveY(dt);
-  if (P.ground && fell > 120 && LV.theme !== "jungle"){ dsc = onDisc(); if (dsc){ dsc.sq = Math.max(dsc.sq, .6); tipOnce("disc", "SPRINGY DISC", "Jump from a disc to go extra high"); if (held("jump")) boing(dsc); } }
+  if (P.ground && fell > 120 && LV.theme !== "jungle"){ dsc = onDisc(); if (dsc){ dsc.sq = Math.max(dsc.sq, .6); tipOnce("disc", dental() ? "SPRINGY GUMS" : "SPRINGY DISC", "Jump from " + (dental() ? "a gum pad" : "a disc") + " to go extra high"); if (held("jump")) boing(dsc); } }
   var vtx = Math.floor(P.x / T);
   if (P.grabCD <= 0 && tileAt(vtx, Math.floor((P.y - 16) / T)) === 3 && (!P.ground || upTap || U) && Math.abs(P.x - (vtx * T + 8)) < 6){
     P.climb = true; P.roll = 0; P.vx = 0; P.vy = 0; P.x = vtx * T + 8; P.ground = false;
@@ -2586,16 +2611,18 @@ function ribGuardStep(e, dt){
 function afterMove(dt){
   if (S.boss) bossStep(dt);
   if (S.arrows.length) arrowsStep(dt);
+  if (dental()) dentStep();
   LV.zones.forEach(function(z){ if (!z.on && P.x > z.x * T && S.mode === "play" && S.bannerT <= 0){ z.on = true; banner(z.t, z.s); S.bannerT = 2.8; } });
   LV.ents.forEach(function(e){
     if (!e.alive){ if (e.dead){ e.dvy += GRAV * dt; e.y += e.dvy * dt; e.x += e.dvx * dt; } return; }
     if (e.kind === "mover" || e.kind === "slab" || e.kind === "disc" || e.kind === "rib") return;
     e.t += dt;
     if (e.kind === "mdisp" || e.kind === "mgate"){ musEnt(e, dt); return; }
+    if (e.kind === "chomp"){ chompStep(e, dt); return; }
     if (e.kind === "crab" || e.kind === "spiky"){
       var sp = e.kind === "crab" ? 26 : 16;
       var ahead = Math.floor((e.x + e.dir * 8) / T), row = Math.floor(e.y / T);
-      if (solidAt(ahead, row - 1) || !(solidAt(ahead, row) || topAt(ahead, row))) e.dir *= -1;
+      if (solidAt(ahead, row - 1) || !(solidAt(ahead, row) || topAt(ahead, row)) || (dental() && dfoeEdge(e.x + e.dir * 8))) e.dir *= -1;
       e.x += e.dir * sp * dt;
     } else if (e.kind === "skel"){                      // the tutorial skeleton: a slow, steady patrol
       e.x += e.dir * 22 * dt; if (e.x < e.x0 + 8){ e.x = e.x0 + 8; e.dir = 1; } if (e.x > e.x1 + 8){ e.x = e.x1 + 8; e.dir = -1; }
@@ -2606,6 +2633,7 @@ function afterMove(dt){
       if (Math.abs(P.x - e.bx) < 10 && e.by + 6 > P.y - ph() && P.inv <= 0 && S.mode === "play") hurt(e.bx);
       return;
     } else if (e.kind === "xskel"){
+      if (e.form){ dfoeStep(e, dt); return; }
                      // walks in, stops, holds up its film; there is no way past it but the answer
       if (e.flash > 0) e.flash -= dt;
       if (e.walking){ e.x -= 38 * dt; if (e.x <= e.stop){ e.x = e.stop; e.walking = false; SFX.play("clack"); } }
@@ -2747,10 +2775,12 @@ function render(){
   else if (LV.theme === "falls"){ g.drawImage(BG.sky, 0, 0, W, H); tileBg(BG.fFar, .15); tileBg(BG.fMid, .4); drawFalls(); drawShafts(); tileBg(BG.fNear, .7); drawPools(cam); }
   else if (LV.theme === "spine"){ g.drawImage(BG.sSky, 0, 0, W, H); tileBg(BG.sFar, .12); tileBg(BG.sMid, .35); drawShafts(); tileBg(BG.sNear, .65); }
   else if (LV.theme === "peaks"){ var up = LV.rows * T - H - S.camY; g.drawImage(BG.pSky, 0, 0, W, H); tileBg(BG.pFar, .1, snap(up * .07)); tileBg(BG.pMid, .3, snap(up * .2)); g.fillStyle = "#4e8a5a"; g.fillRect(0, H - 6 + up * .2, W, H); tileBg(BG.pNear, .55, snap(up * .34)); var cw = BG.pMist.ww, co = -((S.cam * .42 + S.t * 5) % cw); g.globalAlpha = clamp((up - 40) / 120, 0, .85); if (up > 40) for (; co < W; co += cw) g.drawImage(BG.pMist, snap(co), snap(H - 62 + (230 - up) * .3), cw, 80); g.globalAlpha = 1; }
+  else if (dental()) drawDentBack();
   else if (LV.theme === "ribs"){ tileBg(BG.rFar, .15); drawHeart(); tileBg(BG.rMid, .4); drawShafts(); tileBg(BG.rNear, .7); }
   else { g.drawImage(BG.sky, 0, 0, W, H); tileBg(BG.far, .15); tileBg(BG.mid, .4); drawShafts(); tileBg(BG.near, .7); }
   var camY = snap(S.camY), shx = S.rum > 0 && LV.rumble && S.mode === "play" ? snap(Math.sin(S.t * 55) * 1.3 * Math.min(1, S.rum)) : 0, shy = shx ? snap(Math.sin(S.t * 47) * .9) : 0;
   if (LV.theme === "muscle" && MF.end > S.t){ var ms = MF.end - S.t; shx = snap(Math.sin(S.t * 55) * 1.6 * ms); shy = snap(Math.sin(S.t * 43) * 1.2 * ms); }
+  if (S.quake > 0 && !REDUCED && S.mode === "play") shx = snap(Math.sin(S.t * 55) * 1.1);
   if (S.boss && S.boss.shake > 0 && !REDUCED){ shx = snap(Math.sin(S.t * 60) * 5 * S.boss.shake); shy = snap(Math.sin(S.t * 49) * 4 * S.boss.shake); }
   if (S.boss && S.boss.z > 1){ var bz = S.boss.z; g.setTransform(RS * bz, 0, 0, RS * bz, (shx - S.boss.L * bz) * RS, (shy - (H * bz - H)) * RS); }
   else g.setTransform(RS, 0, 0, RS, shx * RS, (shy - camY) * RS);                                       // from here the level itself
@@ -2787,7 +2817,9 @@ function render(){
     if (e.kind === "mover" || e.kind === "slab"){ if (sx < W && sx > -80) drawFloat(e, cam); return; }
     if (e.kind === "mdisp" || e.kind === "mgate"){ if (sx > -110 && sx < W + 70) drawMusEnt(e, cam); return; }
     if (e.kind === "disc"){ if (sx < W && sx > -80) drawDisc(e, cam); return; }
+    if (e.kind === "chomp"){ if (sx < W + 30 && sx > -30) drawChomp(e, cam); return; }
     if (e.kind === "rib"){ if (sx < W && sx > -e.w) drawRib(e, cam); return; }
+    if (e.form){ if (sx > -190 && sx < W + 120) drawDfoe(e, cam); return; }
     if (e.lv && e.up < 1){ if (sx > -30 && sx < W + 30) drawRise(e, sx); return; }
     if (sx < -30 || sx > W + 30) return;
     var fr = Math.floor(e.t * 6) % 2;
@@ -2802,7 +2834,7 @@ function render(){
       case "plinth":
         if (S.bridgeN === 0){ g.fillStyle = "rgba(95,224,192," + (.16 + Math.sin(S.t * 4) * .08) + ")"; g.beginPath(); g.arc(sx, e.y - 19, 10, 0, 7); g.fill(); }
         drawSpr(SPR.plinth, sx, e.y + .5); break;
-      case "crab": drawSpr(SPR.crab[e.alive ? fr : 0], sx, e.y + .5, e.dir > 0); break;
+      case "crab": drawSpr((e.skin ? SPR[e.skin] : SPR.crab)[e.alive ? fr : 0], sx, e.y + .5, e.dir > 0); break;
       case "spiky": drawSpr(SPR.spiky[fr], sx, e.y + .5, e.dir > 0); break;
       case "bat": drawSpr(SPR.bat[Math.floor(e.t * 8) % 2], sx, e.y, e.dir > 0); break;
       case "skel": shadow(sx, e.y, 7); drawSpr(SPR.skel[Math.floor(e.t * 5) % 4], sx, e.y + .5, e.dir < 0); break;
@@ -2840,7 +2872,8 @@ function render(){
   if (S.rocks.length) drawRocks(cam);
   drawBossFront();
   g.setTransform(RS, 0, 0, RS, 0, 0);
-  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle"){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
+  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (dental()){ drawDentFront(cam); tileBg(BG.dTop, 1.15, 0); } else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle"){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
+  if (S.chart) drawDentChart();
   if (S.portal > 0){ // the rift the radiographer falls through
     var pr = S.portal, px0 = LV.start.x - cam;
     g.fillStyle = "rgba(160,230,255," + pr * .35 + ")"; g.beginPath(); g.ellipse(px0, 28, 26 * pr + 4, 9 * pr + 2, 0, 0, 7); g.fill();
@@ -3413,8 +3446,8 @@ function drawDoor(cam){
 var VO = { buf:{}, loading:false };
 function loadVO(){
   if (VO.loading || !TUT_VOICE || !SFX.ensure() || !window.fetch) return; VO.loading = true;
-  ["f", "fight", "mus"].forEach(function(gk){
-    var u = gk === "fight" ? ASSETS.fight_voice : gk === "mus" ? ASSETS.muscle_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
+  ["f", "fight", "mus", "dent"].forEach(function(gk){
+    var u = gk === "fight" ? ASSETS.fight_voice : gk === "mus" ? ASSETS.muscle_voice : gk === "dent" ? ASSETS.dent_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
     fetchMedia(u)
       .then(function(b){ return new Promise(function(ok, no){ SFX.ctx.decodeAudioData(b, ok, no); }); })
       .then(function(buf){ VO.buf[gk] = buf; }).catch(function(){});
@@ -3424,10 +3457,10 @@ function heroPort(){ return ASSETS.port_hero || ""; }
 // bark(id): play one line; resolves when it is done. An "optional" line is dropped if another is playing.
 function bark(id, optional){
   return new Promise(function(res){
-    var fv = FIGHT_VOICE && FIGHT_VOICE[id], mv = LV.id === "mm" && MUSV && MUSV[id], L = mv || fv || TUT_VOICE && TUT_VOICE[id];
+    var fv = FIGHT_VOICE && FIGHT_VOICE[id], mv = LV.id === "mm" && MUSV && MUSV[id], dv = DENTV && DENTV[id], L = mv || fv || dv || TUT_VOICE && TUT_VOICE[id];
     if (!L || (optional && S.bark) || (S.tut && !tutLive())){ res(); return; }
     if (S.bark) barkEnd();
-    var gk = "f", seg = L[gk], buf = VO.buf[mv ? "mus" : fv ? "fight" : gk], d = seg ? seg[1] : 0, node = null;
+    var gk = "f", seg = L[gk], buf = VO.buf[mv ? "mus" : fv ? "fight" : dv ? "dent" : gk], d = seg ? seg[1] : 0, node = null;
     if (buf && SFX.on && seg){
       node = SFX.ctx.createBufferSource(); node.buffer = buf; node.connect(SFX.ctx.destination);
       node.start(0, seg[0], seg[1]); MUS.duck(true);
@@ -3727,7 +3760,7 @@ function endTutorial(){
   S.tut = null; S.jas = null; hidePrompt(); barkEnd(); if (SFX.ctx) MUS.track(false);
   $("bSkip").hidden = true; $("bSkip").innerHTML = "Skip &#9656;&#9656;"; $("bGloss").hidden = true; $("gloss").classList.remove("on"); $("quiz").classList.remove("mus"); $("dlgPort").classList.remove("here");
 }
-function loadLevel(id){
+function loadLevel(id){ S.chart = null;
   buildLevel(id); buildLevelArt();
   S.doorK = 0; S.doorT = -1; S.bridgeN = 0; S.bridgeT = -1; S.cp = null; S.parts = []; S.bones = []; S.arrows = []; S.pages = {}; S.rocks = []; S.rum = 0; S.rumT = 6;
   resetPlayer(LV.start); S.cam = 0; hud();
@@ -4048,7 +4081,38 @@ var FOSSIL = {
     ["The eleventh rib is a floating rib, like the twelfth: its front end is free.", "In the chest, each pair of ribs has the same number as a vertebra it joins. This pair joins T11."]],
   ch_rib12:["CT", "CT: lower ribs, several coronal slices combined, seen from the front.", "The last one! Which rib is glowing?", ["Twelfth rib", "First rib", "Seventh rib", "Second rib"],
     { "First rib":"at the very top of the chest", "Seventh rib":"higher up, and it reaches the sternum", "Second rib":"near the top of the chest" }, "Count from the bottom.",
-    ["The twelfth rib is the lowest. Ribs 11 and 12 are floating ribs: they don't join anything at the front.", "The lower ribs help to protect the kidneys, which lie just in front of them."]]
+    ["The twelfth rib is the lowest. Ribs 11 and 12 are floating ribs: they don't join anything at the front.", "The lower ribs help to protect the kidneys, which lie just in front of them."]],
+  // 1-7 the giant's mouth. Tooth numbers are FDI: said one digit at a time
+  dn_quad3:["OPG", "OPG: both jaws laid out flat. The patient’s right is on the left of the image.", "This is an OPG, a wide X-ray of both jaws. Which quadrant is glowing?", ["Quadrant 3 (lower left)", "Quadrant 1 (upper right)", "Quadrant 2 (upper left)", "Quadrant 4 (lower right)"],
+    { "Quadrant 1 (upper right)":"at the top, on the left of the image", "Quadrant 2 (upper left)":"straight above it, in the upper jaw", "Quadrant 4 (lower right)":"in the lower jaw too, but on the left of the image" }, "Left and right are the patient’s, not yours.",
+    ["The mouth is split into four quadrants. The first digit of a tooth number is the quadrant.", "From the patient’s upper right: 1, 2, then 3 at the lower left and 4 at the lower right."]],
+  dn_t36:["OPG", "OPG, close up: lower left side. The front of the mouth is on the left.", "The two teeth behind it are 37 and 38. Which tooth is glowing?", ["36 (three six)", "46 (four six)", "26 (two six)", "33 (three three)"],
+    { "46 (four six)":"its partner on the patient’s right", "26 (two six)":"straight above it, in the upper jaw", "33 (three three)":"the canine, much nearer the front" }, "Lower left is quadrant three. Count back from the middle.",
+    ["Tooth 36 is the lower left first molar: quadrant three, sixth from the middle.", "First molars come through at about six years old. This one has two roots, one in front of the other."]],
+  dn_t21:["Cone beam CT", "Cone beam CT: one axial slice through the upper teeth. The front is at the top, and the patient’s right is on the left.", "A cone beam CT slice of the upper teeth. Which tooth is glowing?", ["21 (two one)", "11 (one one)", "31 (three one)", "22 (two two)"],
+    { "11 (one one)":"its neighbour, just across the midline", "31 (three one)":"in the lower jaw, so not on this slice", "22 (two two)":"the next one along, a bit smaller" }, "It’s right beside the midline, on the patient’s left.",
+    ["Tooth 21 is the upper left central incisor. Say “two one”, not “twenty-one”.", "Cone beam CT uses a cone-shaped X-ray beam and one turn round the head. It shows teeth and jaws in fine detail.", "The very bright teeth on the right of the image have metal fillings or crowns. They cause the streaks."]],
+  dn_t12:["OPG", "OPG, close up: upper front teeth. The patient’s right is on the left.", "The gap in the middle of the front teeth is the midline. Which tooth is glowing?", ["12 (one two)", "11 (one one)", "22 (two two)", "42 (four two)"],
+    { "11 (one one)":"the bigger tooth beside it, next to the midline", "22 (two two)":"its partner, on the other side of the midline", "42 (four two)":"in the lower jaw" }, "It’s the second tooth from the midline.",
+    ["Tooth 12 is the upper right lateral incisor. Say “one two”, not “twelve”.", "The big central incisor, 11, sits between it and the midline."]],
+  dn_enamel:["Cone beam CT", "Cone beam CT: one coronal slice through a lower canine (33).", "This slice cuts a tooth from top to bottom. Which layer is glowing?", ["Enamel", "Dentine", "Pulp", "Root"],
+    { Dentine:"the grey layer under it, which makes up most of the tooth", Pulp:"the dark channel down the middle", Root:"the long part, set in the jaw bone" }, "It’s the outer cap, and the brightest part.",
+    ["Enamel covers the crown. It’s the hardest substance in the body.", "It’s nearly all mineral, so it stops more X-rays than dentine or bone and looks the whitest."]],
+  dn_t37:["OPG", "OPG, close up: lower left side. The front of the mouth is on the left.", "This patient has no wisdom teeth, so this is the last tooth. Which one is glowing?", ["37 (three seven)", "47 (four seven)", "27 (two seven)", "34 (three four)"],
+    { "47 (four seven)":"its partner on the patient’s right", "27 (two seven)":"above it, in the upper jaw", "34 (three four)":"further forward: the first premolar" }, "Lower left, and seventh from the middle.",
+    ["Tooth 37 is the lower left second molar. Say “three seven”, never “thirty-seven”.", "It has had root canal treatment. The bright lines down the roots are the filling material."]],
+  dn_t48:["OPG", "OPG, close up: lower right side. The front of the mouth is on the right.", "A 16-year-old’s OPG. This tooth is stuck behind its neighbour. Which one is glowing?", ["48 (four eight)", "47 (four seven)", "38 (three eight)", "18 (one eight)"],
+    { "47 (four seven)":"the tooth it’s stuck behind", "38 (three eight)":"its partner on the patient’s left", "18 (one eight)":"the wisdom tooth above, in the upper jaw" }, "It’s the last one, eighth from the middle.",
+    ["Tooth 48 is the lower right third molar, or wisdom tooth.", "It’s tipped forward against the tooth in front, so it can’t come through properly. That’s an impacted tooth."]],
+  dn_pulp:["Cone beam CT", "Cone beam CT: one coronal slice through an upper canine (23).", "Another tooth cut from top to bottom. Which part is glowing?", ["Pulp", "Enamel", "Dentine", "Crown"],
+    { Enamel:"the bright layer over the crown, at the bottom here", Dentine:"the grey layer all round it", Crown:"the part outside the gum, at the bottom here" }, "It’s soft tissue, so it looks dark.",
+    ["The pulp holds the tooth’s nerve and blood vessels. In the root, it runs through the root canal.", "In root canal treatment, the pulp is taken out and the space is filled."]],
+  dn_t75:["OPG", "OPG, close up: lower left side of a 9-year-old. The front of the mouth is on the left.", "This is a baby tooth, with an adult tooth growing under it. Which one is glowing?", ["75 (seven five)", "35 (three five)", "85 (eight five)", "36 (three six)"],
+    { "35 (three five)":"the adult tooth waiting underneath it", "85 (eight five)":"its partner on the patient’s right", "36 (three six)":"the adult molar just behind it" }, "Baby teeth use quadrants five to eight. Lower left is seven.",
+    ["Tooth 75 is the lower left second baby molar.", "Its roots melt away as the adult tooth pushes up. Then it gets wobbly and falls out."]],
+  dn_condyle:["OPG", "OPG, close up: the patient’s left jaw joint. The front is on the left.", "An OPG shows the jaw joint too. Which part of the mandible is glowing?", ["Condyle", "Coronoid process", "Angle of the mandible", "Body of the mandible"],
+    { "Coronoid process":"the thinner point of bone in front of it", "Angle of the mandible":"the corner at the bottom of the jaw, near the ear", "Body of the mandible":"the part that holds the lower teeth" }, "It’s the rounded top that sits in the joint.",
+    ["The condyle fits under the skull at the temporomandibular joint (TMJ), just in front of the ear.", "When you open wide, it turns and then slides forward."]]
 };
 for (var fz in FOSSIL){ var fd = FOSSIL[fz];
   PUZZLES["ff_" + fz] = { kick:fd[0].toUpperCase() + " CHALLENGE", film:"ff_" + fz, highlight:fz, caption:fd[1], prompt:fd[2], options:fd[3], answer:fd[3][0], where:fd[4], hint:fd[5], explain:fd[6], go:"Crumble the skeleton" };
@@ -4096,6 +4160,7 @@ var QBANK = [
 // who's asking: each enemy has a name and a line for the card
 var FOES = {
   crab:{ name:"Knuckle Crab", line:"Clack clack! Answer me this, or get pinched!" },
+  sugar:{ name:"Sugar Bug", line:"Sticky, sweet and never brushed! Answer me!" },
   bat:{ name:"Vertebat", line:"Skreee! Prove you know your bones!" },
   spiky:{ name:"Osteophyte", line:"Grrr. Think you're sharp? Let's see." },
   marksman:{ name:"Marrow Marksman", line:"You dodged my arrows. Now dodge this!" },
@@ -4145,7 +4210,7 @@ function drawFoe(cx, kind){
 }
 var QZ = null, BAG = [];
 function nextQuestion(){
-  if (!BAG.length) BAG = shuffle(QBANK);
+  var bank = dental() ? DBANK : QBANK; if (!BAG.length || BAG.of !== bank){ BAG = shuffle(bank); BAG.of = bank; }
   return BAG.pop();
 }
 // ctx.kind: "bridge" (retry until right) or "foe" (one answer: right defeats it, wrong costs a heart)
@@ -4158,7 +4223,7 @@ function openQuiz(q, ctx){
   }
   QZ = { q:q, ctx:ctx, tries:0, done:false, right:false };
   S.mode = "quiz"; if (!S.tut) MUS.duck(true); hint(""); KEY = {}; PAD = {};
-  var foe = ctx.kind === "foe" ? FOES[ctx.e.kind] : null;
+  var foe = ctx.kind === "foe" ? FOES[ctx.e.skin || ctx.e.kind] : null;
   $("qKick").textContent = foe ? foe.name.toUpperCase() + " CHALLENGE" : q.kick;
   $("qPrompt").textContent = q.prompt;
   $("qCap").textContent = q.highlight ? (q.caption || "Atlas plate: adult skeleton, anterior view. Concept drawing.") : foe ? "“" + foe.line + "”" : "";
@@ -4166,7 +4231,7 @@ function openQuiz(q, ctx){
   var qc = $("qCv"), fq = q.film ? FILMS[q.film] : null, vw = q.view || (fq ? [0, 0, fq.w, fq.h] : null), wide = fq && vw[2] - vw[0] > vw[3] - vw[1]; qc.width = fq ? (wide ? 780 : 480) : 240; qc.height = fq ? Math.round(qc.width * (vw[3] - vw[1]) / (vw[2] - vw[0])) : 336; qc.style.aspectRatio = fq ? qc.width + "/" + qc.height : "";
   $("quiz").classList.toggle("film", !!q.film); $("quiz").classList.toggle("wide", !!wide);
   if (q.film){ var fz = qc.width / (vw[2] - vw[0]); drawFilm(qc.getContext("2d"), q.film, -vw[0] * fz, -vw[1] * fz, fq.w * fz, fq.h * fz, q.highlight); }
-  else if (q.highlight) drawSkeleton($("qCv").getContext("2d"), q.highlight); else drawFoe($("qCv").getContext("2d"), ctx.e.kind);
+  else if (q.highlight) drawSkeleton($("qCv").getContext("2d"), q.highlight); else drawFoe($("qCv").getContext("2d"), ctx.e.skin || ctx.e.kind);
   var box = $("qOpts"); box.innerHTML = "";
   shuffle(q.options).forEach(function(o, i){
     var b = document.createElement("button"); b.innerHTML = "<kbd>" + (i + 1) + "</kbd>" + esc(o); b.dataset.o = o;
@@ -4178,6 +4243,7 @@ function openQuiz(q, ctx){
 function esc(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 function theBone(o){                                     // "The femur", "A rib", "C5", "The axis (C2)"
   if (/^[CTLS]\d/.test(o)) return o;
+  if (/^\d\d/.test(o)) return "Tooth " + o; if (/^Quadrant/.test(o)) return o;
   return (/^rib$|vertebra$|^sesamoid|^thoracic/i.test(o) ? "A " : "The ") + o.charAt(0).toLowerCase() + o.slice(1);
 }
 function answer(b){
@@ -4190,7 +4256,7 @@ function answer(b){
     all.forEach(function(x){ if (x !== b) x.disabled = true; });
     var ex = Array.isArray(q.explain) ? q.explain : [q.explain];
     $("qFb").innerHTML = '<b class="y">Correct: ' + esc(q.answer) + "</b><ul>" + ex.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
-    $("qGo").innerHTML = foe ? "Defeat the " + esc(FOES[QZ.ctx.e.kind].name) + " &#9654;" : esc(q.go || "Rebuild the bridge") + " &#9654;";
+    $("qGo").innerHTML = foe ? "Defeat the " + esc(FOES[QZ.ctx.e.skin || QZ.ctx.e.kind].name) + " &#9654;" : esc(QZ.ctx.e && QZ.ctx.e.form ? "Defeat the " + DFOE[QZ.ctx.e.form].name : q.go || "Rebuild the bridge") + " &#9654;";
     $("qGo").hidden = false; $("qGo").focus({ preventScroll:true }); if (boss) bossRight();
   } else if (boss){
     QZ.done = true; SFX.play("wrong"); bossWrong();
@@ -4215,7 +4281,7 @@ function closeQuiz(){
   if (z.ctx.set && z.ctx.i < z.ctx.set.steps.length - 1){ z.ctx.i++; openQuiz(z.ctx.set, z.ctx); return; }
   if (z.ctx.kind === "boss"){ if (S.boss) bossAfter(z.right); return; }
   if (z.ctx.kind === "door"){ S.doorT = 0; SFX.play("grind"); SFX.play("magic"); say_live("The carved door opens"); return; }
-  if (z.ctx.kind === "xskel"){ crumble(z.ctx.e); LV.ents.forEach(function(q){ if (q.kind === "gate" && q.quiz === z.ctx.e.quiz){ q.open = true; SFX.play("grind"); } }); if (z.ctx.e.lv){ S.named++; if (z.tries === 1) S.first++; S.cp = { x:P.x, y:P.y }; hud(); if (S.named === LV.films) banner("ALL IMAGES NAMED", S.first + " of " + LV.films + " first time"); } say_live("The skeleton crumbles into a pile of bones"); return; }
+  if (z.ctx.kind === "xskel"){ var frm = z.ctx.e.form; if (frm) dfoeBreak(z.ctx.e); else crumble(z.ctx.e); LV.ents.forEach(function(q){ if (q.kind === "gate" && q.quiz === z.ctx.e.quiz){ q.open = true; SFX.play("grind"); } }); if (z.ctx.e.lv){ S.named++; if (z.tries === 1) S.first++; S.cp = { x:P.x, y:P.y }; hud(); if (S.named === LV.films) banner("ALL IMAGES NAMED", S.first + " of " + LV.films + " first time"); } say_live(frm ? DFOE[frm].end : "The skeleton crumbles into a pile of bones"); if (dental() && z.ctx.e.quiz) bark(z.ctx.e.quiz.replace("ff_dn_", "dt_")); return; }
   if (z.ctx.kind === "bridge"){
     S.bridgeT = 0; S.bridgeN = 0;
     if (z.tries === 1) unlock("pick");
@@ -4224,7 +4290,7 @@ function closeQuiz(){
   }
   var e = z.ctx.e;
   S.asked++;
-  if (z.right){ S.beaten++; kill(e, P.x < e.x ? 1 : -1); P.inv = .5; say_live(FOES[e.kind].name + " defeated"); }
+  if (z.right){ S.beaten++; kill(e, P.x < e.x ? 1 : -1); P.inv = .5; say_live(FOES[e.skin || e.kind].name + " defeated"); }
   else hurt(e.x, true);
 }
 function challenge(e){
@@ -4246,6 +4312,7 @@ var MARKERS = [
   { id:"disc", title:"Got Your Back", sub:"Cleared Fossil Falls: Disc Jockey", img:"mDisc" },
   { id:"hand", title:"High Five", sub:"Cleared Fossil Falls: Phalanx Peaks", img:"mHand" },
   { id:"rumble", title:"Rib-Roaring Success", sub:"Cleared Fossil Falls: Ribcage Rumble", img:"mRibs" },
+  { id:"tooth", title:"Nothing but the Tooth", sub:"Cleared Fossil Falls: Open Wide", img:"mTooth" },
   { id:"marrow", title:"A Marrow Victory", sub:"Beat Katrina Stone and the Marrow Master", img:"mMarrow" },
   { id:"muscle", title:"Muscle Memory", sub:"Finished the Muscle Mayhem tutorial: What’s in a Name?", img:"mMuscle" },
   { id:"picture", title:"Picture Perfect", sub:"Named all ten images in a level first time", img:"mFilm" }
@@ -4567,7 +4634,7 @@ function newRun(id){
 var READY = false;
 async function startGame(id, from){
   if (!READY || (S.mode !== "title" && S.mode !== "end") || (ED && !id)) return;
-  $("ed").classList.remove("on"); $("edBar").hidden = !(ED && LEVELS[id]); $("edNext").textContent = LEVELS[id] && LEVELS[id].boss ? "Win this round ▶" : "Next skeleton ▶";
+  $("ed").classList.remove("on"); $("edBar").hidden = !(ED && LEVELS[id]); $("edNext").textContent = LEVELS[id] && LEVELS[id].boss ? "Win this round ▶" : "Next image ▶";
   $("title").classList.remove("on"); $("end").classList.remove("on"); $("bMenu").hidden = false;
   SFX.ensure();
   if (id === "w2"){ if (ED){ $("title").classList.remove("on"); } newRun("1-1"); await startWorld2(true); return; }
@@ -4595,7 +4662,7 @@ async function startGame(id, from){
   }
   if (LEVELS[LV.id].boss){ bossLevel(from); return; }
   P.ground = true; await fade(0);
-  S.portal = 0; S.mode = "play"; banner("FOSSIL FALLS", LV.id + "  " + LV.name); MUS.track(LV.theme);
+  S.portal = 0; S.mode = "play"; banner("FOSSIL FALLS", LV.id + "  " + LV.name); MUS.track(LV.theme); if (dental()) loadVO();
 }
 // "An Unwelcome Visitor": Katrina on her crag, Dr Dissection through a portal (after Fossil Falls 1-3)
 async function visitorCutscene(){
@@ -4659,8 +4726,8 @@ function edNext(){                                                // clears the 
   if (LV.id === "mm"){ edNextMuscle(); return; }
   if (S.mode !== "play") return;
   function left(){ return LV.ents.filter(function(e){ return e.kind === "xskel" && e.alive; }).sort(function(a, b){ return a.x - b.x; }); }
-  var q = left(), e = q[0]; if (e && Math.abs(P.x - e.x) < 100 && Math.abs(P.y - e.y) < 60){ e.alive = false; e = q[1]; }
-  resetPlayer(e ? { x:e.x - 78, y:e.y } : { x:LV.hutX - 70, y:(LV.rows - 3) * T }); P.inv = 1.2; S.cp = { x:P.x, y:P.y }; S.arrows = []; S.cam = clamp(P.x - W / 2, 0, LV.cols * T - W);
+  var q = left(), e = q[0]; if (e && Math.abs(P.x - e.x) < (e.form ? 210 : 100) && Math.abs(P.y - e.y) < 60){ e.alive = false; e = q[1]; }
+  resetPlayer(e ? { x:e.form ? e.left + 14 : e.x - 78, y:e.y } : { x:LV.hutX - 70, y:(LV.rows - 3) * T }); P.inv = 1.2; S.cp = { x:P.x, y:P.y }; S.arrows = []; S.cam = clamp(P.x - W / 2, 0, LV.cols * T - W);
 }
 function edMenu(){
   function add(box, name, sub, fn){ var b = document.createElement("button"); b.textContent = name; var t = document.createElement("small"); t.textContent = sub; b.appendChild(t); b.onclick = fn; b.disabled = !fn; $(box).appendChild(b); }
@@ -4689,6 +4756,7 @@ $("eTitle").onclick = showTitle;
 $("bMenu").onclick = function(){ if (S.mode === "quiz" || S.dlg || CINE || VIDC) return; QZ = null; showTitle(); };
 
 /*__MUSCLE_JS__*/
+/*__DENTAL_JS__*/
 
 /* ======================================================================
    INPUT
@@ -4767,6 +4835,10 @@ document.addEventListener("touchstart", function once(){ if (!TOUCH){ TOUCH = tr
    ====================================================================== */
 // every medical image in the game: what, who, link, link text, licence, licence link. All allow commercial use.
 var IMAGE_CREDITS = [
+  ["OPG: quadrant 3, teeth 12, 36 and 48 (1-7)", "Adapted from: Coronation Dental Specialty Group. Basic panoramic radiograph. Cropped, contrast adjusted, outlined by eye.", "https://commons.wikimedia.org/wiki/File:Basic_panoramic_radiograph.jpg", "Wikimedia Commons", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"],
+  ["OPG: baby tooth 75 (1-7)", "Adapted from: Coronation Dental Specialty Group. Mixed dentition pan. Cropped, contrast adjusted, outlined by eye.", "https://commons.wikimedia.org/wiki/File:Mixed_dentition_pan.jpg", "Wikimedia Commons", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"],
+  ["OPG: tooth 37 and condyle (1-7)", "Adapted from: Fretes López VR, Adorno CG, Mello Román JC, Vázquez Noguera JL, Gariba Silva R, Legal-Ayala H, Mello-Román JD, Escobar Torres RD, Facon J (2021). Panoramic radiography database, image 379. Zenodo. Cropped, contrast adjusted, outlined by eye.", "https://doi.org/10.5281/zenodo.4457648", "doi:10.5281/zenodo.4457648", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["Cone beam CT: tooth 21, enamel and pulp (1-7)", "Adapted from: Wang Y, et al. (2024). STS-3D-Tooth dataset, scan ROI_L_019, one slice each. Zenodo. Described in Scientific Data 12, 117 (2025), doi:10.1038/s41597-024-04306-9. Windowed, cropped, enlarged; tooth 21 outlined from the dataset’s mask, enamel and pulp by eye.", "https://doi.org/10.5281/zenodo.10597292", "doi:10.5281/zenodo.10597292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   ["Wrist X-ray", "Häggström M. X-ray of normal wrist by dorsoplantar projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_wrist_by_dorsoplantar_projection_(crop).jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["Knee X-ray", "Häggström M. X-ray of a normal knee by lateral projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_lateral_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["Ankle X-ray", "Häggström M. X-ray of normal ankle, lateral.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_lateral.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
@@ -4818,7 +4890,7 @@ function footer(){
 }
 (async function boot(){
   try { await Promise.race([document.fonts.load("700 20px 'Pixelify Sans'"), new Promise(function(r){ setTimeout(r, 1500); })]); } catch (e){}
-  await buildSprites(); buildBackdrop(); buildThemes(); buildGiant(); buildAtmos(); buildCineArt(); buildLevel(); buildLevelArt();
+  await buildSprites(); buildBackdrop(); buildThemes(); buildGiant(); buildDental(); buildAtmos(); buildCineArt(); buildLevel(); buildLevelArt();
   MARKERS.forEach(function(m){ MARKIMG[m.id] = spriteURL(SPR[m.img], 4); });
   $("hTokImg").src = SPR.token.toDataURL();
   $("hLogo").src = ASSETS.logo_mark || ""; $("achLogo").src = ASSETS.logo_mark || "";

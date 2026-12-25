@@ -116,6 +116,11 @@ def main():
     if (au / "muscle_voice.json").exists() and (au / "muscle_voice.mp3").exists():
         assets["muscle_voice"] = "assets/audio/muscle_voice.mp3" if preview else AUDIO_URL.format("muscle_voice.mp3")
         mus_voice = (au / "muscle_voice.json").read_text(encoding="utf-8")
+    # Jasper's tooth-number lesson in 1-7 (cinematic/voice/dent_gen.py)
+    dent_voice = "null"
+    if (au / "dent_voice.json").exists() and (au / "dent_voice.mp3").exists():
+        assets["dent_voice"] = "assets/audio/dent_voice.mp3" if preview else AUDIO_URL.format("dent_voice.mp3")
+        dent_voice = (au / "dent_voice.json").read_text(encoding="utf-8")
     # the tutorial level's music loop (cinematic/voice/music_pack.py)
     if (au / "tut_music.mp3").exists():
         f = au / "tut_music.mp3"
@@ -123,7 +128,7 @@ def main():
     # a loop for each Fossil Falls setting (cinematic/voice/level_music.py)
     for f in sorted(au.glob("music_*.mp3")):
         assets[f.stem] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
-    src = (ROOT / "game.html").read_text(encoding="utf-8").replace("/*__MUSCLE_JS__*/", (ROOT / "src" / "muscle.js").read_text(encoding="utf-8")).replace("/*__MUSCLES__*/null", mus_data).replace("/*__MUSCLE_VOICE__*/null", mus_voice)
+    src = (ROOT / "game.html").read_text(encoding="utf-8").replace("/*__MUSCLE_JS__*/", (ROOT / "src" / "muscle.js").read_text(encoding="utf-8")).replace("/*__DENTAL_JS__*/", (ROOT / "src" / "dental.js").read_text(encoding="utf-8") + (ROOT / "src" / "dental_foes.js").read_text(encoding="utf-8")).replace("/*__DENT_VOICE__*/null", dent_voice).replace("/*__MUSCLES__*/null", mus_data).replace("/*__MUSCLE_VOICE__*/null", mus_voice)
     out = (src.replace("/*__ASSETS__*/{}", json.dumps(assets)).replace("/*__MUSIC_LEN__*/{}", (au / "music.json").read_text()).replace("/*__CINE_TIMING__*/null", timing)
            .replace("/*__TUT1_TIMING__*/null", tut_timing).replace("/*__TUT_VOICE__*/null", tut_voice).replace("/*__FIGHT_VOICE__*/null", fight_voice)
            .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing).replace("/*__B1_TIMING__*/null", b1_timing).replace("/*__B2_TIMING__*/null", b2_timing).replace("/*__M1_TIMING__*/null", m1_timing).replace("/*__FP_TIMING__*/null", fp_timing)

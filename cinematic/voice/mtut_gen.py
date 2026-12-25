@@ -93,13 +93,14 @@ LINES = [
     ('me_10', J, "[mock disappointed, then playful] Aw, you've heard that one already? I was going to say, mind your tendons!"),
 ]
 KEY = {J: J, R: 'f'}
+OUT_DIR, PACK = 'mtut_out', 'muscle_voice'                          # dent_gen.py sets its own
 
 
 def main():
     import tut_pack as TP, tut_gen as TG
     from jasper_mix import stretch, TEMPO
     from mix import decode, level, SR
-    gen.OUT = os.path.join(HERE, 'mtut_out')                       # jasper_mix points it elsewhere
+    gen.OUT = os.path.join(HERE, OUT_DIR)                          # jasper_mix points it elsewhere
     gen.VOICES.update(jasper='kAXSxs17BYwCxcleeuLV')
     gen.STABILITY.update(f=0.0, jasper=0.0)
     os.makedirs(gen.OUT, exist_ok=True)
@@ -116,10 +117,10 @@ def main():
         index[lid] = {'who': who, 'text': plain, 'f': [round(t, 3), round(len(x) / SR, 3)], 'say': round(len(x) / SR, 3), 'env_f': TP.envelope(x)}
         parts += [x, np.zeros(int(SR * .25), np.float32)]
         t += len(x) / SR + .25
-    path = os.path.join(TP.OUT, 'muscle_voice.mp3')
+    path = os.path.join(TP.OUT, PACK + '.mp3')
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '80k', path], stdin=subprocess.PIPE)
     p.communicate(np.concatenate(parts).astype(np.float32).tobytes())
-    json.dump(index, open(os.path.join(TP.OUT, 'muscle_voice.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump(index, open(os.path.join(TP.OUT, PACK + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print(f'{len(index)} lines, {t:.0f} s, {os.path.getsize(path) // 1024} KB; longest', sorted(((v["say"], k) for k, v in index.items()), reverse=True)[:5])
 
 

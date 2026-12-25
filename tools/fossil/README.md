@@ -9,3 +9,5 @@ Working scripts behind `assets/xray/ff_*.jpg` and their outlines, kept for refer
 Sources and licences: `assets/xray/SOURCES.md`.
 
 For 1-4 to 1-6: `cut3.py` and `cut4.py` cut the slices and trace the outlines, `fin3.py` writes the images and adds them to `films.json`. They were run from a working folder, so check the paths at the top first. `cut5.py`, `cut6.py` and `fin4.py` made the ten later replacements, when every question was changed to a bone.
+
+For 1-7: `dent.py` crops the OPGs, cuts the cone beam CT slices and holds the hand-placed outlines (run with `w` to write the images and `films.json`). It expects the originals in `imaging/` and the scan and its labels as `ct.npy` and `lb.npy`.
