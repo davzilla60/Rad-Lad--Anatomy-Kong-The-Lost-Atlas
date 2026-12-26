@@ -1,0 +1,144 @@
+{
+ "length": 98.125,
+ "beats": {
+  "wake": 3.4,
+  "notice": 5.0,
+  "stop": 6.9,
+  "weave": 5.6,
+  "woven": 8.9,
+  "open": 9.15,
+  "opened": 10.6,
+  "near": 15.48,
+  "near_end": 17.08,
+  "look": 16.98,
+  "dust": 20.2,
+  "form": 20.95,
+  "formed": 22.15,
+  "step": 22.7,
+  "tap3": 22.15,
+  "screen": 21.8,
+  "banana": 24.5,
+  "ridiculous": 28.52,
+  "feel": 29.92,
+  "turn": 30.32,
+  "wave": 35.33,
+  "closed": 35.98,
+  "boss": 45.228,
+  "nerves": 63.54,
+  "branch": 63.44,
+  "branch_end": 68.99,
+  "reward": 78.68,
+  "ask": 87.92,
+  "loop": 94.125
+ },
+ "lines": [
+  {
+   "n": 0,
+   "who": "hero",
+   "mood": "awe",
+   "id": "ng_00",
+   "start": 11.6,
+   "end": 15.38,
+   "text": "Whoa... what is that?"
+  },
+  {
+   "n": 1,
+   "who": "hero",
+   "mood": "neutral",
+   "id": "ng_01",
+   "start": 17.28,
+   "end": 19.8,
+   "text": "Jasper? Are you around?"
+  },
+  {
+   "n": 2,
+   "who": "jasper",
+   "mood": "delight",
+   "id": "ng_02",
+   "start": 23.3,
+   "end": 29.47,
+   "text": "Ha ha ha! Rub the screen with a banana? Ridiculous!"
+  },
+  {
+   "n": 3,
+   "who": "jasper",
+   "mood": "wry",
+   "id": "ng_03",
+   "start": 30.42,
+   "end": 35.58,
+   "text": "Oh! Sorry, my friend. I got a little distracted."
+  },
+  {
+   "n": 4,
+   "who": "hero",
+   "mood": "neutral",
+   "id": "ng_04",
+   "start": 36.68,
+   "end": 41.78,
+   "text": "Jasper, what is this portal? It doesn't look like one of Doctor Dissection's."
+  },
+  {
+   "n": 5,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "ng_05",
+   "start": 42.18,
+   "end": 47.5,
+   "text": "No, it ain't one of his. This one leads to an optional boss."
+  },
+  {
+   "n": 6,
+   "who": "hero",
+   "mood": "shocked",
+   "id": "ng_06",
+   "start": 47.75,
+   "end": 49.4,
+   "text": "An optional boss?"
+  },
+  {
+   "n": 7,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "ng_07",
+   "start": 49.95,
+   "end": 59.55,
+   "text": "Ya see, anatomy doesn't exist on its own. Sometimes it's important to learn one piece, because it links to another."
+  },
+  {
+   "n": 8,
+   "who": "jasper",
+   "mood": "delight",
+   "id": "ng_08",
+   "start": 60.05,
+   "end": 65.79,
+   "text": "Take the openings in the skull. Nerves come out through them!"
+  },
+  {
+   "n": 9,
+   "who": "jasper",
+   "mood": "wry",
+   "id": "ng_09",
+   "start": 67.79,
+   "end": 72.01,
+   "text": "The boss in there will test what you know about those nerves."
+  },
+  {
+   "n": 10,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "ng_10",
+   "start": 72.41,
+   "end": 87.37,
+   "text": "Now, it's a harder challenge, so it's entirely up to you. But there may be a reward for those who succeed. A little something to help you on your journey."
+  },
+  {
+   "n": 11,
+   "who": "jasper",
+   "mood": "delight",
+   "id": "ng_11",
+   "start": 87.92,
+   "end": 91.92,
+   "text": "So, whaddya say? Do you want to challenge the boss?"
+  }
+ ]
+}

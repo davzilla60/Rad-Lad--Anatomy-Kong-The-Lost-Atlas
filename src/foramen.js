@@ -114,9 +114,9 @@ function loadForam(){
   Object.keys(FORD).forEach(function(k){ FIM[k] = {}; ["b", "r", "n"].forEach(function(p){ var u = ASSETS["for_" + k + "_" + p]; if (!u) return;
     fetchMedia(u).then(function(b){ return loadImg(URL.createObjectURL(new Blob([b], { type:"image/webp" }))); }).catch(function(){ return loadImg(u); }).then(function(i){ FIM[k][p] = i; }, function(){}); }); });
 }
-if (FORD) Object.keys(FORD).forEach(function(k){ PUZZLES["ff_fo_" + k].model = k; });
+if (FORD) Object.keys(FORD).forEach(function(k){ if (PUZZLES["ff_fo_" + k]) PUZZLES["ff_fo_" + k].model = k; });          // the cn_ ones belong to the Wild Warden
 function forFig(){
-  if (!QZ || !QZ.q.model) return; var k = QZ.q.model, m = FIM[k], d = FORD[k]; if (!m || !m.b) return;            // until then the still picture stands in
+  if (!QZ || !QZ.q.model || QZ.scan) return; var k = QZ.q.model, m = FIM[k], d = FORD[k]; if (!m || !m.b) return;            // until then the still picture stands in
   if (QZ.at === undefined){ QZ.at = S.t; $("qTurn").hidden = false; }
   if (!QZ.man){ var u = REDUCED ? 0 : Math.sin((S.t - QZ.at) * .55); QZ.fr = Math.round(u < 0 ? d.mid + u * d.mid : d.mid + u * (d.n - 1 - d.mid)); }
   var cx = $("qCv").getContext("2d"), w = cx.canvas.width, s = m.b.width / 5; cx.imageSmoothingEnabled = true;

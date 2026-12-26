@@ -73,3 +73,13 @@ cinematic/anim/stills_fp/
 cinematic/anim/fine_print_draft.mp4
 cinematic/voice/fine_gen.log
 cinematic/voice/fine_out/*.wav
+
+# "The Nerve Gate" (end of 1-10) working files
+cinematic/anim/stills_ng/
+cinematic/anim/nerve_gate_draft.mp4
+cinematic/voice/gate_out/*.wav
+cinematic/voice/gate_out/*.mkv
+
+# the Wild Warden working files
+cinematic/voice/warden_out/*.wav
+cinematic/voice/warden_out/*.mkv

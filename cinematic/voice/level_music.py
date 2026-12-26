@@ -84,6 +84,15 @@ BRIEF = {
                'low wordless male choir swells, soft hand drums, hammered dulcimer and warm 16-bit synth bass. Curious, grand and a little '
                'spooky in a playful way, building towards triumph, never frightening. Minor key with a bright lift in the second half, '
                'about 108 BPM. No heartbeat sound. ' + COMMON,
+    # the Wild Warden, the secret boss after 1-10, and his Twelve Pathways
+    'warden': 'Mischievous, lightning-quick boss battle music for a duel with a cocky little squirrel guardian in a burrow full of roots and '
+              'acorns. Scampering pizzicato strings and mandolin, a cheeky tin whistle and clarinet melody, hand drums, bodhran and wooden '
+              'clicks, plucked bass, sudden playful stops and swirling runs, with punchy 16-bit synth stabs. Comic but truly competitive, always '
+              'darting forward. Minor key folk feel, about 152 BPM. No heartbeat sound. ' + COMMON,
+    'pathways': 'Awe-inspiring final phase boss music: an ancient woodland magic wakes as twelve glowing rings of cyan light appear in a dark burrow. '
+                'Driving frame drums and taiko, shimmering hammered dulcimer and glass arpeggios like sparks along nerves, a bold tin whistle and '
+                'string melody, a wordless choir swelling underneath, deep synth bass and bright 16-bit leads. Magical, urgent and grand, never '
+                'horror. Minor key, about 152 BPM. No heartbeat sound. ' + COMMON,
 }
 
 

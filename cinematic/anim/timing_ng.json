@@ -1,0 +1,81 @@
+{
+ "fps": 24,
+ "length": 98.125,
+ "loop": 94.125,
+ "captions": [],
+ "cues": [],
+ "lines": [
+  {
+   "t0": 11.6,
+   "t1": 15.38,
+   "who": "hero",
+   "text": "Whoa... what is that?"
+  },
+  {
+   "t0": 17.28,
+   "t1": 19.8,
+   "who": "hero",
+   "text": "Jasper? Are you around?"
+  },
+  {
+   "t0": 23.3,
+   "t1": 29.47,
+   "who": "jasper",
+   "text": "Ha ha ha! Rub the screen with a banana? Ridiculous!"
+  },
+  {
+   "t0": 30.42,
+   "t1": 35.58,
+   "who": "jasper",
+   "text": "Oh! Sorry, my friend. I got a little distracted."
+  },
+  {
+   "t0": 36.68,
+   "t1": 41.78,
+   "who": "hero",
+   "text": "Jasper, what is this portal? It doesn't look like one of Doctor Dissection's."
+  },
+  {
+   "t0": 42.18,
+   "t1": 47.5,
+   "who": "jasper",
+   "text": "No, it ain't one of his. This one leads to an optional boss."
+  },
+  {
+   "t0": 47.75,
+   "t1": 49.4,
+   "who": "hero",
+   "text": "An optional boss?"
+  },
+  {
+   "t0": 49.95,
+   "t1": 59.55,
+   "who": "jasper",
+   "text": "Ya see, anatomy doesn't exist on its own. Sometimes it's important to learn one piece, because it links to another."
+  },
+  {
+   "t0": 60.05,
+   "t1": 65.79,
+   "who": "jasper",
+   "text": "Take the openings in the skull. Nerves come out through them!"
+  },
+  {
+   "t0": 67.79,
+   "t1": 72.01,
+   "who": "jasper",
+   "text": "The boss in there will test what you know about those nerves."
+  },
+  {
+   "t0": 72.41,
+   "t1": 87.37,
+   "who": "jasper",
+   "text": "Now, it's a harder challenge, so it's entirely up to you. But there may be a reward for those who succeed. A little something to help you on your journey."
+  },
+  {
+   "t0": 87.92,
+   "t1": 91.92,
+   "who": "jasper",
+   "text": "So, whaddya say? Do you want to challenge the boss?"
+  }
+ ]
+}

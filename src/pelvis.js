@@ -180,27 +180,27 @@ function relief(im, pal, o){
 var PSUN = [286, 58];
 function buildPelvis(){
   var i, j, inn = SPR.pvb[0], out = SPR.pvb[1], sac = SPR.pvb[2]; buildPelvFoes(); if (!inn || !out || !sac) return;
-  BG.vSky = (function(){ var c = mk(W, H), x = c.getContext("2d"), D = x.createImageData(W, H), A = D.data, S0 = hexs(["#3f9fb4", "#56b1bd", "#72c2c4", "#93d1c9", "#b6dfcd", "#d8ead0", "#f4f0cf", "#fff6da"]);
+  BG.pvSky = (function(){ var c = mk(W, H), x = c.getContext("2d"), D = x.createImageData(W, H), A = D.data, S0 = hexs(["#3f9fb4", "#56b1bd", "#72c2c4", "#93d1c9", "#b6dfcd", "#d8ead0", "#f4f0cf", "#fff6da"]);
     for (j = 0; j < H; j++) for (i = 0; i < W; i++){ var by = BAYER[(j & 3) * 4 + (i & 3)] / 16 - .47, sd = Math.hypot((i - PSUN[0]) * .8, j - PSUN[1]), C = S0[clamp(Math.floor(j / 176 * 5.4 + Math.max(0, 1 - sd / 120) * 2.6 + by), 0, 7)]; if (sd < 13) C = [255, 255, 244]; else if (sd < 17 + by * 4) C = [255, 250, 222]; var k = (j * W + i) * 4; A[k] = C[0]; A[k + 1] = C[1]; A[k + 2] = C[2]; A[k + 3] = 255; }
     x.putImageData(D, 0, 0); return c; })();
   function trees(w, h, base, amp, ramp, seed, r){ return function(x){ setPx(x, glaze(w + 40, h, function(c){ c.beginPath(); c.moveTo(0, h); for (var q = 0; q <= w + 40; q += 2){ var X = ((q - 20) % w + w) % w; c.lineTo(q, base - amp * (.5 + .5 * Math.sin(X / w * 12.566 + seed)) - wnoise(X, w, .06, seed) * 13 - Math.abs(Math.sin(X / w * Math.PI * Math.round(w / 15))) * r); } c.lineTo(w + 40, h); c.fill(); }, { r:16, b:3, ramp:ramp, line:0, amb:.3, add:function(a, b){ var X = ((a - 20) % w + w) % w; return wnoise(X, w, .16, b * .16 + seed) * 7 + wnoise(X, w, .4, b * .4) * 2; } }), -20, 300 - h); }; }
   function hung(c, X, Y, n, seed){ var r = mulberry(seed); for (var q = 0; q < n; q++) ivy(c, X + (r() - .5) * 60, Y + r() * 12, 14 + Math.floor(r() * 34), seed + q); }
   // far away, across the basin: the wings of the pelvis standing in the haze
-  BG.vFar = layer(820, 300, function(x){ var hz = [214, 236, 214]; setPx(x, relief(inn, PFAR, { haze:[.45, hz], flip:true }), 30, 34); setPx(x, relief(sac, PFAR, { haze:[.5, hz] }), 268, 70); setPx(x, relief(inn, PFAR, { haze:[.45, hz] }), 440, 34);
+  BG.pvFar = layer(820, 300, function(x){ var hz = [214, 236, 214]; setPx(x, relief(inn, PFAR, { haze:[.45, hz], flip:true }), 30, 34); setPx(x, relief(sac, PFAR, { haze:[.5, hz] }), 268, 70); setPx(x, relief(inn, PFAR, { haze:[.45, hz] }), 440, 34);
     trees(820, 96, 44, 18, ["#7fb8a8", "#86bfac", "#8fc6b0", "#9accb4", "#a9d4bb", "#bcdec6", "#d2e9d4", "#ecf5e2"], 2, 6)(x); });
   // nearer: the outer face of a hip bone, socket and all, with jungle at its foot
-  BG.vMid = layer(980, 300, function(x){ var hz = [150, 200, 176]; setPx(x, relief(out, PNEAR, { haze:[.62, hz], moss:.6 }), 110, 38); setPx(x, relief(out, PNEAR, { haze:[.62, hz], flip:true, moss:.6 }), 600, 48); hung(x, 200, 60, 5, 3); hung(x, 690, 70, 5, 8);
+  BG.pvMid = layer(980, 300, function(x){ var hz = [150, 200, 176]; setPx(x, relief(out, PNEAR, { haze:[.62, hz], moss:.6 }), 110, 38); setPx(x, relief(out, PNEAR, { haze:[.62, hz], flip:true, moss:.6 }), 600, 48); hung(x, 200, 60, 5, 3); hung(x, 690, 70, 5, 8);
     trees(980, 92, 50, 22, ["#2f6a5a", "#38785f", "#438765", "#53966c", "#69a878", "#86ba88", "#a8cd9e", "#d0e4bc"], 5, 7)(x); });
-  BG.vNear = layer(760, 300, function(x){ trees(760, 74, 50, 24, ["#1c4a3c", "#235742", "#2c6648", "#38774f", "#4a8a58", "#649f66", "#86b87c", "#b8d89c"], 1, 9)(x); });
-  BG.vBall = sculpt(50, 50, [{ r:23, b:4, f:function(c){ c.beginPath(); c.arc(25, 25, 22.4, 0, 7); c.fill(); }, add:function(a, b){ return -3.4 * Math.exp(-(Math.pow(a - 31, 2) + Math.pow(b - 31, 2)) / 14); } }], { pal:PBONE });
-  BG.vCup = sculpt(78, 74, [{ r:9, b:3, f:function(c){ c.beginPath(); c.arc(39, 37, 35, Math.PI * .82, Math.PI * 2.18); c.arc(39, 37, 24, Math.PI * 2.18, Math.PI * .82, true); c.fill(); } }], { pal:PBACK });
+  BG.pvNear = layer(760, 300, function(x){ trees(760, 74, 50, 24, ["#1c4a3c", "#235742", "#2c6648", "#38774f", "#4a8a58", "#649f66", "#86b87c", "#b8d89c"], 1, 9)(x); });
+  BG.pvBall = sculpt(50, 50, [{ r:23, b:4, f:function(c){ c.beginPath(); c.arc(25, 25, 22.4, 0, 7); c.fill(); }, add:function(a, b){ return -3.4 * Math.exp(-(Math.pow(a - 31, 2) + Math.pow(b - 31, 2)) / 14); } }], { pal:PBONE });
+  BG.pvCup = sculpt(78, 74, [{ r:9, b:3, f:function(c){ c.beginPath(); c.arc(39, 37, 35, Math.PI * .82, Math.PI * 2.18); c.arc(39, 37, 24, Math.PI * 2.18, Math.PI * .82, true); c.fill(); } }], { pal:PBACK });
 }
 function pvArm(L, w){ var k = "arm" + L; return BG[k] || (BG[k] = sculpt(26, L, [{ r:8, cyl:.3, up:true, b:3, f:function(c){ blob(c, [[13, -8], [20, 0], [18, L * .3], [17, L * .6], [22, L - 8], [20, L], [13, L - 3], [6, L], [4, L - 8], [9, L * .6], [8, L * .3], [6, 0]]); } }], { pal:PBONE })); }
 function pvWalk(n){ var k = "walk" + n; return BG[k] || (BG[k] = sculpt(n * T + 6, 15, [{ r:6, b:2, f:function(c){ blob(c, [[0, 2], [6, 0], [n * T * .5, 0], [n * T, 0], [n * T + 6, 2], [n * T + 5, 8], [n * T * .72, 10], [n * T * .5 + 3, 14], [n * T * .28, 10], [1, 8]]); } }], { pal:PBONE, cap:function(a, b, u){ return u < 3 + vnoise(a * .16, 4) * 3 ? MOSS[u < 1 ? 0 : u < 2 ? 1 : 2] : null; } })); }
 function drawPelvBack(){
-  var up = LV.rows * T - H - S.camY; g.drawImage(BG.vSky, 0, 0, W, H); if (!BG.vFar) return;
-  tileBg(BG.vFar, .1, snap(-76 + up * .1)); g.globalCompositeOperation = "lighter"; glow(PSUN[0], PSUN[1], 90, "rgba(255,240,190,A)", .3); g.globalCompositeOperation = "source-over";
-  tileBg(BG.vMid, .28, snap(-76 + up * .22)); drawShafts(); tileBg(BG.vNear, .55, snap(-76 + up * .42));
+  var up = LV.rows * T - H - S.camY; g.drawImage(BG.pvSky, 0, 0, W, H); if (!BG.pvFar) return;
+  tileBg(BG.pvFar, .1, snap(-76 + up * .1)); g.globalCompositeOperation = "lighter"; glow(PSUN[0], PSUN[1], 90, "rgba(255,240,190,A)", .3); g.globalCompositeOperation = "source-over";
+  tileBg(BG.pvMid, .28, snap(-76 + up * .22)); drawShafts(); tileBg(BG.pvNear, .55, snap(-76 + up * .42));
   var y = H - 14 + up * .6; if (y < H){ g.fillStyle = "#3f9fa4"; g.fillRect(0, y, W, H - y); }
 }
 // behind the bones: the lagoon at the bottom of the basin, and the inner wall of each foramen
@@ -211,11 +211,11 @@ function drawPelvFront(cam){
 }
 function drawHubBack(h, x){                                    // the socket, on a pillar that goes down into the water
   var y = h.y, b = LV.rows * T, k = "pil" + Math.round(b - y), p = BG[k] || (BG[k] = sculpt(60, Math.max(20, b - y - 6), [{ r:14, cyl:.4, up:true, b:4, f:function(c){ var q = b - y; blob(c, [[4, -10], [56, -10], [44, q * .3], [40, q * .6], [46, q + 20], [14, q + 20], [20, q * .6], [16, q * .3]]); } }], { pal:PBACK, cap:function(a, c, u){ return null; } }));
-  setPx(g, p, snap(x) - 30, snap(y) + 14); setPx(g, BG.vCup, snap(x) - 39, snap(y) - 37);
+  setPx(g, p, snap(x) - 30, snap(y) + 14); setPx(g, BG.pvCup, snap(x) - 39, snap(y) - 37);
 }
 function drawHub(h, x){
   var y = h.y; h.pl.forEach(function(m){ var t = (m.ang + h.a) * Math.PI / 180, im = pvArm(h.L - 8); g.save(); g.translate(x, y); g.rotate(t - Math.PI / 2); g.drawImage(im, -13, 12, 26, h.L - 8); g.restore(); });
-  g.save(); g.translate(x, y); g.rotate(h.a * Math.PI / 180 * .0); setPx(g, BG.vBall, -25, -25); g.rotate(h.a * Math.PI / 180); ell(g, 9, 9, 2.8, 2.6, "#33263a"); ell(g, 9.4, 9.5, 1.8, 1.5, "#7d6470"); g.restore();          // the pit on the ball (fovea) shows it turning
+  g.save(); g.translate(x, y); g.rotate(h.a * Math.PI / 180 * .0); setPx(g, BG.pvBall, -25, -25); g.rotate(h.a * Math.PI / 180); ell(g, 9, 9, 2.8, 2.6, "#33263a"); ell(g, 9.4, 9.5, 1.8, 1.5, "#7d6470"); g.restore();          // the pit on the ball (fovea) shows it turning
   if (h.u >= 1 && h.mode === "ride"){ var a = .35 + .25 * Math.sin(S.t * 3); g.strokeStyle = "rgba(255,232,150," + a + ")"; g.lineWidth = 1.4; g.beginPath(); g.arc(x, y, 14, -1.2, 1.2); g.stroke(); poly(g, h.dir > 0 ? [[x + 1.4, y + 13], [x + 8.4, y + 9.6], [x + 8, y + 16]] : [[x + 1.4, y - 13], [x + 8.4, y - 9.6], [x + 8, y - 16]], "rgba(255,232,150," + a + ")"); }
 }
 function drawPelvEnt(e, cam){                                  // hub, lever
