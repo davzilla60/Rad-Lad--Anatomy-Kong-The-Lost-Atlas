@@ -22,15 +22,16 @@ VOICES = {
     'doc': 'dG7SBJDxDoZkQUrwvqrD',        # Medraut, theatrical villain
     'f': 'ZF6FPAbjXT4488VcRRnw',          # Amelia, enthusiastic and expressive
     'm': '8JVbfL6oEdmuxKn5DK2C',          # Johnny Kid, serious and calm
+    'tomlin': 'TxWZERZ5Hc6h9dGxVmXa',     # Jerry B., gruff and gritty commander: Major Tomlin (eleven_v3, stability 0)
 }
-SPEED = {'doc': 1.15, 'f': 1.08, 'm': 1.05}   # v3 ignores speed; v2 at these pace fits the cut
+SPEED = {'doc': 1.15, 'f': 1.08, 'm': 1.05, 'tomlin': 1.0}   # v3 ignores speed; v2 at these pace fits the cut
 # how each mood is asked for (eleven_v3 audio tags)
 TAGS = {
     'calculating': '[calm, menacing]', 'amused': '[amused]', 'victorious': '[triumphant]',
     'shouting': '[shouting]', 'shocked': '[alarmed]', 'wry': '[sighs, wry]',
 }
 # Doc reads well on v2 at pace; the radiographers need v3's range, steered line by line
-MODELS = {'doc': 'eleven_multilingual_v2', 'f': 'eleven_v3', 'm': 'eleven_v3'}
+MODELS = {'doc': 'eleven_multilingual_v2', 'f': 'eleven_v3', 'm': 'eleven_v3', 'tomlin': 'eleven_v3'}
 HERO_TAGS = {
     'Stop! Put that book back!': '[shouting, urgent]',
     'What are you doing?!': '[shocked, panicked, shouting]',

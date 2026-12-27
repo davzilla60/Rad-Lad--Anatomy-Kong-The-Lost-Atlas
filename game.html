@@ -478,6 +478,7 @@ var B2_TIMING = /*__B2_TIMING__*/null;         // "The Heart of the Island" (aft
 var M1_TIMING = /*__M1_TIMING__*/null;         // "What's in a Name?" (World 2, Muscle Mayhem, opening), cinematic/anim/timing_m1.json
 var FP_TIMING = /*__FP_TIMING__*/null;         // "The Fine Print" (secret, after Katrina's defeat), cinematic/anim/timing_fp.json
 var NG_TIMING = /*__NG_TIMING__*/null;         // "The Nerve Gate" (end of 1-10, ends on a choice), cinematic/anim/timing_ng.json
+var LT_TIMING = /*__LT_TIMING__*/null;         // the lieutenants watch: secret, after the Wild Warden is beaten, cinematic/anim/timing_lt.json
 var UV_TIMING = /*__UV_TIMING__*/null;         // "An Unwelcome Visitor" (Fossil Falls, after 1-3), cinematic/anim/timing_uv.json
 var TUT_VOICE = /*__TUT_VOICE__*/null;         // tutorial lines: where each sits in assets/audio/tut_voice_<g>.mp3 (cinematic/voice/tut_pack.py)
 
@@ -3813,7 +3814,7 @@ function loadLevel(id){ S.chart = S.warp = S.next = null; S.turns = 0;
 /* ======================================================================
    DIALOGUE (portraits come from the concept sheet)
    ====================================================================== */
-var WHO = { doc:{ name:"Dr Dissection", col:"#d8c8ff" }, hero:{ name:"You", col:"#8fd0ff" }, kat:{ name:"Katrina Stone", col:"#ffc27a" }, jasper:{ name:"Jasper", col:"#f4d59a" }, mm:{ name:"Marrow Master", col:"#ff9a5a" } };
+var WHO = { doc:{ name:"Dr Dissection", col:"#d8c8ff" }, hero:{ name:"You", col:"#8fd0ff" }, kat:{ name:"Katrina Stone", col:"#ffc27a" }, jasper:{ name:"Jasper", col:"#f4d59a" }, mm:{ name:"Marrow Master", col:"#ff9a5a" }, shadow:{ name:"???", col:"#c9b6ff" } };
 function say(who, text, expr){
   return new Promise(function(res){
     var w = WHO[who];
@@ -4863,6 +4864,7 @@ function levelPicker(){
   if (S.gateMet){ var wb = document.createElement("button"); wb.textContent = "The Nerve Gate"; wb.title = S.warden ? "Fight the Wild Warden again" : "Challenge the optional boss"; wb.setAttribute("aria-label", "The Nerve Gate: " + wb.title); wb.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); wardenAlone(); } }; $("tLv").appendChild(wb); }
   if (S.unlocked.marrow || S.reached.w2){ var w = document.createElement("button"); w.textContent = "World 2"; w.title = "Muscle Mayhem: What’s in a Name?"; w.setAttribute("aria-label", w.title); w.onclick = function(){ startGame("w2"); }; $("tLv").appendChild(w); }
   if (S.unlockedSecret && FP_TIMING && ASSETS.fp_video){ var f = document.createElement("button"); f.textContent = "The Fine Print"; f.title = "Secret scene"; f.setAttribute("aria-label", "Secret scene: The Fine Print"); f.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); edRun(playSecret); } }; $("tLv").appendChild(f); }
+  if (S.lieutSeen && LT_TIMING && ASSETS.lt_video){ var lb = document.createElement("button"); lb.textContent = "Next in Line"; lb.title = "Secret scene"; lb.setAttribute("aria-label", "Secret scene: Next in Line"); lb.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); edRun(playLieut); } }; $("tLv").appendChild(lb); }
 }
 // THE SECRET SCENE, "The Fine Print": after Katrina's defeat. It never changes what comes next.
 // To decide: what unlocks it. Until then this says no, and only the editor plays it. When it says yes, the scene
@@ -4897,6 +4899,7 @@ function edMenu(){
   film("The Overlook", "After the vault", TUT78_TIMING, ASSETS.tut78_video);
   film("An Unwelcome Visitor", "After 1-3", UV_TIMING, ASSETS.uv_video);
   add("edFilms", "The Nerve Gate", "At the end of 1-10, with the choice", NG_TIMING && ASSETS.ng_video ? function(){ return edRun(gateCutscene); } : null);
+  film("Next in Line", "Secret, after the Wild Warden is beaten", LT_TIMING, ASSETS.lt_video);
   film("The End of the Road", "Before the 1-11 boss", B1_TIMING, ASSETS.b1_video);
   film("The Heart of the Island", "When Katrina is first beaten in 1-11", B2_TIMING, ASSETS.b2_video);
   film("The Fine Print", "Secret, after Katrina’s defeat (unlock to be decided)", FP_TIMING, ASSETS.fp_video);

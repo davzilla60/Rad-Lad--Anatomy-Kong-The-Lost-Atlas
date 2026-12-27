@@ -16,7 +16,9 @@ import faces
 HW, UP, DN = .030, .0115, .0205          # how far the patch reaches from the mouth: sideways, up, down
 # a: half width of the shut mouth (mm); lip: how far the lips reach past the opening (sideways, up/down) and how pointed; tint, k: their colour
 STYLE = {'radiographer_f': dict(a=10.5, lip=(3.2, 2.4, 2.3), edge=.55, tint=(.80, .52, .50), k=.75, gain=1.55),
-         'heroine': dict(a=11.5, lip=(2.6, 6.6, 1.7), edge=.70, tint=(.70, .46, .42), k=.92, gain=1.4)}
+         'heroine': dict(a=11.5, lip=(2.6, 6.6, 1.7), edge=.70, tint=(.70, .46, .42), k=.92, gain=1.4),
+         'major_tomlin': dict(a=10.0, lip=(1.2, 2.2, 1.6), edge=.55, tint=(.62, .36, .32), k=.6, gain=1.3, beard=True)}
+# beard: keep his own chin (bare skin and goatee) and hide only the painted lips; the patch stops where the moustache starts
 
 
 def _lin(c):
@@ -156,6 +158,7 @@ def upgrade(fc, rig, folder):
                 b = best[1]
                 y0, x0 = int(b.y % 1 * (h - 1)), int(b.x % 1 * (w - 1))
                 col[j, i] = np.median(px[max(0, y0 - 3):y0 + 4, max(0, x0 - 3):x0 + 4, :3].reshape(-1, 3), 0)
+    src_col = col.copy()
     # skin filled in from the patch's rim
     edge = np.zeros(col.shape[:2], bool)
     edge[:2], edge[-2:], edge[:, :2], edge[:, -2:] = True, True, True, True
@@ -166,6 +169,22 @@ def upgrade(fc, rig, folder):
     for _ in range(900):
         s = (np.roll(fill, 1, 0) + np.roll(fill, -1, 0) + np.roll(fill, 1, 1) + np.roll(fill, -1, 1)) / 4
         fill = np.where(edge[..., None], fill, s)
+    if STYLE[folder].get('beard'):
+        zs = np.array([-DN + (UP + DN) * j / nz for j in range(nz + 1)])
+        lum = src_col.mean(-1)
+        lo = int(np.argmin(np.abs(zs + .0048)))
+        fill = src_col.copy()
+        skin = np.median(src_col[lo][lum[lo] > np.percentile(lum[lo], 55)], 0)
+        for j in range(nz + 1):
+            if zs[j] > -.0048:
+                fill[j] = np.where((np.abs(np.linspace(-1, 1, nx + 1)) < .62)[:, None], skin, src_col[lo])
+        for _ in range(6):                                                      # soften where the two meet
+            pad = np.pad(fill, ((1, 1), (1, 1), (0, 0)), 'edge')
+            fill = (pad[:-2, 1:-1] + pad[2:, 1:-1] + pad[1:-1, :-2] + pad[1:-1, 2:]) / 4
+        for j in range(nz + 1):
+            for i in range(nx + 1):
+                if zs[j] > .0005 and (lum[j, i] < skin.mean() * .72 or zs[j] > .004):
+                    good[j * (nx + 1) + i] = False
     fc_ = []
     for j in range(nz):
         for i in range(nx):

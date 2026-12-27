@@ -83,3 +83,16 @@ cinematic/voice/gate_out/*.mkv
 # the Wild Warden working files
 cinematic/voice/warden_out/*.wav
 cinematic/voice/warden_out/*.mkv
+
+# the lieutenants' secret scene working files
+cinematic/anim/stills_lt/
+cinematic/anim/tv_lt/
+cinematic/anim/lieut_draft.mp4
+cinematic/voice/lieut_out/*.wav
+cinematic/voice/lieut_out/*.mkv
+
+# voice auditions for the lieutenants
+cinematic/voice/lieut_audition/
+
+# Dr Mellistra as exported from Tripo (63 MB): the rigged file is what is used
+cinematic/tripo/dr_mellistra/mesh/

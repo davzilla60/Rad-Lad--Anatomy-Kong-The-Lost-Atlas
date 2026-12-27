@@ -23,6 +23,9 @@ PICKS = {
     # Katrina (tripo/heroine), framed tight on the face (face_shot.py -- heroine)
     'heroine': dict(frame=(.0019, .8795, .103), mouth=(490, 783, 175), eyes=[(282, 388, 90, 38), (706, 386, 95, 38)],
                     brows=[(330, 262), (690, 258)]),
+    # Major Tomlin (face_shot.py -- major_tomlin 0 .905 .16): the mouth sits just under the moustache
+    'major_tomlin': dict(frame=(0.0, .905, .16), mouth=(497, 764, 98), eyes=[(375, 522, 54, 25), (621, 522, 54, 25)],
+                         brows=[(382, 462), (622, 460)]),
 }
 out = {}
 for who, P in PICKS.items():

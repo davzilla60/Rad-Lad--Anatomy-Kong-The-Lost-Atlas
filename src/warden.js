@@ -9,6 +9,7 @@ var WWV = /*__WARDEN_VOICE__*/null;            // assets/audio/warden_voice.mp3 
 WHO.warden = { name:"The Wild Warden", col:"#7ff0e6" };
 S.warden = load("warden", false);              // beaten: the secret scene to follow can use this
 S.gateMet = load("gate", false);               // the gate has been seen, so the title screen offers the fight
+S.lieutSeen = load("lieutSeen", false);         // the lieutenants' scene has played
 if (FORD) Object.keys(FORD).forEach(function(k){ if (/^cn_/.test(k)) FNERVE[k] = ""; });
 var NERVES = "Olfactory Optic Oculomotor Trochlear Trigeminal Abducens Facial Vestibulocochlear Glossopharyngeal Vagus Accessory Hypoglossal".split(" ");
 var ROMAN = "I II III IV V VI VII VIII IX X XI XII".split(" ");
@@ -210,8 +211,12 @@ async function wardenFight(){
   await wwPanel("The Acorn of Revelation", "Press " + actKeys("throw") + " to throw it. It stuns the enemy it hits and makes it show its image. It doesn’t work on bosses.", "Take the acorn");
   if (!live()) return "quit"; await fade(1); if (!live()) return "quit"; S.jas = null; bossOff(); await wardenScene(); return S.mode === "title" ? "quit" : "won";
 }
-// THE SECRET SCENE after this fight goes here (still to be designed). It should play once by itself, then stay on the title screen.
-function wardenScene(){ return Promise.resolve(); }
+// THE SECRET SCENE, "Next in Line": the lieutenants have been watching. Only a win gets here. It plays once by itself, then stays on the title screen.
+function playLieut(){ return LT_TIMING && ASSETS.lt_video ? videoCutscene(LT_TIMING, ASSETS.lt_video, false) : Promise.resolve("none"); }
+async function wardenScene(){
+  if (S.lieutSeen) return;
+  var r = await playLieut(); if (r === "ended" || r === "skipped"){ S.lieutSeen = true; save("lieutSeen", true); }
+}
 // from the gate at the end of 1-10: the level is put back afterwards, so its results are still its own
 async function gateFight(){
   var lv = Object.assign({}, LV), art = LVC, keep = {}, p = P; ["tokens", "pages", "hearts", "kos", "asked", "beaten", "wrong", "named", "first", "time", "turns", "cp"].forEach(function(k){ keep[k] = S[k]; });

@@ -1,0 +1,63 @@
+{
+ "length": 42.25,
+ "beats": {
+  "on": 1.2,
+  "win": 5.2,
+  "pull": 5.9,
+  "well": 14.807,
+  "chair": 18.043,
+  "rise": 23.08,
+  "up": 24.73,
+  "front": 25.48,
+  "falls": 28.797,
+  "then": 31.184,
+  "wind": 33.74,
+  "hit": 34.16,
+  "step": 30.184,
+  "dark": 35.56,
+  "red": 37.11,
+  "quip": 37.11
+ },
+ "lines": [
+  {
+   "n": 0,
+   "who": "nerve",
+   "mood": "amused",
+   "start": 9.3,
+   "end": 16.26,
+   "text": "Twelve pathways... twelve correct answers. They're doing rather well."
+  },
+  {
+   "n": 1,
+   "who": "tomlin",
+   "mood": "wry",
+   "start": 16.81,
+   "end": 19.48,
+   "text": "Hmph. They haven't faced Katrina yet."
+  },
+  {
+   "n": 2,
+   "who": "nerve",
+   "mood": "amused",
+   "start": 20.23,
+   "end": 22.83,
+   "text": "And if Katrina can't stop them?"
+  },
+  {
+   "n": 3,
+   "who": "tomlin",
+   "mood": "determined",
+   "start": 25.83,
+   "end": 33.01,
+   "text": "If Fossil Falls... falls... then I'm up next."
+  },
+  {
+   "n": 4,
+   "who": "nerve",
+   "mood": "wry",
+   "start": 37.11,
+   "end": 40.55,
+   "text": "...That was a new television."
+  }
+ ]
+}

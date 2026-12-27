@@ -1,0 +1,38 @@
+{
+ "fps": 24,
+ "length": 42.25,
+ "captions": [],
+ "cues": [],
+ "lines": [
+  {
+   "t0": 9.3,
+   "t1": 16.26,
+   "who": "shadow",
+   "text": "Twelve pathways... twelve correct answers. They're doing rather well."
+  },
+  {
+   "t0": 16.81,
+   "t1": 19.48,
+   "who": "shadow",
+   "text": "Hmph. They haven't faced Katrina yet."
+  },
+  {
+   "t0": 20.23,
+   "t1": 22.83,
+   "who": "shadow",
+   "text": "And if Katrina can't stop them?"
+  },
+  {
+   "t0": 25.83,
+   "t1": 33.01,
+   "who": "shadow",
+   "text": "If Fossil Falls... falls... then I'm up next."
+  },
+  {
+   "t0": 37.11,
+   "t1": 40.55,
+   "who": "shadow",
+   "text": "...That was a new television."
+  }
+ ]
+}
