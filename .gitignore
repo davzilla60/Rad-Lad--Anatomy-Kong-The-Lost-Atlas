@@ -103,3 +103,8 @@ tools/fossil/shoulder/_look/
 
 # 2-2 working files
 cinematic/voice/abwall_out/*.wav
+
+# 2-2 Biceps Boulevard working files
+cinematic/voice/arm_out/*.wav
+cinematic/voice/thigh_out/*.wav
+cinematic/voice/citadel_out/*.wav

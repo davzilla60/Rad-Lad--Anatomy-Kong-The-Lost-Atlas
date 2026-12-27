@@ -124,7 +124,7 @@ async function cuffTalk(lines, x, face, from){                  // Jasper drops 
   S.chart = null; S.trick = null; $("bSkip").hidden = true; jasPuff(0, 0, 0, false);
   if (S.mode === "intro") S.mode = "play";
 }
-function cuffNamed(q){ if (/^ff_cg/.test(q)){ bark(q.slice(3)); return; } var k = q.replace("ff_cf_", ""), m = k.replace(/\d/, ""); if (m === "tmaj") m = "maj"; S.sits = S.sits || {}; S.sits[m] = true; S.sitsM = m; S.sitsT = 4.6; bark("ca_" + k.replace("1", "")); }
+function cuffNamed(q){ if (/^ff_cg/.test(q)){ bark(q.slice(3)); return; } var k = q.replace("ff_cf_", ""), m = k.replace(/\d/, ""); if (m === "tmaj") m = "maj"; LV.sits = LV.sits || {}; LV.sits[m] = true; S.sitsM = m; S.sitsT = 4.6; bark("ca_" + k.replace("1", "")); }
 
 /* --- three creatures that carry an image --- */
 DFOE.knot = { name:"Muscle Knot", tip:"It bounces at you. Run or roll underneath!", w:26, soft:true, end:"The Muscle Knot unwinds", step:knotStep, draw:knotDraw };
@@ -243,7 +243,7 @@ function drawCuffBack(cam){
 // behind the ground: each socket, and the muscles that work the joint
 function drawCuffFront(cam){ LV.ents.forEach(function(h){ if (h.kind === "hub" && h.x - cam > -210 && h.x - cam < W + 210) cuffSocket(h, h.x - cam); }); }
 function cuffOff(h){ var q = 1 - musEase(h.seat), w = h.wig > 0 ? Math.sin(h.wig * 22) * h.wig * 5 : 0; return [(h.view === "back" ? -1 : 1) * 17 * q, 26 * q, h.tilt * q + w]; }
-function badge(x, y, m, r){ var c = CM[m]; ell(g, x, y, (r || 6) + 1.2, (r || 6) + 1.2, "#4a1c2c"); ell(g, x, y, r || 6, r || 6, c.c); g.fillStyle = "#2a1020"; g.font = "700 8px 'Pixelify Sans', sans-serif"; g.textAlign = "center"; g.fillText(c.l || "✕", x, y + 2.8); }
+function badge(x, y, m, r){ var c = CM[m]; ell(g, x, y, (r || 6) + 1.2, (r || 6) + 1.2, "#4a1c2c"); ell(g, x, y, r || 6, r || 6, c.c); g.fillStyle = "#2a1020"; g.font = armlv() || qdlv() || catlv() ? "700 7.4px Verdana, 'DejaVu Sans', sans-serif" : "700 8px 'Pixelify Sans', sans-serif"; g.textAlign = "center"; g.fillText(c.l || "✕", x, y + 2.8); }
 function cuffSocket(h, x){
   var y = h.y, R = h.R, d = h.view === "back" ? -1 : 1, o = cuffOff(h), bx = x + o[0], by = y + o[1], s = 1, i;
   g.save(); g.translate(x, y); if (d < 0) g.scale(-1, 1); g.imageSmoothingEnabled = false; g.drawImage(BG.cfCup, -R - 73, -75); g.restore();
@@ -275,7 +275,7 @@ function drawTendon(e, cam){                                    // a handle: a r
   g.fillStyle = "#4a2430"; g.fillRect(x - 5, top - 1, 21, 5); g.fillStyle = "#f2dfc0"; g.fillRect(x - 4, top, 19, 3); tendon(g, [[x, top + 3], [x, ry - 5]], 1.8);
   if (near || Math.sin(S.t * 3 + e.x) > -.2){ g.globalCompositeOperation = "lighter"; glow(x, ry, near ? 19 : 12, "rgba(255,240,190,A)", near ? .6 : .28); g.globalCompositeOperation = "source-over"; }
   g.lineWidth = 5; g.strokeStyle = "#4a1c2c"; g.beginPath(); g.arc(x, ry, 5.6, 0, 7); g.stroke(); g.lineWidth = 3; g.strokeStyle = c.c; g.beginPath(); g.arc(x, ry, 5.6, 0, 7); g.stroke();
-  g.font = "700 7.4px 'Pixelify Sans', sans-serif"; g.textAlign = "center"; w = g.measureText(c.n).width + 10; var lx = x + 4; g.fillStyle = "#4a1c2c"; g.fillRect(snap(lx - w / 2 - 1), top - 16, w + 2, 13); g.fillStyle = near ? "#fff8e4" : c.c; g.fillRect(snap(lx - w / 2), top - 15, w, 11); g.fillStyle = "#2a1020"; g.fillText(c.n, lx, top - 6.8);
+  g.font = armlv() || qdlv() || catlv() ? "700 6.4px Verdana, 'DejaVu Sans', sans-serif" : "700 7.4px 'Pixelify Sans', sans-serif"; g.textAlign = "center"; w = g.measureText(c.n).width + 10; var lx = x + 4; g.fillStyle = "#4a1c2c"; g.fillRect(snap(lx - w / 2 - 1), top - 16, w + 2, 13); g.fillStyle = near ? "#fff8e4" : c.c; g.fillRect(snap(lx - w / 2), top - 15, w, 11); g.fillStyle = "#2a1020"; g.fillText(c.n, lx, top - 6.8);
 }
 function drawCuffEnt(e, cam){ var x = e.x - cam; if (e.kind === "lever") drawTendon(e, cam); else if (x > -230 && x < W + 230) drawCuffHub(e, x); }
 function cuffArt(){
@@ -327,10 +327,12 @@ function drawCuffChart(){
   }
   g.restore();
 }
-function drawSits(){                                            // after an image is named: which of the four have been found
-  if (!(S.sitsT > 0) || S.chart || S.mode !== "play") return; var a = Math.min(1, S.sitsT * 2, (4.6 - S.sitsT) * 4), maj = S.sitsM === "maj", X = W / 2 - 50, Y = 30; g.save(); g.globalAlpha = Math.max(0, a); g.textAlign = "center";
-  CORD.forEach(function(m, n){ var on = S.sits && S.sits[m], q = CM[m], now = m === S.sitsM, r = now ? 1 : 0, x = X + n * 25; g.fillStyle = "#2a1020"; g.fillRect(x - r - 1, Y - r - 1, 24 + r * 2, 24 + r * 2); g.fillStyle = on ? q.c : "#6b4a55"; g.fillRect(x - r, Y - r, 22 + r * 2, 22 + r * 2); g.fillStyle = on ? "#2a1020" : "#94707c"; g.font = "700 15px 'Pixelify Sans', sans-serif"; g.fillText(q.l, x + 11, Y + 16.4); });
-  var t = CM[S.sitsM].n + (maj ? ": not in the cuff" : ""), w; g.font = "700 7.4px 'Pixelify Sans', sans-serif"; w = g.measureText(t).width + 12; g.fillStyle = "#2a1020"; g.fillRect(W / 2 - w / 2, Y + 27, w, 12); g.fillStyle = CM[S.sitsM].c; g.fillText(t, W / 2, Y + 35.6); g.restore();
+function drawSits(){                                            // SITS along the top: a letter fills in when its muscle is named, and the row grows for a moment
+  if (S.chart || S.trick || S.mode !== "play" || !LV.taught || LV.girdle && P.x > LV.girdle && !(S.sitsT > 0)) return;
+  var t = S.sitsT > 0 ? S.sitsT : 0, k = REDUCED ? (t ? 1 : 0) : ease(clamp(Math.min(t * 3, (4.6 - t) * 5), 0, 1)), z = 14 + 8 * k, gp = 3, X = W / 2 - (z * 4 + gp * 3) / 2, Y = 5 + 7 * k; g.save(); g.textAlign = "center";
+  CORD.forEach(function(m, n){ var on = LV.sits && LV.sits[m], q = CM[m], now = t > 0 && m === S.sitsM, r = now ? k : 0, x = X + n * (z + gp); g.fillStyle = "#2a1020"; g.fillRect(x - r - 1, Y - r - 1, z + 2 + r * 2, z + 2 + r * 2); g.fillStyle = on ? q.c : "#6b4a55"; g.fillRect(x - r, Y - r, z + r * 2, z + r * 2); g.fillStyle = on ? "#2a1020" : "#c0a0aa"; g.font = "700 " + (z * .68) + "px 'Pixelify Sans', sans-serif"; g.fillText(q.l, x + z / 2, Y + z * .745); });
+  if (t > 0){ var s = CM[S.sitsM].n + (S.sitsM === "maj" ? ": not in the cuff" : ""), w; g.globalAlpha = k; g.font = "700 7.4px 'Pixelify Sans', sans-serif"; w = g.measureText(s).width + 12; g.fillStyle = "#2a1020"; g.fillRect(W / 2 - w / 2, Y + z + 5, w, 12); g.fillStyle = CM[S.sitsM].c; g.fillText(s, W / 2, Y + z + 13.6); }
+  g.restore();
 }
 // where the six big movers attach: the second half of each one's question
 var CATT = {

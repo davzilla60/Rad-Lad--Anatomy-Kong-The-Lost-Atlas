@@ -1,4 +1,4 @@
-"""The ten scan questions of 2-2, traced by eye on 1200-px cuts and packed for the game (assets/xray/ff_ab_*.jpg, films.json).
+"""The ten scan questions of 2-3, traced by eye on 1200-px cuts and packed for the game (assets/xray/ff_ab_*.jpg, films.json).
   python outlines.py [check.png]
 CT: TotalSegmentator v2.0.1, cases s0275 and s0204. MRI: TotalSegmentator MRI v3.0.0, case s0256. All axial: front at the top, patient's right on the left."""
 import json, os, sys, numpy as np, nibabel as nib

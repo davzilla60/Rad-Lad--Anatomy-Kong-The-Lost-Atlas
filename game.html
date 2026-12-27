@@ -1103,7 +1103,7 @@ async function buildSprites(){
   SPR.crab = [crabSpr(0), crabSpr(1)]; SPR.bat = [batSpr(0), batSpr(1)]; SPR.spiky = [spikySpr(0), spikySpr(1)];
   SPR.marksman = [marksmanSpr(0), marksmanSpr(1)]; SPR.bonebat = [boneBatSpr(0), boneBatSpr(1), boneBatSpr(2)]; SPR.ribguard = [ribGuardSpr(0), ribGuardSpr(1)]; SPR.arrow = arrowSpr();
   SPR.token = tokenSpr(); SPR.page = pageSpr(); SPR.lbOff = lightboxSpr(false); SPR.lbOn = lightboxSpr(true); SPR.plinth = plinthSpr(); SPR.plank = plankSpr();
-  SPR.mMuscle = markMuscle(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs(); SPR.mTooth = markTooth(); SPR.mHip = markHip(); SPR.mFem = markFem(); SPR.mFora = markFora(); SPR.mCuff = markCuff(); SPR.mSix = markSix(); SPR.fow = {}; for (var fw of ["fow_out", "fow_in", "fow_orb"]) SPR.fow[fw] = await loadImg(ASSETS[fw]); SPR.fmb = [await loadImg(ASSETS.fmb_femur), await loadImg(ASSETS.fmb_all)]; SPR.pvb = [await loadImg(ASSETS.pvb_in), await loadImg(ASSETS.pvb_out), await loadImg(ASSETS.pvb_sac)];
+  SPR.mMuscle = markMuscle(); SPR.mArm = markArm(); SPR.mQuad = markQuad(); SPR.mCalf = markCalf(); SPR.mCit = markCit(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs(); SPR.mTooth = markTooth(); SPR.mHip = markHip(); SPR.mFem = markFem(); SPR.mFora = markFora(); SPR.mCuff = markCuff(); SPR.mSix = markSix(); SPR.fow = {}; for (var fw of ["fow_out", "fow_in", "fow_orb"]) SPR.fow[fw] = await loadImg(ASSETS[fw]); SPR.fmb = [await loadImg(ASSETS.fmb_femur), await loadImg(ASSETS.fmb_all)]; SPR.pvb = [await loadImg(ASSETS.pvb_in), await loadImg(ASSETS.pvb_out), await loadImg(ASSETS.pvb_sac)];
   SPR.skel = [0, 1, 2, 3].map(function(f){ return skelSpr(f); });
   SPR.skelX = [0, 1, 2, 3].map(function(f){ return skelSpr(f, true); });
   SPR.mMarrow = markMarrow(); SPR.mNerve = markNerve(); SPR.ww = {}; for (var wn in ASSETS) if (/^ww_(?!port)/.test(wn)) SPR.ww[wn.slice(3)] = await loadImg(ASSETS[wn]); SPR.bk = {}; SPR.bm = {}; for (var bn in ASSETS) if (/^b[km]_(?!port)/.test(bn)) SPR[bn.slice(0, 2)][bn.slice(3)] = await loadImg(ASSETS[bn]);
@@ -1139,7 +1139,11 @@ var LEVELS = {
   "1-11":{ name:"Heart of the Island", about:"Boss: Katrina, then the Marrow Master", theme:"boss", mark:"marrow", next:null, boss:true },
   // World 2, Muscle Mayhem (after its tutorial, src/muscle.js)
   "2-1":{ name:"Rotator Cuff Chaos", about:"Across the giant shoulders, one muscle at a time", theme:"cuff", rows:24, mark:"cuff", next:"2-2", world:2 },
-  "2-2":{ name:"Six-Pack Attack", about:"Through the layers of the abdominal wall", theme:"abwall", rows:24, mark:"six", next:null, world:2 }
+  "2-2":{ name:"Biceps Boulevard", about:"Bend and straighten the giant arms", theme:"arm", rows:24, mark:"arm", next:"2-3", world:2 },
+  "2-3":{ name:"Six-Pack Attack", about:"Through the layers of the abdominal wall", theme:"abwall", rows:24, mark:"six", next:"2-4", world:2 },
+  "2-4":{ name:"Quadriceps Quarry", about:"Work the giant knees, the right way up and upside down", theme:"thigh", rows:24, mark:"quad", next:"2-5", world:2 },
+  "2-5":{ name:"Calf Catapult", about:"Load the giant tendons and fly across the ravine", theme:"calf", rows:24, mark:"calf", next:"2-6", world:2 },
+  "2-6":{ name:"Contraction Citadel", about:"Work every muscle so far, in Major Tomlin’s own fortress", theme:"citadel", rows:24, mark:"cit", next:null, world:2 }
 };
 function world2(){ return LV.id === "mm" || !!(LEVELS[LV.id] || {}).world; }
 function lvSet(x, y, v){ if (x >= 0 && x < LV.cols && y >= 0 && y < LV.rows) LV.g[y * LV.cols + x] = v; }
@@ -1324,13 +1328,13 @@ function buildLevel(id){
   if (id === "mm"){ buildMuscle(); return; }
   if (LEVELS[id].boss){ buildArena(); return; }
   LV.theme = LEVELS[id].theme; var k = kit(LEVELS[id].rows); LV.id = id; LV.name = LEVELS[id].name; LV.pageTotal = 2;
-  if (LV.theme === "foramen") loadForam(); if (cuff()) loadCuff(); if (abw()) loadAb(); BUILD[id](k); k.end();
+  if (LV.theme === "foramen") loadForam(); if (cuff()) loadCuff(); if (abw()) loadAb(); if (armlv()) loadArm(); if (qdlv()) loadQuad(); if (cflv()) loadCalf(); if (citlv()) loadCit(); BUILD[id](k); k.end();
 }
 // moving logs and crumbling slabs: things the player can stand on that aren't tiles
 function floats(dt){
   LV.ents.forEach(function(e){
     if (e.kind === "mover" && e.m){ musMove(e, dt);
-    } else if (e.kind === "hub"){ (e.cuff ? cuffHub : hubStep)(e, dt);
+    } else if (e.kind === "hub"){ (e.limb ? armHub : e.cuff ? cuffHub : hubStep)(e, dt);
     } else if (e.hub){ hubCarry(e);
     } else if (e.kind === "mover"){
       var ox = e.x, oy = e.y, u; e.t += dt; u = (1 - Math.cos(e.t / e.per * 6.283)) / 2; e.x = e.bx + e.mx * u; e.y = e.by + e.my * u;
@@ -1419,7 +1423,7 @@ function tileAt(tx, ty){
   if (tx < 0 || tx >= LV.cols) return 1;
   if (ty < 0 || ty >= LV.rows) return 0;
   var v = LV.g[ty * LV.cols + tx];
-  if (v >= 32) return abTile(v);                          // 2-2: solid in some layers of the wall only
+  if (v >= 32) return abTile(v);                          // 2-3: solid in some layers of the wall only
   if (v === 5) return tx - LV.bx0 < S.bridgeN ? 5 : 0;
   if (v === 6) return S.doorK >= .999 ? 0 : 6;
   return v;
@@ -1661,7 +1665,7 @@ function drawPools(cam){                                         // plunge pools
   });
 }
 function drawFloat(e, cam){
-  if (e.m){ drawMus(e, cam); return; } if (e.hub){ if (!e.hub.cuff) drawPelvWalk(e, cam); return; }
+  if (e.m){ drawMus(e, cam); return; } if (e.hub){ if (!e.hub.cuff && !e.hub.limb) drawPelvWalk(e, cam); return; } if (e.belly){ drawBundle(e, cam); return; } if (e.belt){ drawBelt(e, cam); return; }
   var x = snap(e.x - cam), y = snap(e.y), w = e.n * T;
   if (e.kind === "mover" && dental()){ drawBrush(e, x, y, w); return; }
   if (femur()){ drawFemPiece(e, x, y); return; } if (fora()){ drawForaLedge(e, x, y); return; }
@@ -1988,7 +1992,7 @@ function drawMotes(){
 function shadow(x, y, r){ g.fillStyle = "rgba(10,24,10,.32)"; g.beginPath(); g.ellipse(x, y, r, 1.6, 0, 0, 7); g.fill(); }
 function buildLevelArt(){
   if (LV.id === "vault"){ LVC = vaultArt(); return; }
-  if (LV.id === "mm"){ LVC = musArt(); return; } if (cuff()){ LVC = cuffArt(); return; } if (abw()){ LVC = mk(4, 4); ABC = { t:0, map:{} }; LV.rect = null; ["ab0", "ab1", "ab2", "ab0m", "ab1m", "ab2m", "abF0", "abF1", "abF2", "abF0m", "abF1m", "abF2m"].forEach(function(k){ BG[k] = null; }); return; }
+  if (LV.id === "mm"){ LVC = musArt(); return; } if (cuff()){ LVC = cuffArt(); return; } if (armlv()){ LVC = mk(4, 4); ARMC = { map:{} }; LV.busy = null; LV.rect = null; return; } if (catlv()){ LVC = mk(4, 4); MMC = { map:{} }; LV.busy = null; LV.rect = null; return; } if (qdlv()){ LVC = mk(4, 4); QUADC = { map:{} }; LV.busy = null; LV.rect = null; return; } if (abw()){ LVC = mk(4, 4); ABC = { t:0, map:{} }; LV.rect = null; ["ab0", "ab1", "ab2", "ab0m", "ab1m", "ab2m", "abF0", "abF1", "abF2", "abF0m", "abF1m", "abF2m"].forEach(function(k){ BG[k] = null; }); return; }
   if (LV.theme === "boss"){ LVC = mk(W * RS, H * RS); return; }
   var rnd = mulberry(42), c = mk(LV.cols * T * RS, LV.rows * T * RS), x = c.getContext("2d");
   x.scale(RS, RS); x.lineCap = "round"; x.lineJoin = "round";
@@ -2431,10 +2435,10 @@ function buildCineArt(){
    STATE
    ====================================================================== */
 var S = { mode:"title", t:0, fade:1, fadeTo:1, fadeRes:null, cam:0, tokens:0, pages:{}, hearts:3, kos:0, time:0, cp:null,
-  bridgeN:0, bridgeT:-1, portal:0, unlocked:load("markers", {}), reached:load("reached", {}), secret:false, unlockedSecret:load("secret", false), level:"1-1", named:0, first:0, after:"1-1", parts:[], waiters:[], dlg:null, hintT:"", bannerT:0, koT:0, exitT:0,
+  bridgeN:0, bridgeT:-1, portal:0, unlocked:load("markers", {}), reached:load("reached", {}), secret:false, unlockedSecret:load("secret", false), book:load("book", {}), level:"1-1", named:0, first:0, after:"1-1", parts:[], waiters:[], dlg:null, hintT:"", bannerT:0, koT:0, exitT:0,
   doorK:0, doorT:-1, jas:null, bark:null, tut:null, bones:[], arrows:[], tips:{}, camY:0, rocks:[], rolls:[], rum:0, rumN:0, rumT:6 };
 var P = {};
-function camYFor(){ var h = (LV.rows || 14) * T; return h > H ? clamp(P.y - H * (femur() ? .47 : fora() ? .55 : .6), 0, h - H) : 0; }          // levels taller than the screen scroll up and down too
+function camYFor(){ var h = (LV.rows || 14) * T; return h > H ? clamp(P.y - H * (femur() ? .47 : fora() ? .55 : catlv() ? catCam() : .6), 0, h - H) : 0; }          // levels taller than the screen scroll up and down too
 function resetPlayer(at){
   P = { x:at.x, y:at.y, vx:0, vy:0, w:10, face:1, ground:false, climb:false, roll:0, rollCD:0, rollJump:false, coy:0, jbuf:0, rbuf:0,
     inv:0, grabCD:0, anim:0, ko:false, prevBottom:at.y }; S.camY = camYFor();
@@ -2521,7 +2525,8 @@ function step(dt){
     if (P.roll <= 0) P.roll = 0;
   } else {
     if (dir) P.face = dir;
-    if (!P.ground && dir && dir === Math.sign(P.vx) && Math.abs(P.vx) > RUN){ /* keep roll-jump momentum */ }
+    if (P.fly && flyStep(dt, dir)){ /* thrown by a launcher: src/calf.js */ }
+    else if (!P.ground && dir && dir === Math.sign(P.vx) && Math.abs(P.vx) > RUN){ /* keep roll-jump momentum */ }
     else P.vx = approach(P.vx, dir * RUN * (P.slow > 0 ? .42 : 1), (P.ground ? (dir ? 900 : 1300) : (dir ? 650 : 220)) * dt);
   }
   if (P.rbuf > 0 && P.roll <= 0 && P.ground && P.rollCD <= 0){
@@ -2651,7 +2656,7 @@ function ribGuardStep(e, dt){
 function afterMove(dt){
   if (S.boss) bossStep(dt);
   if (S.arrows.length) arrowsStep(dt);
-  if (dental()) dentStep(); if (cuff()) cuffStep(dt); if (abw()) abStep(dt); if (fora()) foraStep();
+  if (dental()) dentStep(); if (cuff()) cuffStep(dt); if (abw()) abStep(dt); if (armlv()) armStep(dt); if (qdlv()) quadStep(dt); if (cflv()) calfStep(dt); if (citlv()) citStep(dt); if (fora()) foraStep();
   LV.zones.forEach(function(z){ if (!z.on && P.x > z.x * T && S.mode === "play" && S.bannerT <= 0){ z.on = true; banner(z.t, z.s); S.bannerT = 2.8; } });
   LV.ents.forEach(function(e){
     if (!e.alive){ if (e.dead){ e.dvy += GRAV * dt; e.y += e.dvy * dt; e.x += e.dvx * dt; } return; }
@@ -2707,7 +2712,7 @@ function afterMove(dt){
         break;
       case "page":
         if (!e.wait && overlap(e, 12, 16)){
-          e.alive = false; S.pages[e.id] = true; SFX.play("page"); for (var i = 0; i < 12; i++) spark(e.x, e.y - 8);
+          e.alive = false; S.pages[e.id] = true; keepPage(e.id); SFX.play("page"); for (var i = 0; i < 12; i++) spark(e.x, e.y - 8);
           if (S.tut){ banner("PAGE COLLECTED", "Skeletal Anatomy — 1"); for (i = 0; i < 16; i++) spark(e.x, e.y - 8); }
           else banner("ATLAS PAGE!", Object.keys(S.pages).length + " of " + LV.pageTotal + " found");
           hud(); say_live("Atlas page collected"); }
@@ -2723,7 +2728,7 @@ function afterMove(dt){
     }
   });
   var pl = S.mode === "play" && nearPlinth(), nd = S.mode === "play" && nearDoor();
-  hint(pl && S.bridgeN === 0 && S.bridgeT < 0 ? "Press " + actKeys("up") + " to read the plinth" : nd ? "Press " + actKeys("up") + " to read the door" : pelvis() && S.mode === "play" && nearLever() ? "Press " + actKeys("up") + " to turn the joint" : cuff() && S.mode === "play" && nearLever() ? cuffHint() : fora() && nearOpen() ? "Press " + actKeys("up") + " to go in" : S.boss ? bossHint() : "");
+  hint(pl && S.bridgeN === 0 && S.bridgeT < 0 ? "Press " + actKeys("up") + " to read the plinth" : nd ? "Press " + actKeys("up") + " to read the door" : pelvis() && S.mode === "play" && nearLever() ? "Press " + actKeys("up") + " to turn the joint" : catlv() && S.mode === "play" && catHint() ? catHint() : (cuff() || armlv() || qdlv() || citlv()) && S.mode === "play" && nearLever() ? cuffHint() : fora() && nearOpen() ? "Press " + actKeys("up") + " to go in" : S.boss ? bossHint() : "");
   if (S.promptK && (nd || S.hintT)) $("prompt").classList.remove("on"); else if (S.promptK) $("prompt").classList.add("on");
   if (P.y > LV.rows * T + 30) pitfall();
   if (P.x >= LV.exitX && P.ground && S.mode === "play"){ S.mode = "exit"; S.exitT = 0; P.vx = 0; P.roll = 0; finishLevel(); }
@@ -2810,6 +2815,7 @@ function heroImg(){
 function render(){
   g.setTransform(RS, 0, 0, RS, 0, 0); g.imageSmoothingEnabled = false;
   if (S.mode === "cut"){ renderCut(); return; }
+  quadBegin();
   var cam = snap(S.cam);
   var inVault = LV.id === "vault";
   if (inVault){ tileBg(BG.vFar, .4); tileBg(BG.vMid, .65); }
@@ -2824,6 +2830,8 @@ function render(){
   else if (femur()) drawFemBack();
   else if (cuff()) drawCuffBack(cam);
   else if (abw()) drawAbBack(cam);
+  else if (armlv()) drawArmBack(cam);
+  else if (qdlv()) drawQuadBack(cam); else if (cflv()) drawCalfBack(cam); else if (citlv()) drawCitBack(cam);
   else if (fora()) drawForaBack();
   else if (LV.theme === "ribs"){ tileBg(BG.rFar, .15); drawHeart(); tileBg(BG.rMid, .4); drawShafts(); tileBg(BG.rNear, .7); }
   else { g.drawImage(BG.sky, 0, 0, W, H); tileBg(BG.far, .15); tileBg(BG.mid, .4); drawShafts(); tileBg(BG.near, .7); }
@@ -2834,8 +2842,8 @@ function render(){
   if (S.boss && S.boss.z > 1){ var bz = S.boss.z; g.setTransform(RS * bz, 0, 0, RS * bz, (shx - S.boss.L * bz) * RS, (shy - (H * bz - H)) * RS); }
   else g.setTransform(RS, 0, 0, RS, shx * RS, (shy - camY) * RS);                                       // from here the level itself
   if (S.jas && S.jas.behind > 0) drawJasper(cam);   // on the hidden path behind the tree line
-  if (LV.theme === "muscle") drawMusFront(cam); if (pelvis()) drawPelvFront(cam); if (cuff()) drawCuffFront(cam); if (femur()) drawFemFront(cam); if (fora()) drawForaFront(cam);
-  if (abw()) drawAbWall(cam, camY); else g.drawImage(LVC, cam * RS, camY * RS, W * RS, H * RS, 0, camY, W, H); if (LV.chase.length) drawSecs(cam); if (fora()) drawForaWorld(cam);
+  if (LV.theme === "muscle") drawMusFront(cam); if (pelvis()) drawPelvFront(cam); if (cuff()) drawCuffFront(cam); if (citlv()) drawCitFront(cam); if (armlv()) drawArmFront(cam); if (femur()) drawFemFront(cam); if (fora()) drawForaFront(cam);
+  if (abw()) drawAbWall(cam, camY); else if (armlv()) drawArmWall(cam); else if (qdlv()) drawQuadWall(cam); else if (cflv()) drawGround(cam, CALFST); else if (citlv()) drawGround(cam, CITST); else g.drawImage(LVC, cam * RS, camY * RS, W * RS, H * RS, 0, camY, W, H); if (LV.chase.length) drawSecs(cam); if (fora()) drawForaWorld(cam);
   if (LV.id === "tut") drawDoor(cam);
   if (inVault){
     drawVaultDoor(cam);
@@ -2865,7 +2873,7 @@ function render(){
     if (e.m && e.kind === "mover"){ if (sx < W + 60 && sx > -(e.nn + 6) * T) drawFloat(e, cam); return; }
     if (e.kind === "mover" || e.kind === "slab"){ if (sx < W && sx > -80) drawFloat(e, cam); return; }
     if (e.kind === "mdisp" || e.kind === "mgate"){ if (sx > -110 && sx < W + 70) drawMusEnt(e, cam); return; }
-    if (e.kind === "hub" || e.kind === "lever"){ (cuff() ? drawCuffEnt : drawPelvEnt)(e, cam); return; }
+    if (e.kind === "hub" || e.kind === "lever"){ (cflv() ? drawCalfEnt : citlv() ? drawCitEnt : qdlv() ? drawQuadEnt : armlv() ? drawArmEnt : cuff() ? drawCuffEnt : drawPelvEnt)(e, cam); return; }
     if (e.kind === "disc"){ if (sx < W && sx > -80) drawDisc(e, cam); return; }
     if (e.kind === "chomp"){ if (sx < W + 30 && sx > -30) (fora() ? drawBoneGate : drawChomp)(e, cam); return; }
     if (e.kind === "rib"){ if (e.fib) return; if (sx < W && sx > -e.w) drawRib(e, cam); return; }
@@ -2922,9 +2930,9 @@ function render(){
   S.parts.forEach(function(p){ g.fillStyle = p.col; g.fillRect(snap(p.x - cam), snap(p.y), p.s, p.s); });
   if (S.rocks.length) drawRocks(cam);
   drawBossFront();
-  g.setTransform(RS, 0, 0, RS, 0, 0);
-  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (dental()){ drawDentFront(cam); tileBg(BG.dTop, 1.15, 0); } else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle" && !pelvis() && !femur() && !fora() && !cuff() && !abw()){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
-  if (S.chart) (cuff() ? drawCuffChart : abw() ? drawAbChart : drawDentChart)(); if (cuff()) drawSits(); if (abw()) drawAbHud(cam); if (fora()) drawForaTop(cam);
+  g.setTransform(RS, 0, 0, RS, 0, 0); quadOver();
+  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (dental()){ drawDentFront(cam); tileBg(BG.dTop, 1.15, 0); } else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle" && !pelvis() && !femur() && !fora() && !cuff() && !abw() && !armlv() && !qdlv() && !catlv()){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
+  if (S.chart) (cuff() ? drawCuffChart : abw() ? drawAbChart : armlv() ? drawArmChart : qdlv() ? drawQuadChart : cflv() ? drawCalfChart : citlv() ? drawCitChart : drawDentChart)(); if (cuff()) drawSits(); if (qdlv()) drawRhyme(); if (catlv()) drawPaths(cam); if (cflv()) drawCalfTiles(); if (citlv()) drawCitTop(cam); if (abw()) drawAbHud(cam); if (fora()) drawForaTop(cam);
   if (S.portal > 0){ // the rift the radiographer falls through
     var pr = S.portal, px0 = LV.start.x - cam;
     g.fillStyle = "rgba(160,230,255," + pr * .35 + ")"; g.beginPath(); g.ellipse(px0, 28, 26 * pr + 4, 9 * pr + 2, 0, 0, 7); g.fill();
@@ -3499,8 +3507,8 @@ function drawDoor(cam){
 var VO = { buf:{}, loading:false };
 function loadVO(){
   if (VO.loading || !TUT_VOICE || !SFX.ensure() || !window.fetch) return; VO.loading = true;
-  ["f", "fight", "mus", "dent", "warden", "cuff", "abwall"].forEach(function(gk){
-    var u = gk === "fight" ? ASSETS.fight_voice : gk === "mus" ? ASSETS.muscle_voice : gk === "dent" ? ASSETS.dent_voice : gk === "cuff" ? ASSETS.cuff_voice : gk === "abwall" ? ASSETS.abwall_voice : gk === "warden" ? ASSETS.warden_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
+  ["f", "fight", "mus", "dent", "warden", "cuff", "abwall", "arm", "quad", "calf", "citadel"].forEach(function(gk){
+    var u = gk === "fight" ? ASSETS.fight_voice : gk === "mus" ? ASSETS.muscle_voice : gk === "dent" ? ASSETS.dent_voice : gk === "cuff" ? ASSETS.cuff_voice : gk === "abwall" ? ASSETS.abwall_voice : gk === "arm" ? ASSETS.arm_voice : gk === "quad" ? ASSETS.thigh_voice : gk === "calf" ? ASSETS.calf_voice : gk === "citadel" ? ASSETS.citadel_voice : gk === "warden" ? ASSETS.warden_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
     fetchMedia(u)
       .then(function(b){ return new Promise(function(ok, no){ SFX.ctx.decodeAudioData(b, ok, no); }); })
       .then(function(buf){ VO.buf[gk] = buf; }).catch(function(){});
@@ -3510,10 +3518,10 @@ function heroPort(){ return ASSETS.port_hero || ""; }
 // bark(id): play one line; resolves when it is done. An "optional" line is dropped if another is playing.
 function bark(id, optional){
   return new Promise(function(res){
-    var fv = FIGHT_VOICE && FIGHT_VOICE[id], mv = LV.id === "mm" && MUSV && MUSV[id], dv = DENTV && DENTV[id], wv = WWV && WWV[id], cv = CUFFV && CUFFV[id], av = ABV && ABV[id], L = mv || fv || dv || wv || cv || av || TUT_VOICE && TUT_VOICE[id];
+    var fv = FIGHT_VOICE && FIGHT_VOICE[id], mv = LV.id === "mm" && MUSV && MUSV[id], dv = DENTV && DENTV[id], wv = WWV && WWV[id], cv = CUFFV && CUFFV[id], av = ABV && ABV[id], rv = ARMV && ARMV[id], qv = QUADV && QUADV[id] || CALFV && CALFV[id] || CITV && CITV[id], L = mv || fv || dv || wv || cv || av || rv || qv || TUT_VOICE && TUT_VOICE[id];
     if (!L || (optional && S.bark) || (S.tut && !tutLive())){ res(); return; }
     if (S.bark) barkEnd();
-    var gk = "f", seg = L[gk], buf = VO.buf[mv ? "mus" : fv ? "fight" : dv ? "dent" : wv ? "warden" : cv ? "cuff" : av ? "abwall" : gk], d = seg ? seg[1] : 0, node = null;
+    var gk = "f", seg = L[gk], buf = VO.buf[mv ? "mus" : fv ? "fight" : dv ? "dent" : wv ? "warden" : cv ? "cuff" : av ? "abwall" : rv ? "arm" : qv ? QUADV && QUADV[id] ? "quad" : CALFV && CALFV[id] ? "calf" : "citadel" : gk], d = seg ? seg[1] : 0, node = null;
     if (buf && SFX.on && seg){
       node = SFX.ctx.createBufferSource(); node.buffer = buf; node.connect(SFX.ctx.destination);
       node.start(0, seg[0], seg[1]); MUS.duck(true);
@@ -3521,7 +3529,7 @@ function bark(id, optional){
     S.bark = { L:L, t:0, d:d, res:res, node:node, pf:-1, env:L["env_" + gk] || [], el:"dlgText" };
     if (S.boss && (L.who === "kat" || L.who === "mm" || L.who === "warden" && !$("bossBar").hidden)){ S.bark.el = "bossText"; $("bossText").textContent = ""; $("bossBar").classList.add("say"); say_live(WHO[L.who].name + ": " + L.text); return; }      // a boss talks in its own bar, over the questions too
     var w = WHO[L.who], dl = $("dlg");
-    $("dlgPort").src = L.who === "jasper" ? (ASSETS.jas_port0 || "") : L.who === "warden" ? ASSETS.ww_port : heroPort();
+    $("dlgPort").src = L.who === "jasper" ? (ASSETS.jas_port0 || "") : L.who === "warden" ? ASSETS.ww_port : L.who === "tomlin" ? ASSETS.tom_port0 : heroPort();
     $("dlgName").textContent = w.name; $("dlgName").style.color = w.col; $("dlgText").textContent = "";
     dl.classList.remove("done", "top"); dl.classList.add("on", "bark"); if (QZ && QZ.q.mus) barkHost();
     say_live(w.name + ": " + L.text);
@@ -3531,10 +3539,11 @@ function barkTick(dt){
   var b = S.bark; b.t += dt;
   var n = Math.ceil(b.L.text.length * Math.min(1, b.t / Math.max(.3, b.d * .85)));
   if ($(b.el).textContent.length !== n) $(b.el).textContent = b.L.text.slice(0, n);
-  if (b.L.who === "jasper" && ASSETS.jas_port0){            // his portrait talks with the voice, and blinks
+  var pt = b.L.who === "jasper" ? "jas_port" : b.L.who === "tomlin" ? "tom_port" : "";
+  if (pt && ASSETS[pt + 0]){            // his portrait talks with the voice, and blinks
     var v = b.t < b.d ? (b.env[Math.floor(b.t * 30)] || 0) : 0, blink = (S.t % 3.6) < .13;
     var f = blink ? 3 : v > .55 ? 2 : v > .2 ? 1 : 0;
-    if (f !== b.pf){ b.pf = f; $(b.el === "qSayT" ? "qSayP" : "dlgPort").src = ASSETS["jas_port" + f]; }
+    if (f !== b.pf){ b.pf = f; $(b.el === "qSayT" ? "qSayP" : "dlgPort").src = ASSETS[pt + f]; }
   }
   if (b.t >= b.d + .45) barkEnd();
 }
@@ -3822,7 +3831,7 @@ function loadLevel(id){ S.chart = S.warp = S.next = null; S.turns = 0;
 /* ======================================================================
    DIALOGUE (portraits come from the concept sheet)
    ====================================================================== */
-var WHO = { doc:{ name:"Dr Dissection", col:"#d8c8ff" }, hero:{ name:"You", col:"#8fd0ff" }, kat:{ name:"Katrina Stone", col:"#ffc27a" }, jasper:{ name:"Jasper", col:"#f4d59a" }, mm:{ name:"Marrow Master", col:"#ff9a5a" }, shadow:{ name:"???", col:"#c9b6ff" } };
+var WHO = { doc:{ name:"Dr Dissection", col:"#d8c8ff" }, hero:{ name:"You", col:"#8fd0ff" }, kat:{ name:"Katrina Stone", col:"#ffc27a" }, jasper:{ name:"Jasper", col:"#f4d59a" }, tomlin:{ name:"Major Tomlin", col:"#ff8a86" }, mm:{ name:"Marrow Master", col:"#ff9a5a" }, shadow:{ name:"???", col:"#c9b6ff" } };
 function say(who, text, expr){
   return new Promise(function(res){
     var w = WHO[who];
@@ -4216,7 +4225,96 @@ var FOSSIL = {
   cg_lat:["MRI", "MRI: chest, one axial slice, right side. The front is at the top.", "This one lies just under the skin at the back and side. Which broad back muscle is it?", ["Latissimus dorsi", "Serratus anterior", "Trapezius", "Teres minor"],
     { "Serratus anterior":"deeper, against the ribs", Trapezius:"nearer the midline of the back", "Teres minor":"up on the scapula, above this slice" }, "Its name means the broadest muscle of the back.",
     ["Latissimus dorsi sweeps up from the lower back to the humerus.", "It pulls the arm down and back, as in climbing or swimming."]],
-  // 2-2 the abdominal wall
+  // 2-2 the upper arm, and the forearm (the forearm ones are asked on a turning model first: ARMQ in src/arm.js)
+  bb_bic:["MRI", "MRI: left arm just above the elbow, one axial slice. The front is at the top.", "This one is right at the front, just under the skin. Which muscle is glowing?", ["Biceps brachii", "Triceps brachii", "Brachialis", "Deltoid"],
+    {"Triceps brachii": "behind the humerus, at the bottom of this image", "Brachialis": "deeper, against the front of the humerus", "Deltoid": "higher up, round the shoulder"}, "It’s the one people show off when they flex.",
+    ["Biceps brachii lies in front of brachialis. This low in the arm it’s already narrowing towards its tendon.", "It bends the elbow and turns the palm up."]],
+  bb_tri:["MRI", "MRI: left arm just above the elbow, one axial slice. The front is at the top.", "It has the whole back of the arm to itself. Which muscle is glowing?", ["Triceps brachii", "Biceps brachii", "Brachialis", "Anconeus"],
+    {"Biceps brachii": "at the front, at the top of this image", "Brachialis": "in front of the humerus", "Anconeus": "a small muscle, lower down behind the elbow"}, "It has three heads.",
+    ["Triceps brachii fills the back of the upper arm. The dark patch beside it is its tendon.", "It straightens the elbow, against biceps and brachialis."]],
+  bb_brach:["MRI", "MRI: right arm just above the elbow, one axial slice. The front is at the top.", "It lies against the front of the humerus, with biceps on top of it. Which muscle is glowing?", ["Brachialis", "Biceps brachii", "Triceps brachii", "Coracobrachialis"],
+    {"Biceps brachii": "further forward, nearer the skin", "Triceps brachii": "behind the humerus", "Coracobrachialis": "higher up, on the inside of the arm"}, "Its name just means of the arm.",
+    ["Brachialis bends the elbow whichever way the palm is facing.", "Next to it, on the outside of the arm, is brachioradialis."]],
+  bb_bic2:["MRI", "MRI: upper arm and elbow, one sagittal slice. The front is on the right.", "The same arm muscles, side on. Which one makes this long belly at the front?", ["Biceps brachii", "Triceps brachii", "Brachialis", "Brachioradialis"],
+    {"Triceps brachii": "at the back, on the left of this image", "Brachialis": "deeper, between biceps and the humerus", "Brachioradialis": "lower down, on the outside of the elbow"}, "The front of the arm is on the right.",
+    ["Biceps narrows to a tendon that crosses the front of the elbow to the radial tuberosity.", "A tear of that tendon can let the muscle bunch up towards the shoulder."]],
+  bb_tri2:["MRI", "MRI: upper arm and elbow, one sagittal slice. The front is on the right.", "Now the back of the arm, side on. Which muscle is glowing?", ["Triceps brachii", "Biceps brachii", "Brachialis", "Deltoid"],
+    {"Biceps brachii": "at the front, on the right of this image", "Brachialis": "in front of the humerus", "Deltoid": "round the shoulder, above this slice"}, "Follow it down to the point of the elbow.",
+    ["Triceps ends on the olecranon, the point of the elbow.", "When it pulls, the elbow straightens."]],
+  bf_brr:["MRI", "MRI: left forearm just below the elbow, one axial slice. The front is at the top.", "Here is brachioradialis on MRI. What does it do?", ["Bends the elbow", "Straightens the elbow", "Bends the fingers", "Spreads the fingers"],
+    {"Straightens the elbow": "that’s triceps", "Bends the fingers": "that’s the job of the digital flexors", "Spreads the fingers": "that’s the small muscles in the hand"}, "It crosses the front of the elbow.",
+    ["Brachioradialis bends the elbow best with the thumb up, as when you lift a mug.", "It’s supplied by the radial nerve, even though it bends the elbow."]],
+  bf_sup:["MRI", "MRI: right forearm just below the elbow, one axial slice. The front is at the top.", "Here is supinator, wrapped round the radius. What does it do?", ["Turns the palm up", "Turns the palm down", "Bends the elbow", "Lifts the wrist"],
+    {"Turns the palm down": "that’s the two pronators", "Bends the elbow": "that’s biceps, brachialis and brachioradialis", "Lifts the wrist": "that’s the wrist extensors"}, "Hold a bowl of soup.",
+    ["When it pulls, the radius unwinds and the palm turns up.", "The round bone is the radius. The other one is the ulna."]],
+  bf_pt:["MRI", "MRI: left forearm just below the elbow, one axial slice. The front is at the top.", "Here is pronator teres on MRI. What does it do?", ["Turns the palm down", "Turns the palm up", "Straightens the elbow", "Bends the fingertips"],
+    {"Turns the palm up": "that’s supinator and biceps", "Straightens the elbow": "that’s triceps", "Bends the fingertips": "that’s flexor digitorum profundus"}, "The clue is in its first name.",
+    ["It pulls the radius across the ulna, and the palm turns down.", "It also helps a little to bend the elbow."]],
+  bf_fdp:["MRI", "MRI: left forearm just below the elbow, one axial slice. The front is at the top.", "Here is flexor digitorum profundus, lying on the ulna. What does it do?", ["Bends the fingertips", "Straightens the fingers", "Turns the palm up", "Straightens the elbow"],
+    {"Straightens the fingers": "that’s extensor digitorum, at the back", "Turns the palm up": "that’s supinator and biceps", "Straightens the elbow": "that’s triceps"}, "Flexor means it bends something. Digitorum means the fingers.",
+    ["It’s the only muscle that bends the last joint of the fingers.", "The part to the index and middle fingers is supplied by the median nerve, the rest by the ulnar nerve."]],
+  bf_anc:["MRI", "MRI: left forearm just below the elbow, one axial slice. The front is at the top.", "Here is anconeus, just outside the ulna. Which bigger muscle does it help?", ["Triceps brachii", "Biceps brachii", "Brachialis", "Pronator teres"],
+    {"Biceps brachii": "it bends the elbow, the opposite job", "Brachialis": "it bends the elbow, the opposite job", "Pronator teres": "it turns the palm down"}, "It’s at the back of the elbow.",
+    ["Anconeus helps triceps to straighten the elbow, and steadies the joint.", "Like triceps, it’s supplied by the radial nerve."]],
+  bf_pq:["MRI", "MRI: right forearm just above the wrist, one axial slice, turned so the palm side is at the top.", "Here is pronator quadratus, lying across the front of both bones. What does it do?", ["Turns the palm down", "Turns the palm up", "Bends the wrist", "Bends the thumb"],
+    {"Turns the palm up": "that’s supinator and biceps", "Bends the wrist": "that’s the carpal flexors, nearer the skin", "Bends the thumb": "that’s flexor pollicis longus"}, "It works with pronator teres.",
+    ["It pulls the radius round the ulna, and holds the two bones together.", "On a lateral wrist X-ray, a bulge in the fat over it can be a clue to a hidden fracture."]],
+  // 2-5 the lower leg (asked on a turning model first: CALFQ in src/calf.js)
+  ca_gm:["MRI", "MRI: left leg just below the knee, one axial slice. The front is at the top and the inner side is on the left.", "Now find it on MRI. Which muscle is glowing?", ["Medial head of gastrocnemius", "Lateral head of gastrocnemius", "Popliteus", "Tibialis anterior"],
+    {"Lateral head of gastrocnemius": "on the other side, near the fibula", "Popliteus": "in front of it, right behind the tibia", "Tibialis anterior": "at the front, beside the tibia"}, "The fibula is always on the outer side, and this is on the other side.",
+    ["Both heads sit right at the back, just under the skin and fat."]],
+  ca_gl:["MRI", "MRI: left leg just below the knee, one axial slice. The front is at the top and the outer side is on the right.", "Now on MRI. Which muscle is glowing?", ["Lateral head of gastrocnemius", "Medial head of gastrocnemius", "Popliteus", "Tibialis anterior"],
+    {"Medial head of gastrocnemius": "on the other side, away from the fibula", "Popliteus": "in front of it, right behind the tibia", "Tibialis anterior": "at the front, beside the tibia"}, "Look for the fibula. It’s on the same side.",
+    ["The round bone near it is the head of the fibula, so this is the outer side."]],
+  ca_so:["MRI", "MRI: right leg, half-way down the calf, one axial slice. The front is at the top and the outer side is on the left.", "Lower down now, half-way along the calf. Which muscle is glowing?", ["Soleus", "Medial head of gastrocnemius", "Tibialis anterior", "Tibialis posterior"],
+    {"Medial head of gastrocnemius": "the thin layer behind it, just under the skin", "Tibialis anterior": "at the front, beside the tibia", "Tibialis posterior": "between the tibia and the fibula"}, "It’s the big one, just in front of gastrocnemius.",
+    ["Down here gastrocnemius is getting thin, and soleus takes up most of the calf."]],
+  ca_ac:["MRI", "MRI: ankle, one sagittal slice, seen from the side. The heel is at the bottom. This patient is still growing.", "Now from the side, on MRI. What is this long dark band?", ["Achilles tendon", "Plantar fascia", "Tibialis anterior tendon", "Calcaneus"],
+    {"Plantar fascia": "under the foot", "Tibialis anterior tendon": "at the front of the ankle", "Calcaneus": "the heel bone that it joins"}, "It’s right at the back, and it runs down to the heel bone.",
+    ["Healthy tendons look dark on MRI. The bright triangle in front of it is fat.", "The dark line across the heel bone is a growth plate, so this is a young patient."]],
+  ca_ta:["MRI", "MRI: right leg, half-way down the calf, one axial slice. The front is at the top and the outer side is on the left.", "Now find it on MRI. Which muscle is glowing?", ["Tibialis anterior", "Tibialis posterior", "Soleus", "Extensor digitorum longus"],
+    {"Tibialis posterior": "behind the two bones, deep in the leg", "Soleus": "the big muscle at the back", "Extensor digitorum longus": "just next to it, on the outer side"}, "It lies against the outer side of the tibia.",
+    ["The tibia has muscle on two sides only. The inner side is just under the skin, which is why it hurts to knock your shin."]],
+  ca_ehl:["MRI", "MRI: left ankle, one axial slice. The front is at the top and the inner side is on the left.", "At the ankle now, where the muscles have turned into tendons. Which one is glowing?", ["Extensor hallucis longus", "Tibialis anterior", "Extensor digitorum longus", "Achilles tendon"],
+    {"Tibialis anterior": "next to it, nearer the inner side", "Extensor digitorum longus": "on its outer side", "Achilles tendon": "right at the back of the ankle"}, "The Hospitals: it comes second, counting from the inner side.",
+    ["At the ankle it sits between tibialis anterior and extensor digitorum longus."]],
+  ca_edl:["MRI", "MRI: left ankle, one axial slice. The front is at the top and the outer side is on the right.", "Which tendon is glowing at the front of this ankle?", ["Extensor digitorum longus", "Extensor hallucis longus", "Tibialis anterior", "Fibularis longus"],
+    {"Extensor hallucis longus": "next to it, nearer the inner side", "Tibialis anterior": "the one nearest the inner side", "Fibularis longus": "behind the fibula"}, "Dirty: it comes after the artery and nerve.",
+    ["All four of its tendons run together here, in one sheath, and fan out below the ankle."]],
+  ca_pt:["MRI", "MRI: left ankle, one axial slice. The front is at the top and the outer side is on the right.", "The last one at the front, nearest the fibula. Which muscle is it?", ["Fibularis tertius", "Fibularis brevis", "Extensor hallucis longus", "Soleus"],
+    {"Fibularis brevis": "behind the fibula, not in front of it", "Extensor hallucis longus": "nearer the inner side", "Soleus": "at the back"}, "Places: it’s the furthest out.",
+    ["It runs in the same sheath as extensor digitorum longus, right beside it."]],
+  c3_gm:["MRI", "MRI: right leg, one axial slice.", "Two heads, one sole, one heel. Which is this?", ["Medial head of gastrocnemius", "Lateral head of gastrocnemius", "Soleus", "Achilles tendon"], {}, "", [""]],
+  hp_ta:["MRI", "MRI: right ankle, one axial slice.", "The hospitals are not dirty places. Which is this?", ["Tibialis anterior", "Extensor hallucis longus", "Extensor digitorum longus", "Fibularis tertius"], {}, "", [""]],
+  // 2-4 the thigh (asked on a turning model first: QUADQ in src/quarry.js)
+  qd_rf:["MRI", "MRI: right thigh, upper part, one axial slice. The front is at the top and the outer side is on the left.", "Here is the front of the thigh in cross-section. Which muscle is this?", ["Rectus femoris", "Vastus lateralis", "Sartorius", "Semitendinosus"],
+    {"Vastus lateralis": "the big one on the outer side, on the left of this image", "Sartorius": "the smaller one just to the inner side of it", "Semitendinosus": "at the back, at the bottom of this image"}, "It’s the one furthest forward.",
+    ["Rectus femoris sits on top of the three vasti. The thin dark line inside it is its own central tendon."]],
+  qd_vl:["MRI", "MRI: right thigh, lower part, one axial slice. The front is at the top and the outer side is on the left.", "It sweeps round the outer side. Which muscle is this?", ["Vastus lateralis", "Vastus medialis", "Vastus intermedius", "Biceps femoris"],
+    {"Vastus medialis": "on the inner side, on the right of this image", "Vastus intermedius": "next to this one, against the femur", "Biceps femoris": "at the back, on the outer side"}, "Lateral means towards the outside.",
+    ["The dark line between it and vastus intermedius is a sheet of tendon."]],
+  qd_vm:["MRI", "MRI: right thigh, just above the knee, one axial slice. The front is at the top and the outer side is on the left.", "It’s at its thickest here, on the inner side. Which muscle is this?", ["Vastus medialis", "Vastus lateralis", "Rectus femoris", "Semimembranosus"],
+    {"Vastus lateralis": "on the outer side, on the left of this image", "Rectus femoris": "only its thin, dark tendon is left at this level", "Semimembranosus": "at the back, on the inner side"}, "It makes the teardrop shape above the knee.",
+    ["Vastus medialis reaches lower than the other heads. It often wastes first after a knee injury."]],
+  qd_vi:["MRI", "MRI: right thigh, lower part, one axial slice. The front is at the top and the outer side is on the left.", "It wraps round the front and outer side of the bone. Which muscle is this?", ["Vastus intermedius", "Rectus femoris", "Vastus lateralis", "Biceps femoris"],
+    {"Rectus femoris": "the thin sliver right at the front", "Vastus lateralis": "just outside this one, beyond the dark line", "Biceps femoris": "at the back"}, "It’s against the femur.",
+    ["Vastus intermedius is the deepest of the four, so you can’t see it from the outside."]],
+  q4_rf:["MRI", "MRI: right thigh, middle part, one axial slice. The front is at the top and the outer side is on the left.", "One slice, all four heads. Which one is glowing?", ["Rectus femoris", "Vastus lateralis", "Vastus medialis", "Vastus intermedius"],
+    {}, "It’s right at the front.",
+    ["That’s all four heads of the quadriceps."]],
+  hs_bf:["MRI", "MRI: right thigh, lower part, one axial slice. The front is at the top and the outer side is on the left.", "Here is the back of the thigh, on the outer side. Which muscle is this?", ["Biceps femoris", "Semitendinosus", "Semimembranosus", "Vastus lateralis"],
+    {"Semitendinosus": "the oval next to it, towards the inner side", "Semimembranosus": "on the inner side, on the right of this image", "Vastus lateralis": "at the front, on the outer side"}, "It’s heading for the fibula, on the outer side.",
+    ["The sciatic nerve lies close to its deep surface, in the bright fat between the hamstrings."]],
+  hs_st:["MRI", "MRI: right thigh, lower part, one axial slice. The front is at the top and the outer side is on the left.", "It’s the oval one, close to the skin at the back. Which muscle is this?", ["Semitendinosus", "Semimembranosus", "Biceps femoris", "Gracilis"],
+    {"Semimembranosus": "the larger one beside and in front of it", "Biceps femoris": "on the outer side, on the left of this image", "Gracilis": "the round one on the inner side"}, "It lies on top of its broader neighbour.",
+    ["Lower down it becomes a long, cord-like tendon you can feel behind the knee, on the inner side."]],
+  hs_sm:["MRI", "MRI: right thigh, lower part, one axial slice. The front is at the top and the outer side is on the left.", "It’s the broad one, on the inner side. Which muscle is this?", ["Semimembranosus", "Semitendinosus", "Biceps femoris", "Sartorius"],
+    {"Semitendinosus": "the smaller oval, nearer the skin", "Biceps femoris": "on the outer side, on the left of this image", "Sartorius": "further forward, on the inner side"}, "Semitendinosus lies on top of it.",
+    ["As you scroll down towards the knee, semimembranosus gets bigger while semitendinosus shrinks to a tendon."]],
+  hs_bs:["MRI", "MRI: right thigh, just above the knee, one axial slice. The front is at the top and the outer side is on the left.", "It’s between the long head and the femur. What makes this hamstring different?", ["It only crosses the knee", "It only crosses the hip", "It straightens the knee", "It starts on the tibia"],
+    {"It only crosses the hip": "it doesn’t reach the hip at all", "It straightens the knee": "that’s the quadriceps. Like the others, this one bends it", "It starts on the tibia": "it starts on the back of the femur"}, "The other hamstrings start on the pelvis.",
+    ["The short head of biceps femoris starts on the femur, so it bends the knee but can’t move the hip.", "It’s supplied by the common fibular part of the sciatic nerve. The other hamstrings are supplied by the tibial part."]],
+  // 2-3 the abdominal wall
   ab_ra:["CT", "CT: abdomen, one axial slice. The front is at the top, the patient’s right is on the left.", "This flat strap is at the front, beside the midline. Which muscle is it?", ["Rectus abdominis", "External oblique", "Transversus abdominis", "Psoas major"],
     {"External oblique": "round at the side, just under the skin fat", "Transversus abdominis": "round at the side, the deepest layer", "Psoas major": "at the back, beside the spine"}, "Its name means the straight muscle of the abdomen.",
     ["There’s one rectus abdominis each side of the linea alba.", "It bends the trunk forwards, as in a sit-up."]],
@@ -4452,7 +4550,7 @@ function drawFoe(cx, kind){
 }
 var QZ = null, BAG = [];
 function nextQuestion(){
-  var bank = dental() ? DBANK : pelvis() ? PBANK : femur() ? FBANK : fora() ? FOBANK : cuff() ? CBANK : abw() ? ABANK : QBANK; if (!BAG.length || BAG.of !== bank){ BAG = shuffle(bank); BAG.of = bank; }
+  var bank = dental() ? DBANK : pelvis() ? PBANK : femur() ? FBANK : fora() ? FOBANK : cuff() ? CBANK : abw() ? ABANK : armlv() ? ARMBANK : qdlv() ? QUADBANK : cflv() ? CALFBANK : citlv() ? CITBANK : QBANK; if (!BAG.length || BAG.of !== bank){ BAG = shuffle(bank); BAG.of = bank; }
   return BAG.pop();
 }
 // ctx.kind: "bridge" (retry until right) or "foe" (one answer: right defeats it, wrong costs a heart)
@@ -4475,7 +4573,7 @@ function openQuiz(q, ctx){
   if (q.film){ var fz = qc.width / (vw[2] - vw[0]); drawFilm(qc.getContext("2d"), q.film, -vw[0] * fz, -vw[1] * fz, fq.w * fz, fq.h * fz, q.highlight); }
   else if (q.highlight) drawSkeleton($("qCv").getContext("2d"), q.highlight); else drawFoe($("qCv").getContext("2d"), ctx.e.skin || ctx.e.kind);
   var box = $("qOpts"); box.innerHTML = "";
-  shuffle(q.options).forEach(function(o, i){
+  (q.options[0] === "A" ? q.options : shuffle(q.options)).forEach(function(o, i){
     var b = document.createElement("button"); b.innerHTML = "<kbd>" + (i + 1) + "</kbd>" + esc(o); b.dataset.o = o;
     b.onclick = function(){ answer(b); }; box.appendChild(b);
   });
@@ -4483,7 +4581,7 @@ function openQuiz(q, ctx){
   setTimeout(function(){ box.firstChild.focus({ preventScroll:true }); }, 30);
 }
 function esc(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
-function theBone(o){ if (cuff() || abw()) return o;                                     // "The femur", "A rib", "C5", "The axis (C2)"
+function theBone(o){ if (cuff() || abw() || armlv() || qdlv() || catlv()) return o;                                     // "The femur", "A rib", "C5", "The axis (C2)"
   if (/^[CTLS]\d/.test(o)) return o;
   if (/^\d\d/.test(o)) return "Tooth " + o; if (/^Quadrant/.test(o)) return o;
   return (/^rib$|vertebra$|^sesamoid|^thoracic/i.test(o) ? "A " : "The ") + o.charAt(0).toLowerCase() + o.slice(1);
@@ -4498,7 +4596,7 @@ function answer(b){
     all.forEach(function(x){ if (x !== b) x.disabled = true; });
     var ex = Array.isArray(q.explain) ? q.explain : [q.explain];
     $("qFb").innerHTML = '<b class="y">Correct: ' + esc(q.answer) + "</b><ul>" + ex.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
-    $("qGo").innerHTML = foe ? "Defeat the " + esc(FOES[QZ.ctx.e.skin || QZ.ctx.e.kind].name) + " &#9654;" : esc(QZ.ctx.set && QZ.ctx.i < QZ.ctx.set.steps.length - 1 ? q.go : QZ.ctx.e && QZ.ctx.e.form ? "Defeat " + (/^(Flexing|Sit-Up|Major) /.test(DFOE[QZ.ctx.e.form].name) ? "" : "the ") + DFOE[QZ.ctx.e.form].name : q.go || "Rebuild the bridge") + " &#9654;";
+    $("qGo").innerHTML = foe ? "Defeat the " + esc(FOES[QZ.ctx.e.skin || QZ.ctx.e.kind].name) + " &#9654;" : esc(QZ.ctx.set && QZ.ctx.i < QZ.ctx.set.steps.length - 1 ? q.go : QZ.ctx.e && QZ.ctx.e.form ? "Defeat " + (/^(Flexing|Sit-Up|Major|Barbell|Slap|Jackhammer|Hammy|Sergeant) |^Quadzilla|^Achilles$/.test(DFOE[QZ.ctx.e.form].name) ? "" : "the ") + DFOE[QZ.ctx.e.form].name : q.go || "Rebuild the bridge") + " &#9654;";
     $("qGo").hidden = false; $("qGo").focus({ preventScroll:true }); if (boss) bossRight();
   } else if (boss){
     QZ.done = true; SFX.play("wrong"); bossWrong();
@@ -4523,7 +4621,7 @@ function closeQuiz(){
   if (z.ctx.set && z.ctx.i < z.ctx.set.steps.length - 1){ z.ctx.i++; openQuiz(z.ctx.set, z.ctx); return; }
   if (z.ctx.kind === "boss"){ if (S.boss) bossAfter(z.right); return; }
   if (z.ctx.kind === "door"){ S.doorT = 0; SFX.play("grind"); SFX.play("magic"); say_live("The carved door opens"); return; }
-  if (z.ctx.kind === "xskel"){ var frm = z.ctx.e.form; if (frm) dfoeBreak(z.ctx.e); else crumble(z.ctx.e); LV.ents.forEach(function(q){ if (q.kind === "gate" && q.quiz === z.ctx.e.quiz){ q.open = true; SFX.play("grind"); } }); if (z.ctx.e.lv){ S.named++; if (z.tries === 1) S.first++; S.cp = { x:P.x, y:P.y }; hud(); if (S.named === LV.films) banner("ALL IMAGES NAMED", S.first + " of " + LV.films + " first time"); } say_live(frm ? DFOE[frm].end : "The skeleton crumbles into a pile of bones"); if (dental() && z.ctx.e.quiz) bark(z.ctx.e.quiz.replace("ff_dn_", "dt_")); if (cuff() && z.ctx.e.quiz) cuffNamed(z.ctx.e.quiz); if (abw() && z.ctx.e.quiz) abNamed(z.ctx.e.quiz); return; }
+  if (z.ctx.kind === "xskel"){ var frm = z.ctx.e.form; if (frm) dfoeBreak(z.ctx.e); else crumble(z.ctx.e); LV.ents.forEach(function(q){ if (q.kind === "gate" && q.quiz === z.ctx.e.quiz){ q.open = true; SFX.play("grind"); } }); if (z.ctx.e.lv){ S.named++; if (z.tries === 1) S.first++; S.cp = { x:P.x, y:P.y }; hud(); if (S.named === LV.films) banner("ALL IMAGES NAMED", S.first + " of " + LV.films + " first time"); } say_live(frm ? DFOE[frm].end : "The skeleton crumbles into a pile of bones"); if (dental() && z.ctx.e.quiz) bark(z.ctx.e.quiz.replace("ff_dn_", "dt_")); if (cuff() && z.ctx.e.quiz) cuffNamed(z.ctx.e.quiz); if (abw() && z.ctx.e.quiz) abNamed(z.ctx.e.quiz); if (armlv() && z.ctx.e.quiz) armNamed(z.ctx.e.quiz); if (qdlv() && z.ctx.e.quiz) quadNamed(z.ctx.e.quiz); if (cflv() && z.ctx.e.quiz) calfNamed(z.ctx.e.quiz); if (citlv() && z.ctx.e.quiz) citNamed(z.ctx.e.quiz); return; }
   if (z.ctx.kind === "bridge"){
     S.bridgeT = 0; S.bridgeN = 0;
     if (z.tries === 1) unlock("pick");
@@ -4562,7 +4660,11 @@ var MARKERS = [
   { id:"marrow", title:"A Marrow Victory", sub:"Beat Katrina Stone and the Marrow Master", img:"mMarrow" },
   { id:"muscle", title:"Muscle Memory", sub:"Finished the Muscle Mayhem tutorial: What’s in a Name?", img:"mMuscle" },
   { id:"cuff", title:"Off the Cuff", sub:"Cleared Muscle Mayhem: Rotator Cuff Chaos", img:"mCuff" },
+  { id:"arm", title:"Flex Appeal", sub:"Cleared Muscle Mayhem: Biceps Boulevard", img:"mArm" },
   { id:"six", title:"Gut Feeling", sub:"Cleared Muscle Mayhem: Six-Pack Attack", img:"mSix" },
+  { id:"quad", title:"Over the Hump", sub:"Cleared Muscle Mayhem: Quadriceps Quarry", img:"mQuad" },
+  { id:"calf", title:"Sole Mate", sub:"Cleared Muscle Mayhem: Calf Catapult", img:"mCalf" },
+  { id:"cit", title:"Under Surveillance", sub:"Cleared Muscle Mayhem: Contraction Citadel", img:"mCit" },
   { id:"picture", title:"Picture Perfect", sub:"Named every image in a level first time", img:"mFilm" }
 ];
 var MARKIMG = {};
@@ -4811,10 +4913,10 @@ async function jasperTrick(b){
 function bossEnd(){
   SFX.play("clear"); unlock("marrow"); var t = Math.round(S.time);
   $("endT").textContent = "The Marrow Master is beaten!"; $("eSub").textContent = "FOSSIL FALLS · 1-11 " + LV.name.toUpperCase();
-  $("eStats").innerHTML = [["BONES NAMED", S.beaten], ["WRONG ANSWERS", S.wrong], ["KNOCK-OUTS", S.kos], ["TIME", Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2)]].map(function(s){ return "<div><span>" + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
+  $("eStats").innerHTML = [["BONES NAMED", S.beaten], ["WRONG ANSWERS", S.wrong], ["KNOCK-OUTS", S.kos], ["WORLD 1 PAGES", w1Pages().join("/")], ["TIME", Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2)]].map(function(s){ return "<div><span>" + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
   $("eMarks").innerHTML = MARKERS.filter(function(m){ return S.unlocked[m.id]; }).map(function(m){ return '<div class="on"><img alt="" src="' + MARKIMG[m.id] + '">' + m.title + "</div>"; }).join("");
   $("eNext").textContent = "Fossil Falls is safe, for now. Next: World 2, Muscle Mayhem."; $("eAgain").innerHTML = "On to World 2 &#9654;"; S.after = "w2";
-  if (secretEarned() && FP_TIMING && ASSETS.fp_video){ S.secret = !S.unlockedSecret; S.unlockedSecret = true; save("secret", true); }
+  secretCheck();
   bossOff(); S.mode = "end"; $("end").classList.add("on"); setTimeout(function(){ $("eAgain").focus({ preventScroll:true }); }, 30);
 }
 function bossHint(){ var b = S.boss; return S.mode !== "play" ? "" : b.who === "ww" ? wwHint(b) : b.st === "open" ? (b.who === "kat" ? "Katrina is out of breath: touch her!" : "His fist is stuck: touch it!") : b.st === "sweepW" ? "Roll under it!" : ""; }
@@ -4912,9 +5014,12 @@ async function startGame(id, from){
   }
   if (LEVELS[LV.id].boss){ bossLevel(from); return; }
   if (cuff()){ await Promise.race([Promise.all([loadCuff(), loadMuscles()]), new Promise(function(r){ setTimeout(r, 12000); })]); if (!cuff() || S.mode !== "intro") return; buildLevelArt(); }        // the muscles are painted into the ground
+  if (armlv()){ await Promise.race([loadArm(), new Promise(function(r){ setTimeout(r, 12000); })]); if (!armlv() || S.mode !== "intro") return; buildLevelArt(); }
+  if (qdlv()){ await Promise.race([loadQuad(), new Promise(function(r){ setTimeout(r, 12000); })]); if (!qdlv() || S.mode !== "intro") return; buildLevelArt(); }
+  if (catlv()){ await Promise.race([(cflv() ? loadCalf() : loadCit()), new Promise(function(r){ setTimeout(r, 12000); })]); if (!catlv() || S.mode !== "intro") return; buildLevelArt(); }
   if (abw()){ await Promise.race([loadAb(), new Promise(function(r){ setTimeout(r, 12000); })]); if (!abw() || S.mode !== "intro") return; buildLevelArt(); }
   P.ground = true; await fade(0);
-  S.portal = 0; S.mode = "play"; banner(world2() ? "MUSCLE MAYHEM" : "FOSSIL FALLS", LV.id + "  " + LV.name); MUS.track(LV.theme); if (dental() || cuff() || abw()) loadVO();
+  S.portal = 0; S.mode = "play"; banner(world2() ? "MUSCLE MAYHEM" : "FOSSIL FALLS", LV.id + "  " + LV.name); MUS.track(LV.theme); if (dental() || cuff() || abw() || armlv() || qdlv() || catlv()) loadVO();
 }
 // "An Unwelcome Visitor": Katrina on her crag, Dr Dissection through a portal (after Fossil Falls 1-3)
 async function visitorCutscene(){
@@ -4934,11 +5039,11 @@ async function finishLevel(){
   unlock(lv.mark); if (S.first === LV.films) unlock("picture"); if (!S.wrong && S.asked) unlock("correct");
   var t = Math.round(S.time), mm = Math.floor(t / 60), ss = ("0" + t % 60).slice(-2);
   $("endT").textContent = "Level cleared!"; $("eSub").textContent = (lv.world ? "MUSCLE MAYHEM · " : "FOSSIL FALLS · ") + id + " " + LV.name.toUpperCase();
-  $("eStats").innerHTML = [["IMAGES FIRST TIME", S.first + "/" + LV.films], ["TOKENS", S.tokens + "/" + LV.totalTok], ["ATLAS PAGES", Object.keys(S.pages).length + "/2"], ["ENEMY QUIZZES", S.beaten + "/" + S.asked], ["KNOCK-OUTS", S.kos]].concat(id === "1-10" ? [["WRONG TURNS", S.turns]] : [], [["TIME", mm + ":" + ss]])
+  $("eStats").innerHTML = [["IMAGES FIRST TIME", S.first + "/" + LV.films], ["TOKENS", S.tokens + "/" + LV.totalTok], ["ATLAS PAGES", Object.keys(S.pages).length + "/2"], ["ENEMY QUIZZES", S.beaten + "/" + S.asked], ["KNOCK-OUTS", S.kos]].concat(lv.world ? [] : [["WORLD 1 PAGES", w1Pages().join("/")]], id === "1-10" ? [["WRONG TURNS", S.turns]] : [], [["TIME", mm + ":" + ss]])
     .map(function(s){ return "<div><span>" + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
   $("eMarks").innerHTML = marks().map(function(m){ return '<div class="' + (S.unlocked[m.id] ? "on" : "") + '"><img alt="" src="' + MARKIMG[m.id] + '">' + m.title + "</div>"; }).join("");
   $("eNext").textContent = nx ? "Next: " + nx + " " + LEVELS[nx].name + ". " + LEVELS[nx].about + "." : lv.world ? "The rest of Muscle Mayhem is still being charted." : "That's all of Fossil Falls. The next world is still being charted.";
-  $("eAgain").innerHTML = nx ? "Next level &#9654;" : "Play again &#9654;"; S.after = nx || id;
+  $("eAgain").innerHTML = nx ? "Next level &#9654;" : "Play again &#9654;"; S.after = nx || id; if (!lv.world) secretCheck();
   S.mode = "end"; $("end").classList.add("on");
   setTimeout(function(){ $("eAgain").focus({ preventScroll:true }); }, 30);
 }
@@ -4952,7 +5057,7 @@ function showTitle(){
 function levelPicker(){
   $("tLv").innerHTML = ""; Object.keys(LEVELS).forEach(function(id, i){
     if (LEVELS[id].world ? !S.reached[id] && !(id === "2-1" && S.reached.w2) : LEVELS[id].boss && !S.unlocked.marrow && !S.reached[id]) return;
-    var b = document.createElement("button"), prev = LEVELS[Object.keys(LEVELS)[i - 1]], open = !i || !!LEVELS[id].world || !!S.reached[id] || !!S.unlocked[prev.mark]; b.textContent = id; b.disabled = !open; b.title = open ? LEVELS[id].name + ": " + LEVELS[id].about : "Clear the level before it first";
+    var b = document.createElement("button"), prev = LEVELS[Object.keys(LEVELS)[i - 1]], open = !i || !!LEVELS[id].world || !!S.reached[id] || !!S.unlocked[prev.mark]; b.textContent = id; b.disabled = !open; b.title = open ? LEVELS[id].name + ": " + LEVELS[id].about + (LEVELS[id].world || LEVELS[id].boss ? "" : ". Atlas pages: " + ["p1", "p2"].filter(function(p){ return S.book[id + p]; }).length + "/2") : "Clear the level before it first";
     b.setAttribute("aria-label", "Level " + id + ", " + b.title); b.onclick = function(){ startGame(id); }; $("tLv").appendChild(b); });
   if (S.gateMet){ var wb = document.createElement("button"); wb.textContent = "The Nerve Gate"; wb.disabled = gateShut(); wb.title = wb.disabled ? "Closed: Katrina has been beaten" : S.warden ? "Fight the Wild Warden again" : "Challenge the optional boss"; wb.setAttribute("aria-label", "The Nerve Gate: " + wb.title); wb.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); wardenAlone(); } }; $("tLv").appendChild(wb); }
   if (S.unlocked.marrow || S.reached.w2){ var w = document.createElement("button"); w.textContent = "World 2"; w.title = "Muscle Mayhem: What’s in a Name?"; w.setAttribute("aria-label", w.title); w.onclick = function(){ startGame("w2"); }; $("tLv").appendChild(w); }
@@ -4960,13 +5065,16 @@ function levelPicker(){
   if (S.lieutSeen && LT_TIMING && ASSETS.lt_video){ var lb = document.createElement("button"); lb.textContent = "Next in Line"; lb.title = "Secret scene"; lb.setAttribute("aria-label", "Secret scene: Next in Line"); lb.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); edRun(playLieut); } }; $("tLv").appendChild(lb); }
 }
 // THE SECRET SCENE, "The Fine Print": after Katrina's defeat. It never changes what comes next.
-// To decide: what unlocks it. Until then this says no, and only the editor plays it. When it says yes, the scene
-// plays once by itself after the 1-11 results, before World 2, and stays on the title screen to watch again.
-// To hand: S.wrong, S.kos, S.beaten, S.time (that fight), S.tokens, S.unlocked (markers), S.reached (levels cleared).
-function secretEarned(){ return false; }
+// It plays once Katrina is beaten in 1-11 and all 20 Atlas pages of World 1 (two in each of 1-1 to 1-10) have been found, whichever
+// comes last: after the 1-11 results, or after the results of the level with the last page. Then it stays on the title screen.
+// Pages are remembered from one visit to the next (S.book); the ones in the tutorials are part of the story and don't count.
+function keepPage(id){ var L = LEVELS[LV.id]; if (!L || L.world || L.boss || S.book[LV.id + id]) return; S.book[LV.id + id] = true; save("book", S.book); }
+function w1Pages(){ var n = 0, all = 0; Object.keys(LEVELS).forEach(function(id){ if (LEVELS[id].world || LEVELS[id].boss) return; ["p1", "p2"].forEach(function(p){ all++; if (S.book[id + p]) n++; }); }); return [n, all]; }
+function secretEarned(){ var q = w1Pages(); return !!S.unlocked.marrow && q[0] === q[1]; }
+function secretCheck(){ if (!S.unlockedSecret && secretEarned() && FP_TIMING && ASSETS.fp_video){ S.secret = S.unlockedSecret = true; save("secret", true); } }
 function playSecret(){ return FP_TIMING && ASSETS.fp_video ? videoCutscene(FP_TIMING, ASSETS.fp_video, false) : Promise.resolve("none"); }
-async function secretThenWorld2(){
-  $("end").classList.remove("on"); S.mode = "intro"; S.secret = false; S.fade = S.fadeTo = 1; await playSecret(); S.mode = "end"; startGame("w2");
+async function secretThenOn(){
+  $("end").classList.remove("on"); S.mode = "intro"; S.secret = false; S.fade = S.fadeTo = 1; await playSecret(); S.mode = "end"; startGame(S.after);
 }
 // EDITOR MODE: add #editor to the address
 async function edRun(fn){
@@ -4995,7 +5103,7 @@ function edMenu(){
   film("Next in Line", "Secret, after the Wild Warden is beaten", LT_TIMING, ASSETS.lt_video);
   film("The End of the Road", "Before the 1-11 boss", B1_TIMING, ASSETS.b1_video);
   film("The Heart of the Island", "When Katrina is first beaten in 1-11", B2_TIMING, ASSETS.b2_video);
-  film("The Fine Print", "Secret, after Katrina’s defeat (unlock to be decided)", FP_TIMING, ASSETS.fp_video);
+  film("The Fine Print", "Secret, after Katrina’s defeat and all 20 World 1 pages", FP_TIMING, ASSETS.fp_video);
   film("What's in a Name?", "World 2 opening, before its tutorial", M1_TIMING, ASSETS.m1_video);
   add("edFilms", "What's in a Name? + tutorial", "The World 2 opening running on into its tutorial, as in the game", function(){ return edRun(async function(){ await startWorld2(true); return false; }); });
   add("edLevels", "The Vault", "Tutorial", edVault);
@@ -5011,7 +5119,7 @@ function edMenu(){
 window.addEventListener("hashchange", function(){ if (ED !== (location.hash === "#editor")) location.reload(); });
 $("tStart").onclick = function(){ startGame(); };
 $("bSkip").onclick = skipCut;
-$("eAgain").onclick = function(){ if (S.secret && S.after === "w2") secretThenWorld2(); else startGame(S.after); };
+$("eAgain").onclick = function(){ if (S.secret) secretThenOn(); else startGame(S.after); };
 $("eTitle").onclick = showTitle;
 $("bMenu").onclick = function(){ if (S.mode === "quiz" || S.dlg || CINE || VIDC) return; QZ = null; showTitle(); };
 
@@ -5022,6 +5130,10 @@ $("bMenu").onclick = function(){ if (S.mode === "quiz" || S.dlg || CINE || VIDC)
 /*__FORAMEN_JS__*/
 /*__CUFF_JS__*/
 /*__ABWALL_JS__*/
+/*__ARM_JS__*/
+/*__QUARRY_JS__*/
+/*__CALF_JS__*/
+/*__CITADEL_JS__*/
 /*__GATE_JS__*/
 /*__WARDEN_JS__*/
 /*__ACORN_JS__*/
@@ -5151,8 +5263,17 @@ var IMAGE_CREDITS = [
   ["X-ray: wrist and hand bones (1-5)", "Adapted from: Häggström M. X-ray of normal hand by dorsoplantar projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: trapezium", "Adapted from: Häggström M. X-ray of normal hand by oblique projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_oblique_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   // Muscle Mayhem 2-2
-  ["CT: abdominal wall muscles and linea alba (2-2)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), cases s0204 and s0275, one axial slice each. Zenodo. Windowed, cropped, enlarged, outlined by eye.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
-  ["MRI: abdominal wall muscles (2-2)", "Adapted from: Wasserthal J, Akinci D’Antonoli T (2026). TotalSegmentator MRI dataset (v3.0.0), case s0256: two axial slices. Zenodo. Reoriented, windowed, cropped, enlarged, outlined by eye.", "https://doi.org/10.5281/zenodo.22688334", "doi:10.5281/zenodo.22688334", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["MRI: upper arm and forearm muscles, and the scrolling elbow slices (2-2)", "Adapted from: Wasserthal J, Akinci D’Antonoli T (2026). TotalSegmentator MRI dataset (v3.0.0), cases s0072, s0140, s0154 and s0457: single axial and sagittal slices, and 24 axial slices of s0154. Zenodo. Reoriented, windowed, cropped, enlarged, outlined by eye.", "https://doi.org/10.5281/zenodo.22688334", "doi:10.5281/zenodo.22688334", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  // Muscle Mayhem 2-4
+  ["MRI: thigh muscles, and the scrolling thigh slices (2-4)", "Adapted from: Wasserthal J, Akinci D’Antonoli T (2026). TotalSegmentator MRI dataset (v3.0.0), case s0398: axial slices of a right thigh. Zenodo. Reoriented, windowed, cropped, enlarged, outlined and tinted by eye.", "https://doi.org/10.5281/zenodo.22688334", "doi:10.5281/zenodo.22688334", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  // Muscle Mayhem 2-5
+  // Muscle Mayhem 2-6
+  ["CT: shoulder, arm, abdominal, thigh and calf muscles (2-6)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), cases s0361, s0774, s1045 and s1249: single axial slices. Zenodo. Windowed, cropped, enlarged, outlined by eye; one picture has letters added.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["MRI: the lettered pictures (2-6)", "Adapted from: Wasserthal J, Akinci D’Antonoli T (2026). TotalSegmentator MRI dataset (v3.0.0): the shoulder, elbow, forearm, abdomen, thigh, calf and ankle slices already used in 2-1 to 2-5 and credited there, with letters added. Zenodo.", "https://doi.org/10.5281/zenodo.22688334", "doi:10.5281/zenodo.22688334", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["MRI: calf, shin and ankle muscles, and the scrolling lower leg slices (2-5)", "Adapted from: Wasserthal J, Akinci D’Antonoli T (2026). TotalSegmentator MRI dataset (v3.0.0), cases s0057, s0136, s0392 and s0873: single axial and sagittal slices, and 24 axial slices of s0057. Zenodo. Reoriented, windowed, cropped, enlarged, outlined and tinted by eye.", "https://doi.org/10.5281/zenodo.22688334", "doi:10.5281/zenodo.22688334", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  // Muscle Mayhem 2-3
+  ["CT: abdominal wall muscles and linea alba (2-3)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), cases s0204 and s0275, one axial slice each. Zenodo. Windowed, cropped, enlarged, outlined by eye.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["MRI: abdominal wall muscles (2-3)", "Adapted from: Wasserthal J, Akinci D’Antonoli T (2026). TotalSegmentator MRI dataset (v3.0.0), case s0256: two axial slices. Zenodo. Reoriented, windowed, cropped, enlarged, outlined by eye.", "https://doi.org/10.5281/zenodo.22688334", "doi:10.5281/zenodo.22688334", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   // Muscle Mayhem 2-1
   ["MRI: rotator cuff, teres major and shoulder girdle muscles (2-1)", "Adapted from: Wasserthal J, Akinci D’Antonoli T (2026). TotalSegmentator MRI dataset (v3.0.0), cases s0119, s0205, s0274, s0443 and s0952: single coronal, axial and sagittal slices. Zenodo. Reoriented, windowed, cropped, enlarged, outlined by eye.", "https://doi.org/10.5281/zenodo.22688334", "doi:10.5281/zenodo.22688334", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   // World 2 tutorial
@@ -5173,7 +5294,7 @@ function footer(){
     "<li><b>Font:</b> <a href=\"https://github.com/eifetx/Pixelify-Sans\" target=\"_blank\" rel=\"noopener\">Pixelify Sans</a>, copyright 2021 The Pixelify Sans Project Authors. Licence: <a href=\"https://openfontlicense.org\" target=\"_blank\" rel=\"noopener\">SIL Open Font License 1.1</a>.</li></ul><p>" +
     "</p><p><b>Medical images</b> (each one resized or cropped, with the outlines, labels and markers added by Rad-Lad)</p><ul>" +
     IMAGE_CREDITS.map(function(c){ return "<li><b>" + c[0] + ":</b> " + c[1] + " <a href=\"" + c[2] + "\" target=\"_blank\" rel=\"noopener\">" + c[3] + "</a>. Licence: <a href=\"" + c[5] + "\" target=\"_blank\" rel=\"noopener\">" + c[4] + "</a>.</li>"; }).join("") + "</ul>" +
-    "<p><b>3D muscle models (World 2: tutorial, 2-1 with its attachment questions, and 2-2)</b>: rendered by Rad-Lad, with colours and labels added and some parts hidden or moved apart, from <a href=\"https://github.com/Z-Anatomy/Models-of-human-anatomy\" target=\"_blank\" rel=\"noopener\">Z-Anatomy, the libre 3D atlas of anatomy</a> (CC BY-SA 4.0), which is based on <a href=\"https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html\" target=\"_blank\" rel=\"noopener\">BodyParts3D, The Database Center for Life Science</a> (CC BY-SA 2.1 Japan). These model pictures (assets/muscles/turn_*.webp, cuff_*.webp and ab_hl.webp, and assets/xray/ff_at_*.jpg) are shared under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</p>" +
+    "<p><b>3D muscle models (World 2: tutorial, 2-1 with its attachment questions, 2-2 with its giant arm bones, 2-3, 2-4 with its giant leg bones, 2-5, and the giant arms and legs of 2-6)</b>: rendered by Rad-Lad, with colours and labels added and some parts hidden, moved apart or turned, from <a href=\"https://github.com/Z-Anatomy/Models-of-human-anatomy\" target=\"_blank\" rel=\"noopener\">Z-Anatomy, the libre 3D atlas of anatomy</a> (CC BY-SA 4.0), which is based on <a href=\"https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html\" target=\"_blank\" rel=\"noopener\">BodyParts3D, The Database Center for Life Science</a> (CC BY-SA 2.1 Japan). These model pictures (assets/muscles/turn_*.webp, cuff_*.webp, ab_hl.webp and arm_*.webp except arm_mri.webp, th_*.webp except th_ax.webp and th_mri.webp, ca_*.webp except ca_ax.webp and ca_mri.webp, and assets/xray/ff_at_*.jpg and ff_am_*.jpg) are shared under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</p>" +
     "<p><b>3D skull, vertebra and nerve models (1-10 and the Wild Warden)</b>: adapted from the same Z-Anatomy and BodyParts3D models. Rendered by Rad-Lad, with colours and rings added, some parts hidden, cut away or made see-through, and some nerves and arteries cut short; the skull views were also recoloured as the walls of the level, and the skull is built into the Warden's burrow. These pictures (assets/foramen/*.webp, assets/sprites/fow_*.png, assets/boss/arena3.jpg and the model stills in assets/xray) are shared under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</p></details>";
 }
 (async function boot(){

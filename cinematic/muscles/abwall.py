@@ -1,4 +1,4 @@
-"""The abdominal wall for 2-2, layer by layer (Z-Anatomy / BodyParts3D, CC BY-SA 4.0), from the Rad-Lad Anatomy Viewer's abdomen.
+"""The abdominal wall for 2-3, layer by layer (Z-Anatomy / BodyParts3D, CC BY-SA 4.0), from the Rad-Lad Anatomy Viewer's abdomen.
   blender -b --python abwall.py        writes turn/abwall/*.png; then abwall_pack.py -> assets/muscles/ab_hl.webp"""
 import math, os, re
 import bpy

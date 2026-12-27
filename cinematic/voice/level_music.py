@@ -93,6 +93,17 @@ BRIEF = {
               'bass clarinet and plucked double bass groove, muted vibraphone, layered interlocking marimba patterns that weave across each other, soft '
               'finger clicks, brushed drums, warm analogue synth pads and small bright 16-bit synth surprises, as if discovering a hidden door. Mysterious '
               'but warm, playful and moving. Minor key with a jazzy feel, about 108 BPM. No heartbeat sound. ' + COMMON,
+    'thigh': 'Stomping, rootsy, good-humoured work-song groove for a platform level in a gigantic stone quarry. Heavy four-on-the-floor stomps and claps, pickaxe and anvil hits on the beat, resonator slide guitar riff, '
+             'upright bass, tuba, handclaps and a cheeky clarinet melody. Major key, about 116 BPM. Confident, playful, driving, warm. No heartbeat sound. ' + COMMON,
+    'calf': 'Exhilarating, soaring, springy adventure music for a platform level where the hero is catapulted across a vast misty canyon between two gigantic towers. Bouncing pizzicato strings and plucked elastic bass '
+            'that wind up like a stretched spring and then release into a wide, joyful flying melody for French horns, flute and violins, galloping hand drums, timpani swells, bright glockenspiel, twanging jaw harp, light 16-bit synth arpeggios. '
+            'Playful, breezy, thrilling, full of air. Major key, about 126 BPM. No heartbeat sound. ' + COMMON,
+    'citadel': 'Grand, clever, menacing but playful march for the last level of a world, set inside a proud military surgeon’s enormous fortress full of gigantic living machinery. Crisp snare drum march, pistons, ratchets and clockwork '
+               'percussion, low brass and bassoon stepping theme with a smug swagger, tense staccato strings, church-like organ pads, metallic marimba, a heroic counter-melody for clarinet and trumpet that keeps breaking through, gritty 16-bit synth bass. '
+               'Commanding, driving, witty, never horror. Minor key, about 120 BPM. No heartbeat sound. ' + COMMON,
+    'arm': 'Strutting, funky, good-humoured workout music for a platform level on a boulevard of gigantic flexing arms. Fat slap bass and baritone sax riff, '
+           'punchy horn stabs, handclaps, tight funk drums, wah guitar, marimba runs and small bright 16-bit synth licks, with a cheerful hook that rises '
+           'like an arm curling a weight. Confident, bouncy, never aggressive. Major key, about 112 BPM. No heartbeat sound. ' + COMMON,
     # the Wild Warden, the secret boss after 1-10, and his Twelve Pathways
     'warden': 'Mischievous, lightning-quick boss battle music for a duel with a cocky little squirrel guardian in a burrow full of roots and '
               'acorns. Scampering pizzicato strings and mandolin, a cheeky tin whistle and clarinet melody, hand drums, bodhran and wooden '

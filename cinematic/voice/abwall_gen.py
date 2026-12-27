@@ -1,4 +1,4 @@
-"""Voices Muscle Mayhem 2-2 "Six-Pack Attack" (played live in the level) and packs the lines for it.
+"""Voices Muscle Mayhem 2-3 "Six-Pack Attack" (played live in the level) and packs the lines for it.
 
   python abwall_gen.py [--redo] [--only aa_]    makes missing takes (abwall_out/), then the pack
 

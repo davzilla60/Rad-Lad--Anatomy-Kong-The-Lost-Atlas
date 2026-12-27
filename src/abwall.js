@@ -1,5 +1,5 @@
 /* ======================================================================
-   MUSCLE MAYHEM 2-2: SIX-PACK ATTACK
+   MUSCLE MAYHEM 2-3: SIX-PACK ATTACK
    The abdominal wall as a maze of three layers. Down slips a layer deeper, up comes back out. Each layer's paths follow its own fibres,
    seen from the front, starting on the patient's right (screen left) and heading for the middle:
      0 external oblique      down and in: ramps lead down
@@ -34,7 +34,7 @@ function abKit(k, N){
   k.put = function(kind, x, r, o){ return lvEnt(kind, x, r - 1, o); };
   k.sign = function(x, t, s, r){ LV.signs.push({ x:x * T, y:(r === undefined ? N - k.h : r) * T, t:t, s:s }); };
 }
-BUILD["2-2"] = function(k){
+BUILD["2-3"] = function(k){
   var N = LV.rows, x, i; LV.signs = []; LV.fibs = []; LV.lay = LV.old = 0; abKit(k, N);
   // the way in: the lesson, then the fibres cross over a cliff
   x = k.run(27, 3); k.tok(12, 15, N - 6); k.sign(20, "THREE LAYERS THICK", "Down: go deeper.  Up: come back out"); LV.zones.push({ x:23, t:"UP AND IN", s:"Internal oblique’s fibres climb towards the middle" });
