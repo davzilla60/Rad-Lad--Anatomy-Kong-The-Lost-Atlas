@@ -100,6 +100,13 @@ def main():
     if ng.exists() and (CINE / "timing_ng.json").exists():
         assets["ng_video"] = link(ng)
         ng_timing = json.dumps(json.loads((CINE / "timing_ng.json").read_text(encoding="utf-8")))
+    # "The Plexus Gate" (end of 2-5): the same arrangement
+    pg, pg_timing = CINE / "plexusgate.mp4", "null"
+    if not pg.exists() and preview:
+        pg = CINE / "plexus_gate_draft.mp4"
+    if pg.exists() and (CINE / "timing_pg.json").exists():
+        assets["pg_video"] = link(pg)
+        pg_timing = json.dumps(json.loads((CINE / "timing_pg.json").read_text(encoding="utf-8")))
     # the lieutenants' secret scene, after the Wild Warden: the same arrangement
     lt, lt_timing = CINE / "lieutenants.mp4", "null"
     if not lt.exists() and preview:
@@ -176,6 +183,11 @@ def main():
     if (au / "warden_voice.json").exists() and (au / "warden_voice.mp3").exists():
         assets["warden_voice"] = "assets/audio/warden_voice.mp3" if preview else AUDIO_URL.format("warden_voice.mp3")
         warden_voice = (au / "warden_voice.json").read_text(encoding="utf-8")
+    # the Plexus Keeper (cinematic/voice/plexus_boss_gen.py)
+    plexus_voice = "null"
+    if (au / "plexus_voice.json").exists() and (au / "plexus_voice.mp3").exists():
+        assets["plexus_voice"] = "assets/audio/plexus_voice.mp3" if preview else AUDIO_URL.format("plexus_voice.mp3")
+        plexus_voice = (au / "plexus_voice.json").read_text(encoding="utf-8")
     # the tutorial level's music loop (cinematic/voice/music_pack.py)
     if (au / "tut_music.mp3").exists():
         f = au / "tut_music.mp3"
@@ -183,10 +195,10 @@ def main():
     # a loop for each Fossil Falls setting (cinematic/voice/level_music.py)
     for f in sorted(au.glob("music_*.mp3")):
         assets[f.stem] = f.relative_to(ROOT).as_posix() if preview else AUDIO_URL.format(f.name)
-    src = (ROOT / "game.html").read_text(encoding="utf-8").replace("/*__MUSCLE_JS__*/", (ROOT / "src" / "muscle.js").read_text(encoding="utf-8")).replace("/*__GATE_JS__*/", (ROOT / "src" / "gate.js").read_text(encoding="utf-8")).replace("/*__ABWALL_JS__*/", (ROOT / "src" / "abwall.js").read_text(encoding="utf-8")).replace("/*__ARM_JS__*/", (ROOT / "src" / "arm.js").read_text(encoding="utf-8")).replace("/*__QUARRY_JS__*/", (ROOT / "src" / "quarry.js").read_text(encoding="utf-8")).replace("/*__CALF_JS__*/", (ROOT / "src" / "calf.js").read_text(encoding="utf-8")).replace("/*__CITADEL_JS__*/", (ROOT / "src" / "citadel.js").read_text(encoding="utf-8")).replace("/*__WARDEN_JS__*/", (ROOT / "src" / "warden.js").read_text(encoding="utf-8")).replace("/*__ACORN_JS__*/", (ROOT / "src" / "acorn.js").read_text(encoding="utf-8")).replace("/*__FORAMEN_JS__*/", (ROOT / "src" / "foramen.js").read_text(encoding="utf-8").replace("/*__FORAMEN__*/null", for_data)).replace("/*__FEMUR_JS__*/", (ROOT / "src" / "femur.js").read_text(encoding="utf-8")).replace("/*__PELVIS_JS__*/", (ROOT / "src" / "pelvis.js").read_text(encoding="utf-8")).replace("/*__DENTAL_JS__*/", (ROOT / "src" / "dental.js").read_text(encoding="utf-8") + (ROOT / "src" / "dental_foes.js").read_text(encoding="utf-8")).replace("/*__CUFF_JS__*/", (ROOT / "src" / "cuff.js").read_text(encoding="utf-8")).replace("/*__CUFF_VOICE__*/null", cuff_voice).replace("/*__DENT_VOICE__*/null", dent_voice).replace("/*__MUSCLES__*/null", mus_data).replace("/*__MUSCLE_VOICE__*/null", mus_voice)
+    src = (ROOT / "game.html").read_text(encoding="utf-8").replace("/*__MUSCLE_JS__*/", (ROOT / "src" / "muscle.js").read_text(encoding="utf-8")).replace("/*__GATE_JS__*/", (ROOT / "src" / "gate.js").read_text(encoding="utf-8")).replace("/*__ABWALL_JS__*/", (ROOT / "src" / "abwall.js").read_text(encoding="utf-8")).replace("/*__ARM_JS__*/", (ROOT / "src" / "arm.js").read_text(encoding="utf-8")).replace("/*__QUARRY_JS__*/", (ROOT / "src" / "quarry.js").read_text(encoding="utf-8")).replace("/*__CALF_JS__*/", (ROOT / "src" / "calf.js").read_text(encoding="utf-8")).replace("/*__CITADEL_JS__*/", (ROOT / "src" / "citadel.js").read_text(encoding="utf-8")).replace("/*__WARDEN_JS__*/", (ROOT / "src" / "warden.js").read_text(encoding="utf-8")).replace("/*__PLEXUS_JS__*/", (ROOT / "src" / "plexus.js").read_text(encoding="utf-8")).replace("/*__ACORN_JS__*/", (ROOT / "src" / "acorn.js").read_text(encoding="utf-8")).replace("/*__FORAMEN_JS__*/", (ROOT / "src" / "foramen.js").read_text(encoding="utf-8").replace("/*__FORAMEN__*/null", for_data)).replace("/*__FEMUR_JS__*/", (ROOT / "src" / "femur.js").read_text(encoding="utf-8")).replace("/*__PELVIS_JS__*/", (ROOT / "src" / "pelvis.js").read_text(encoding="utf-8")).replace("/*__DENTAL_JS__*/", (ROOT / "src" / "dental.js").read_text(encoding="utf-8") + (ROOT / "src" / "dental_foes.js").read_text(encoding="utf-8")).replace("/*__CUFF_JS__*/", (ROOT / "src" / "cuff.js").read_text(encoding="utf-8")).replace("/*__CUFF_VOICE__*/null", cuff_voice).replace("/*__DENT_VOICE__*/null", dent_voice).replace("/*__MUSCLES__*/null", mus_data).replace("/*__MUSCLE_VOICE__*/null", mus_voice)
     out = (src.replace("/*__ASSETS__*/{}", json.dumps(assets)).replace("/*__MUSIC_LEN__*/{}", (au / "music.json").read_text()).replace("/*__CINE_TIMING__*/null", timing)
-           .replace("/*__TUT1_TIMING__*/null", tut_timing).replace("/*__TUT_VOICE__*/null", tut_voice).replace("/*__FIGHT_VOICE__*/null", fight_voice).replace("/*__WARDEN_VOICE__*/null", warden_voice).replace("/*__ABWALL_VOICE__*/null", abwall_voice).replace("/*__ARM_VOICE__*/null", arm_voice).replace("/*__QUAD_VOICE__*/null", quad_voice).replace("/*__CALF_VOICE__*/null", calf_voice).replace("/*__CITADEL_VOICE__*/null", citadel_voice)
-           .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing).replace("/*__LT_TIMING__*/null", lt_timing).replace("/*__B1_TIMING__*/null", b1_timing).replace("/*__B2_TIMING__*/null", b2_timing).replace("/*__M1_TIMING__*/null", m1_timing).replace("/*__FP_TIMING__*/null", fp_timing).replace("/*__NG_TIMING__*/null", ng_timing)
+           .replace("/*__TUT1_TIMING__*/null", tut_timing).replace("/*__TUT_VOICE__*/null", tut_voice).replace("/*__FIGHT_VOICE__*/null", fight_voice).replace("/*__WARDEN_VOICE__*/null", warden_voice).replace("/*__PLEXUS_VOICE__*/null", plexus_voice).replace("/*__ABWALL_VOICE__*/null", abwall_voice).replace("/*__ARM_VOICE__*/null", arm_voice).replace("/*__QUAD_VOICE__*/null", quad_voice).replace("/*__CALF_VOICE__*/null", calf_voice).replace("/*__CITADEL_VOICE__*/null", citadel_voice)
+           .replace("/*__TUT78_TIMING__*/null", t78_timing).replace("/*__UV_TIMING__*/null", uv_timing).replace("/*__LT_TIMING__*/null", lt_timing).replace("/*__B1_TIMING__*/null", b1_timing).replace("/*__B2_TIMING__*/null", b2_timing).replace("/*__M1_TIMING__*/null", m1_timing).replace("/*__FP_TIMING__*/null", fp_timing).replace("/*__NG_TIMING__*/null", ng_timing).replace("/*__PG_TIMING__*/null", pg_timing)
            .replace("/*__FILMS__*/{}", (A / "xray" / "films.json").read_text(encoding="utf-8")))
     names = ["_preview.html"] if preview else ["index.html", "anatomy-kong.embed.html"]
     for n in names:

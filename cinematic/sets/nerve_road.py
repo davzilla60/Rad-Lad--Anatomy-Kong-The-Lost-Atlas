@@ -27,6 +27,7 @@ Y0, Y1 = -19.0, 25.0
 SUN_TO = V(-.42, .50, .92).normalized()
 CRACKS = [(V(-1.2, 5.5, 0), 2.6, .8, .3), (V(-1.6, -5.5, 0), 2.4, .7, 1.2), (V(.9, 12.5, 0), 2.4, .9, 2.2), (V(-.4, -12.5, 0), 2.0, .6, .5), (V(-2.4, 0.2, 0), 1.5, .45, 1.9)]
 _sm = CR._sm
+PAIR = None                              # two colour ramps instead of one: (first, second, where the second starts), for plexus_gate.py
 
 
 def on_rim(s, a, d):
@@ -122,8 +123,11 @@ def strand_mat():
     tip = b.math('MULTIPLY', b.math('EXPONENT', b.math('MULTIPLY', b.math('MAXIMUM', gone, 0.0), -38.0)), b.math('LESS_THAN', vals['G'], .999))
     hot = b.math('ADD', b.math('ADD', b.math('MULTIPLY', pulse, vals['P']), surge), b.math('MULTIPLY', tip, 2.0))
     base = b.ramp(ph, [(0.0, '#e8a000'), (.35, '#ffc400'), (.65, '#f2b000'), (1.0, '#ffd23c')])
-    col = b.mixrgb('MIX', base, '#fff3cf', b.math('MINIMUM', hot, 1.0))
-    st = b.math('ADD', b.math('ADD', .45, b.math('MULTIPLY', vals['P'], .45)), b.math('MULTIPLY', hot, 3.2))
+    if PAIR:
+        base = b.mixrgb('MIX', b.ramp(ph, PAIR[0]), b.ramp(ph, PAIR[1]), b.math('GREATER_THAN', w, PAIR[2]))
+    white = b.mixrgb('MIX', '#ffd870', '#a4dcff', b.math('GREATER_THAN', w, PAIR[2])) if PAIR else '#fff3cf'
+    col = b.mixrgb('MIX', base, white, b.math('MINIMUM', hot, 1.0))
+    st = b.math('ADD', b.math('ADD', .45, b.math('MULTIPLY', vals['P'], .45 if not PAIR else .2)), b.math('MULTIPLY', hot, 3.2 if not PAIR else 1.5))
     lw = b.N.new('ShaderNodeLayerWeight')
     lw.inputs['Blend'].default_value = .5
     core = b.math('SUBTRACT', 1.0, b.math('MULTIPLY', lw.outputs['Facing'], .75))
@@ -194,7 +198,10 @@ def skin_mat():
     a = b.math('ADD', b.math('ADD', b.math('MULTIPLY', rip, .10), b.math('MULTIPLY', caus, .07)), b.math('MULTIPLY', lip, .55))
     # opening: the light tears back from the middle, with a bright edge
     e = b.math('SUBTRACT', b.math('ADD', r, b.math('MULTIPLY', b.math('SUBTRACT', n, .5), .55)), b.math('SUBTRACT', b.math('MULTIPLY', K, 1.9), .42))
-    shut = b.math('MULTIPLY', b.math('GREATER_THAN', e, 0.0), b.math('LESS_THAN', K, .995))
+    wn = b.N.new('ShaderNodeValue')                                              # how solid the shut film is (a gate that stands in the open is clear before it wakes)
+    wn.name = 'W'
+    wn.outputs[0].default_value = 1.0
+    shut = b.math('MULTIPLY', b.math('MULTIPLY', b.math('GREATER_THAN', e, 0.0), b.math('LESS_THAN', K, .995)), wn.outputs[0])
     edge = b.math('MULTIPLY', b.math('MULTIPLY', b.math('EXPONENT', b.math('MULTIPLY', b.math('ABSOLUTE', e), -16.0)), b.math('LESS_THAN', K, .97)), b.math('GREATER_THAN', K, .003))
     al = b.math('MAXIMUM', b.math('MINIMUM', b.math('ADD', a, b.math('MULTIPLY', edge, .95)), 1.0), shut)
     lit = b.mixrgb('MIX', '#38dcea', '#ffe6a8', b.math('MINIMUM', b.math('ADD', edge, b.math('MULTIPLY', rip, .5)), 1.0))
@@ -360,16 +367,19 @@ def nerve_cell(rnd, size):
 
 
 class Gate:
-    def __init__(self, coll, O, M):
+    def __init__(self, coll, O, M, holes=None):
+        """holes: a free-standing gate brings its own openings [(angle, how far out)], and has no bone to cut them in."""
         self.O = O
         rnd = random.Random(8)
         r = np.random.default_rng(3)
         # twelve openings in the bone, at uneven places round it
         self.holes = [(i / 12 * 6.283 + r.uniform(-.13, .13) + .2, r.uniform(1.42, 1.72)) for i in range(12)]
         self.holes = [(a, s if math.sin(a) > -.55 else min(s, 1.48)) for a, s in self.holes]
+        if holes:
+            self.holes = holes
         dark = CR.mat_bone('HoleDark', '#0a0604', '#140c07')
         rims = []
-        for i, (a, s) in enumerate(self.holes):
+        for i, (a, s) in enumerate([] if holes else self.holes):
             c = on_rim(s, a, 0)
             x = self._collar_x(s, a)
             rr = r.uniform(.085, .13)
@@ -377,7 +387,8 @@ class Gate:
             ring = [V(x - .015, c.y + rr * w[k] * math.cos(q), c.z + rr * 1.15 * w[k] * math.sin(q)) for k, q in enumerate(np.linspace(0, 6.283, 24, endpoint=False))]
             rims.append(ak.loop_tube(ring, .048, ring=10))
             OV.part_obj(f'Hole{i}', coll, dict(verts=[V(x - .022, c.y, c.z)] + [V(x - .022, p.y, p.z) for p in ring], faces=[(0, 1 + (k + 1) % 24, 1 + k) for k in range(24)]), dark).location = O
-        OV.part_obj('HoleRims', coll, ak.merge_parts(*rims), CR.mat_bone('HoleRim', '#7d6440', '#b2945f', 6, .5)).location = O
+        if rims:
+            OV.part_obj('HoleRims', coll, ak.merge_parts(*rims), CR.mat_bone('HoleRim', '#7d6440', '#b2945f', 6, .5)).location = O
         self.strand, self.sv = strands(coll, O, self.holes)
         self.branch, self.bv = branches(coll, O, self.holes)
         # the place beyond

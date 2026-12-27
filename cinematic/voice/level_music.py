@@ -113,6 +113,14 @@ BRIEF = {
                 'Driving frame drums and taiko, shimmering hammered dulcimer and glass arpeggios like sparks along nerves, a bold tin whistle and '
                 'string melody, a wordless choir swelling underneath, deep synth bass and bright 16-bit leads. Magical, urgent and grand, never '
                 'horror. Minor key, about 152 BPM. No heartbeat sound. ' + COMMON,
+    'plexus': 'Solemn, hypnotic boss battle music for a duel with an ancient weaver made of nerve threads, in a great hall that is a loom. '
+              'Interlocking hammered dulcimer, marimba and harp patterns that weave over and under each other like threads, deep frame drums and '
+              'wooden loom clacks keeping strict time, low strings, a noble cello and duduk melody, punchy 16-bit synth bass and arpeggios. '
+              'Graceful, patient, relentless and proud, never cruel. Minor key, about 132 BPM. No heartbeat sound. ' + COMMON,
+    'weave': 'Majestic final phase boss music: a giant loom of light lowers four glowing nerve cords, gold and silver blue. The interlocking dulcimer '
+             'and harp pattern doubles in density over taiko, soaring strings, wordless choir and a bold cello melody, with bright 16-bit leads and '
+             'sparkling glass runs racing up like impulses along a nerve. Tense, beautiful and grand, never horror. Minor key, about 144 BPM. '
+             'No heartbeat sound. ' + COMMON,
 }
 
 

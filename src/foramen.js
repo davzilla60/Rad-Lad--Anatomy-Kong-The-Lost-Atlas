@@ -111,7 +111,7 @@ function foraStep(){
 /* --- the turning models in the questions --- */
 function loadForam(){
   if (FIMGO || !FORD) return; FIMGO = true;
-  Object.keys(FORD).forEach(function(k){ if (/^am_/.test(k)) return; FIM[k] = {}; ["b", "r", "n"].forEach(function(p){ var u = ASSETS["for_" + k + "_" + p]; if (!u) return;
+  Object.keys(FORD).forEach(function(k){ if (/^(am|pn)_/.test(k)) return; FIM[k] = {}; ["b", "r", "n"].forEach(function(p){ var u = ASSETS["for_" + k + "_" + p]; if (!u) return;
     fetchMedia(u).then(function(b){ return loadImg(URL.createObjectURL(new Blob([b], { type:"image/webp" }))); }).catch(function(){ return loadImg(u); }).then(function(i){ FIM[k][p] = i; }, function(){}); }); });
 }
 if (FORD) Object.keys(FORD).forEach(function(k){ if (PUZZLES["ff_fo_" + k]) PUZZLES["ff_fo_" + k].model = k; });          // the cn_ ones belong to the Wild Warden

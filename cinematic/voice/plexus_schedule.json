@@ -1,0 +1,170 @@
+{
+ "length": 121.5833,
+ "beats": {
+  "wake": 3.0,
+  "notice": 5.4,
+  "stop": 7.4,
+  "weave": 6.4,
+  "woven": 9.6,
+  "open": 9.85,
+  "opened": 11.3,
+  "near": 15.61,
+  "near_end": 16.96,
+  "look": 16.96,
+  "dust": 19.54,
+  "form": 20.29,
+  "formed": 21.49,
+  "step": 22.04,
+  "tap3": 21.49,
+  "octopus": 27.64,
+  "feel": 28.63,
+  "turn": 29.13,
+  "club": 31.529,
+  "boss": 37.75,
+  "guard": 40.906,
+  "figure": 50.82,
+  "cord": 53.281,
+  "out": 55.133,
+  "neck": 59.85,
+  "c5": 61.318,
+  "plexus": 68.438,
+  "arm": 72.194,
+  "lumbar": 76.79,
+  "legs": 82.06,
+  "figure_end": 85.42,
+  "weak": 88.63,
+  "clever": 89.4,
+  "choice": 99.367,
+  "reward": 104.11,
+  "ask": 110.13,
+  "loop": 117.583
+ },
+ "lines": [
+  {
+   "n": 0,
+   "who": "hero",
+   "mood": "awe",
+   "id": "pg_00",
+   "start": 12.2,
+   "end": 15.56,
+   "text": "Oh, wow. It's another one."
+  },
+  {
+   "n": 1,
+   "who": "hero",
+   "mood": "neutral",
+   "id": "pg_01",
+   "start": 17.06,
+   "end": 19.24,
+   "text": "Jasper? There's a portal here!"
+  },
+  {
+   "n": 2,
+   "who": "jasper",
+   "mood": "delight",
+   "id": "pg_02",
+   "start": 22.44,
+   "end": 28.48,
+   "text": "And that, my friends, is why you never arm-wrestle an octopus!"
+  },
+  {
+   "n": 3,
+   "who": "jasper",
+   "mood": "wry",
+   "id": "pg_03",
+   "start": 29.48,
+   "end": 32.28,
+   "text": "Oh. You ain't my book club."
+  },
+  {
+   "n": 4,
+   "who": "hero",
+   "mood": "amused",
+   "id": "pg_04",
+   "start": 32.68,
+   "end": 35.45,
+   "text": "Jasper, look. Is it another optional boss?"
+  },
+  {
+   "n": 5,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "pg_05",
+   "start": 35.95,
+   "end": 44.39,
+   "text": "It surely is. The Plexus Keeper. Guardian of the nerves that make your muscles move."
+  },
+  {
+   "n": 6,
+   "who": "hero",
+   "mood": "shocked",
+   "id": "pg_06",
+   "start": 44.69,
+   "end": 47.81,
+   "text": "I thought muscles just... moved."
+  },
+  {
+   "n": 7,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "pg_07",
+   "start": 48.31,
+   "end": 58.63,
+   "text": "Not without an order! The message runs down your spinal cord, and nerves carry it out between the bones of your back."
+  },
+  {
+   "n": 8,
+   "who": "jasper",
+   "mood": "delight",
+   "id": "pg_08",
+   "start": 59.53,
+   "end": 74.63,
+   "text": "Low in the neck, five nerve roots weave together: C five to T one. That's the brachial plexus. It runs the whole arm!"
+  },
+  {
+   "n": 9,
+   "who": "jasper",
+   "mood": "delight",
+   "id": "pg_09",
+   "start": 75.43,
+   "end": 85.07,
+   "text": "Further down, the lumbar and sacral nerves weave a plexus of their own. And those ones run the legs."
+  },
+  {
+   "n": 10,
+   "who": "hero",
+   "mood": "awe",
+   "id": "pg_10",
+   "start": 85.77,
+   "end": 89.0,
+   "text": "So if a nerve gets hurt, I can tell which muscles will go weak?"
+  },
+  {
+   "n": 11,
+   "who": "jasper",
+   "mood": "delight",
+   "id": "pg_11",
+   "start": 89.4,
+   "end": 94.52,
+   "text": "Now that is the cleverest thing I've heard all day!"
+  },
+  {
+   "n": 12,
+   "who": "jasper",
+   "mood": "amused",
+   "id": "pg_12",
+   "start": 95.12,
+   "end": 109.58,
+   "text": "The Keeper is tougher than anything out here, so it's entirely up to you. But a good student never leaves with empty pockets."
+  },
+  {
+   "n": 13,
+   "who": "jasper",
+   "mood": "delight",
+   "id": "pg_13",
+   "start": 110.13,
+   "end": 115.39,
+   "text": "So, whaddya say? Do you want to challenge the Plexus Keeper?"
+  }
+ ]
+}

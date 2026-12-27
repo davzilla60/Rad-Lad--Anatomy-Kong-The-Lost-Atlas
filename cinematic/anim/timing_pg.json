@@ -1,0 +1,93 @@
+{
+ "fps": 24,
+ "length": 121.5833,
+ "loop": 117.583,
+ "captions": [],
+ "cues": [],
+ "lines": [
+  {
+   "t0": 12.2,
+   "t1": 15.56,
+   "who": "hero",
+   "text": "Oh, wow. It's another one."
+  },
+  {
+   "t0": 17.06,
+   "t1": 19.24,
+   "who": "hero",
+   "text": "Jasper? There's a portal here!"
+  },
+  {
+   "t0": 22.44,
+   "t1": 28.48,
+   "who": "jasper",
+   "text": "And that, my friends, is why you never arm-wrestle an octopus!"
+  },
+  {
+   "t0": 29.48,
+   "t1": 32.28,
+   "who": "jasper",
+   "text": "Oh. You ain't my book club."
+  },
+  {
+   "t0": 32.68,
+   "t1": 35.45,
+   "who": "hero",
+   "text": "Jasper, look. Is it another optional boss?"
+  },
+  {
+   "t0": 35.95,
+   "t1": 44.39,
+   "who": "jasper",
+   "text": "It surely is. The Plexus Keeper. Guardian of the nerves that make your muscles move."
+  },
+  {
+   "t0": 44.69,
+   "t1": 47.81,
+   "who": "hero",
+   "text": "I thought muscles just... moved."
+  },
+  {
+   "t0": 48.31,
+   "t1": 58.63,
+   "who": "jasper",
+   "text": "Not without an order! The message runs down your spinal cord, and nerves carry it out between the bones of your back."
+  },
+  {
+   "t0": 59.53,
+   "t1": 74.63,
+   "who": "jasper",
+   "text": "Low in the neck, five nerve roots weave together: C five to T one. That's the brachial plexus. It runs the whole arm!"
+  },
+  {
+   "t0": 75.43,
+   "t1": 85.07,
+   "who": "jasper",
+   "text": "Further down, the lumbar and sacral nerves weave a plexus of their own. And those ones run the legs."
+  },
+  {
+   "t0": 85.77,
+   "t1": 89.0,
+   "who": "hero",
+   "text": "So if a nerve gets hurt, I can tell which muscles will go weak?"
+  },
+  {
+   "t0": 89.4,
+   "t1": 94.52,
+   "who": "jasper",
+   "text": "Now that is the cleverest thing I've heard all day!"
+  },
+  {
+   "t0": 95.12,
+   "t1": 109.58,
+   "who": "jasper",
+   "text": "The Keeper is tougher than anything out here, so it's entirely up to you. But a good student never leaves with empty pockets."
+  },
+  {
+   "t0": 110.13,
+   "t1": 115.39,
+   "who": "jasper",
+   "text": "So, whaddya say? Do you want to challenge the Plexus Keeper?"
+  }
+ ]
+}

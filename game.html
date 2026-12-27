@@ -33,13 +33,13 @@ html,body{background:#0d0a14;height:100%}
 #ak .cell{display:flex;flex-direction:column;gap:2px;align-items:flex-start;line-height:1}
 #ak .cell span{font-size:10px;color:#d8b080;letter-spacing:1.5px}
 #ak .cell output{font-size:17px;font-weight:600;display:flex;align-items:center;gap:5px;color:#fff4dc;text-shadow:1px 1px 0 #1a0e06}
-#ak .cell output img{width:22px;height:14px;padding:0;background:none;border-radius:0;image-rendering:pixelated} #ak #hAcornI{width:19px;height:19px;margin:-2px 0 -3px;image-rendering:auto;object-fit:contain}
+#ak #hReflexI{width:19px!important;height:19px!important;margin:-2px 0 -3px} #ak .cell output img{width:22px;height:14px;padding:0;background:none;border-radius:0;image-rendering:pixelated} #ak #hAcornI{width:19px;height:19px;margin:-2px 0 -3px;image-rendering:auto;object-fit:contain}
 #ak .hearts{display:flex;gap:3px;margin-top:2px}
 #ak .hearts i{width:15px;height:13px;background:#ff4a64;filter:drop-shadow(1px 1px 0 #1a0e06);clip-path:polygon(50% 100%,0 40%,0 15%,20% 0,40% 0,50% 15%,60% 0,80% 0,100% 15%,100% 40%)}
 #ak .hearts i.off{background:#3a2414}
 #ak .hearts i.pop{animation:ak-popb .5s ease-out}
 @keyframes ak-popb{0%{transform:scale(1.7)}100%{transform:scale(1)}}
-#ak .marks{display:flex;gap:6px;margin-left:auto}
+#ak .marks{display:flex;gap:6px;margin-left:auto;flex:0 1 auto;min-width:0;flex-wrap:wrap;height:26px;overflow:hidden} #ak .hud .hb,#ak .hud .cell,#ak .hud .brand{flex:none}
 #ak .marks img{width:26px;height:26px;image-rendering:pixelated;opacity:.25;filter:grayscale(1);background:none;padding:0}
 #ak .marks img.on{opacity:1;filter:none}
 #ak .hb{font-family:var(--pix);font-size:13px;font-weight:600;padding:5px 10px;border:2px solid #1a0e06 !important;border-radius:5px;background:#6a4220 !important;color:#f4dcb0 !important;box-shadow:inset 0 1px 0 #8a5a30}
@@ -98,7 +98,7 @@ html,body{background:#0d0a14;height:100%}
 /* the Twelve Pathways: the clue under the fighters' feet, a name over each lane */
 #ak .wpath{position:absolute;inset:0;z-index:21;display:none;pointer-events:none;font-family:var(--pix)} #ak .wpath.on{display:block}
 #ak .wpath .wl span{position:absolute;top:calc(var(--u)*109);transform:translateX(-50%);text-align:center;color:#d6fbff;font-size:max(10px,calc(var(--u)*5.6));line-height:1.1;text-shadow:0 1px 0 #02141c,0 0 6px #02141c,0 0 10px #02141c;white-space:nowrap}
-#ak .wpath .wl b{display:block;color:#7ff0f6;font-size:max(12px,calc(var(--u)*7))} #ak .wpath .wl span.me{color:#fff} #ak .wpath .wl span.me b{color:var(--gold)}
+#ak .wpath.pk .wl span{top:calc(var(--u)*112)} #ak .wpath.pk .wl b{color:#ffd48a} #ak .wpath.pk .wc{border-color:#ffb63c;background:rgba(12,12,30,.94)} #ak .wpath.pk .wc>b{color:#ffcf7a} #ak .wpath.pk .wt i{background:linear-gradient(90deg,#ffb63c,#7cc4ff)} #ak .wpath .wl b{display:block;color:#7ff0f6;font-size:max(12px,calc(var(--u)*7))} #ak .wpath .wl span.me{color:#fff} #ak .wpath .wl span.me b{color:var(--gold)}
 #ak .wpath .wc{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--u)*1.5);width:calc(100% - var(--u)*10);box-sizing:border-box;padding:calc(var(--u)*1.6) calc(var(--u)*5) calc(var(--u)*2.4);background:rgba(4,22,32,.93);border:2px solid #38d6e6;border-radius:calc(var(--u)*2.5);text-align:center;color:#eefcff}
 #ak .wpath .wc>b{color:#7ff0f6;font-size:max(11px,calc(var(--u)*5));letter-spacing:1px} #ak .wpath .wc p{margin:0;font-size:max(13px,calc(var(--u)*6.6));line-height:1.2}
 #ak .wpath .wt{height:max(4px,calc(var(--u)*1.8));margin-top:calc(var(--u)*1.4);background:#0c3440;border-radius:9px;overflow:hidden} #ak .wpath .wt[hidden],#ak .wpath #wpGo[hidden]{display:none} #ak .wpath .wt i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#38d6e6,#c8ffff)}
@@ -369,6 +369,7 @@ html,body{background:#0d0a14;height:100%}
     <div class="cell"><span>PAGES</span><output id="hPage">0/2</output></div>
     <div class="cell"><span>HEARTS</span><div class="hearts" id="hHearts"></div></div>
     <div class="cell" id="hAcorn" hidden title="The Acorn of Revelation: press C to throw it"><span>ACORN</span><output><img id="hAcornI" alt="Acorn of Revelation"></output></div>
+    <div class="cell" id="hReflex" hidden title="The Reflex: catches you once in each level"><span>REFLEX</span><output><img id="hReflexI" alt="The Reflex"></output></div>
     <div class="marks" id="hMarks"></div>
     <button class="hb" id="bGloss" hidden>Name clues</button>
     <button class="hb" id="bMenu" hidden>Menu</button>
@@ -429,7 +430,7 @@ html,body{background:#0d0a14;height:100%}
         <h3>Levels</h3><div class="ed-g" id="edLevels"></div>
         <p>Your saved progress isn't changed in here. Skip or Menu brings you back.</p>
       </div></div>
-      <div class="ed-bar" id="edBar" hidden><button class="hb" id="edGod" aria-pressed="false">No damage: off</button><button class="hb" id="edAcorn" aria-pressed="false">Acorn: off</button><button class="hb" id="edNext">Next image &#9654;</button></div>
+      <div class="ed-bar" id="edBar" hidden><button class="hb" id="edGod" aria-pressed="false">No damage: off</button><button class="hb" id="edAcorn" aria-pressed="false">Acorn: off</button><button class="hb" id="edReflex" aria-pressed="false">Reflex: off</button><button class="hb" id="edNext">Next image &#9654;</button></div>
       <div class="title on" id="title"><div class="t-in">
         <div class="t-kick">RAD-LAD PRESENTS</div>
         <h1>THE LOST<br>ATLAS</h1>
@@ -477,6 +478,7 @@ var B1_TIMING = /*__B1_TIMING__*/null;         // "The End of the Road" (before 
 var B2_TIMING = /*__B2_TIMING__*/null;         // "The Heart of the Island" (after Katrina is first beaten), cinematic/anim/timing_b2.json
 var M1_TIMING = /*__M1_TIMING__*/null;         // "What's in a Name?" (World 2, Muscle Mayhem, opening), cinematic/anim/timing_m1.json
 var FP_TIMING = /*__FP_TIMING__*/null;         // "The Fine Print" (secret, after Katrina's defeat), cinematic/anim/timing_fp.json
+var PG_TIMING = /*__PG_TIMING__*/null;         // "The Plexus Gate" (end of 2-5, ends on a choice), cinematic/anim/timing_pg.json
 var NG_TIMING = /*__NG_TIMING__*/null;         // "The Nerve Gate" (end of 1-10, ends on a choice), cinematic/anim/timing_ng.json
 var LT_TIMING = /*__LT_TIMING__*/null;         // the lieutenants watch: secret, after the Wild Warden is beaten, cinematic/anim/timing_lt.json
 var UV_TIMING = /*__UV_TIMING__*/null;         // "An Unwelcome Visitor" (Fossil Falls, after 1-3), cinematic/anim/timing_uv.json
@@ -1106,8 +1108,8 @@ async function buildSprites(){
   SPR.mMuscle = markMuscle(); SPR.mArm = markArm(); SPR.mQuad = markQuad(); SPR.mCalf = markCalf(); SPR.mCit = markCit(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs(); SPR.mTooth = markTooth(); SPR.mHip = markHip(); SPR.mFem = markFem(); SPR.mFora = markFora(); SPR.mCuff = markCuff(); SPR.mSix = markSix(); SPR.fow = {}; for (var fw of ["fow_out", "fow_in", "fow_orb"]) SPR.fow[fw] = await loadImg(ASSETS[fw]); SPR.fmb = [await loadImg(ASSETS.fmb_femur), await loadImg(ASSETS.fmb_all)]; SPR.pvb = [await loadImg(ASSETS.pvb_in), await loadImg(ASSETS.pvb_out), await loadImg(ASSETS.pvb_sac)];
   SPR.skel = [0, 1, 2, 3].map(function(f){ return skelSpr(f); });
   SPR.skelX = [0, 1, 2, 3].map(function(f){ return skelSpr(f, true); });
-  SPR.mMarrow = markMarrow(); SPR.mNerve = markNerve(); SPR.ww = {}; for (var wn in ASSETS) if (/^ww_(?!port)/.test(wn)) SPR.ww[wn.slice(3)] = await loadImg(ASSETS[wn]); SPR.bk = {}; SPR.bm = {}; for (var bn in ASSETS) if (/^b[km]_(?!port)/.test(bn)) SPR[bn.slice(0, 2)][bn.slice(3)] = await loadImg(ASSETS[bn]);
-  SPR.arena = [await loadImg(ASSETS.arena1), await loadImg(ASSETS.arena2), await loadImg(ASSETS.arena3)];
+  SPR.mMarrow = markMarrow(); SPR.mNerve = markNerve(); SPR.mPlexus = markPlexus(); SPR.pk = {}; for (var pn in ASSETS) if (/^pk_(?!port)/.test(pn)) SPR.pk[pn.slice(3)] = await loadImg(ASSETS[pn]); SPR.ww = {}; for (var wn in ASSETS) if (/^ww_(?!port)/.test(wn)) SPR.ww[wn.slice(3)] = await loadImg(ASSETS[wn]); SPR.bk = {}; SPR.bm = {}; for (var bn in ASSETS) if (/^b[km]_(?!port)/.test(bn)) SPR[bn.slice(0, 2)][bn.slice(3)] = await loadImg(ASSETS[bn]);
+  SPR.arena = [await loadImg(ASSETS.arena1), await loadImg(ASSETS.arena2), await loadImg(ASSETS.arena3), await loadImg(ASSETS.arena4)];
   SPR.xr = {}; for (var xf in FILMS) SPR.xr[xf] = await loadImg(ASSETS["xr_" + xf]);
   SPR.film = {}; for (var xk in SPR.xr) SPR.film[xk] = filmSpr(xk);
   SPR.bits = skelBits();
@@ -1188,7 +1190,8 @@ function kit(rows){
   k.chomp = function(x, ph){ k.on("chomp", x, { x:x * T, t:ph || 0 }); };                                                                        // an upper tooth that bites
   k.sugar = function(x){ k.on("crab", x, { skin:"sugar" }); };
   k.end = function(){
-    k.tile = 1; k.thick = 99; if (LV.theme !== "jungle") k.h = 3; var x = k.run(15), all = LV.g, w = LV.cols; LV.hutX = (x + 5) * T; LV.exitX = LV.hutX + 8; LV.start = { x:3 * T, y:(N - 3) * T }; if (LV.verts.length){ LV.skullX = (x + 2) * T + 4; layVerts(); }
+    k.tile = 1; k.thick = 99; if (LV.theme !== "jungle") k.h = 3; var x = k.run(15), all = LV.g, w = LV.cols; LV.hutX = (x + 5) * T; LV.exitX = LV.hutX + 8; LV.start = { x:3 * T, y:(N - 3) * T }; while (LV.start.y > T && solidAt(3, LV.start.y / T - 1)) LV.start.y -= T;          // on top of the ground, however high it is
+    if (LV.verts.length){ LV.skullX = (x + 2) * T + 4; layVerts(); }
     LV.g = new Uint8Array(k.c * LV.rows); for (var y = 0; y < LV.rows; y++) for (var i = 0; i < k.c; i++) LV.g[y * k.c + i] = all[y * w + i];
     LV.cols = k.c; LV.totalTok = LV.ents.filter(function(e){ return e.kind === "tok"; }).length;
     LV.films = LV.ents.filter(function(e){ return e.kind === "xskel"; }).length;
@@ -2730,7 +2733,7 @@ function afterMove(dt){
   var pl = S.mode === "play" && nearPlinth(), nd = S.mode === "play" && nearDoor();
   hint(pl && S.bridgeN === 0 && S.bridgeT < 0 ? "Press " + actKeys("up") + " to read the plinth" : nd ? "Press " + actKeys("up") + " to read the door" : pelvis() && S.mode === "play" && nearLever() ? "Press " + actKeys("up") + " to turn the joint" : catlv() && S.mode === "play" && catHint() ? catHint() : (cuff() || armlv() || qdlv() || citlv()) && S.mode === "play" && nearLever() ? cuffHint() : fora() && nearOpen() ? "Press " + actKeys("up") + " to go in" : S.boss ? bossHint() : "");
   if (S.promptK && (nd || S.hintT)) $("prompt").classList.remove("on"); else if (S.promptK) $("prompt").classList.add("on");
-  if (P.y > LV.rows * T + 30) pitfall();
+  reflexStep(); if (P.y > LV.rows * T + 30) pitfall();
   if (P.x >= LV.exitX && P.ground && S.mode === "play"){ S.mode = "exit"; S.exitT = 0; P.vx = 0; P.roll = 0; finishLevel(); }
 }
 function kill(e, push){
@@ -2753,12 +2756,13 @@ function koStep(dt){
 }
 function pitfall(){
   if (S.mode !== "play") return;
+  if (reflexCatch()) return;
   if (LV.id === "mm") bark("w_fall", true); else if (!S.god) S.hearts--; hud(true); SFX.play("fall");
   if (S.hearts <= 0) S.kos++;
   S.mode = "ko"; S.koT = 1.6; P.ko = false;
 }
 function respawn(){
-  if (S.boss && S.boss.who === "ww" && S.hearts <= 0){ wwRetry(); return; }
+  if (S.boss && S.hearts <= 0 && (S.boss.who === "ww" || S.boss.who === "pk")){ (S.boss.who === "pk" ? pkRetry : wwRetry)(); return; }
   if (S.hearts <= 0) S.hearts = 3;
   var at = S.cp || LV.start; resetPlayer(at); P.inv = 1.2; S.arrows = []; S.rocks = []; S.rolls = []; S.falls = []; S.rum = 0; S.rumT = 6;
   if (LV.chase.length) chaseReset();
@@ -2929,7 +2933,7 @@ function render(){
   }
   S.parts.forEach(function(p){ g.fillStyle = p.col; g.fillRect(snap(p.x - cam), snap(p.y), p.s, p.s); });
   if (S.rocks.length) drawRocks(cam);
-  drawBossFront();
+  drawBossFront(); drawReflex();
   g.setTransform(RS, 0, 0, RS, 0, 0); quadOver();
   drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (dental()){ drawDentFront(cam); tileBg(BG.dTop, 1.15, 0); } else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle" && !pelvis() && !femur() && !fora() && !cuff() && !abw() && !armlv() && !qdlv() && !catlv()){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
   if (S.chart) (cuff() ? drawCuffChart : abw() ? drawAbChart : armlv() ? drawArmChart : qdlv() ? drawQuadChart : cflv() ? drawCalfChart : citlv() ? drawCitChart : drawDentChart)(); if (cuff()) drawSits(); if (qdlv()) drawRhyme(); if (catlv()) drawPaths(cam); if (cflv()) drawCalfTiles(); if (citlv()) drawCitTop(cam); if (abw()) drawAbHud(cam); if (fora()) drawForaTop(cam);
@@ -3507,8 +3511,8 @@ function drawDoor(cam){
 var VO = { buf:{}, loading:false };
 function loadVO(){
   if (VO.loading || !TUT_VOICE || !SFX.ensure() || !window.fetch) return; VO.loading = true;
-  ["f", "fight", "mus", "dent", "warden", "cuff", "abwall", "arm", "quad", "calf", "citadel"].forEach(function(gk){
-    var u = gk === "fight" ? ASSETS.fight_voice : gk === "mus" ? ASSETS.muscle_voice : gk === "dent" ? ASSETS.dent_voice : gk === "cuff" ? ASSETS.cuff_voice : gk === "abwall" ? ASSETS.abwall_voice : gk === "arm" ? ASSETS.arm_voice : gk === "quad" ? ASSETS.thigh_voice : gk === "calf" ? ASSETS.calf_voice : gk === "citadel" ? ASSETS.citadel_voice : gk === "warden" ? ASSETS.warden_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
+  ["f", "fight", "mus", "dent", "warden", "plexus", "cuff", "abwall", "arm", "quad", "calf", "citadel"].forEach(function(gk){
+    var u = gk === "fight" ? ASSETS.fight_voice : gk === "mus" ? ASSETS.muscle_voice : gk === "dent" ? ASSETS.dent_voice : gk === "cuff" ? ASSETS.cuff_voice : gk === "abwall" ? ASSETS.abwall_voice : gk === "arm" ? ASSETS.arm_voice : gk === "quad" ? ASSETS.thigh_voice : gk === "calf" ? ASSETS.calf_voice : gk === "citadel" ? ASSETS.citadel_voice : gk === "warden" ? ASSETS.warden_voice : gk === "plexus" ? ASSETS.plexus_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
     fetchMedia(u)
       .then(function(b){ return new Promise(function(ok, no){ SFX.ctx.decodeAudioData(b, ok, no); }); })
       .then(function(buf){ VO.buf[gk] = buf; }).catch(function(){});
@@ -3518,18 +3522,18 @@ function heroPort(){ return ASSETS.port_hero || ""; }
 // bark(id): play one line; resolves when it is done. An "optional" line is dropped if another is playing.
 function bark(id, optional){
   return new Promise(function(res){
-    var fv = FIGHT_VOICE && FIGHT_VOICE[id], mv = LV.id === "mm" && MUSV && MUSV[id], dv = DENTV && DENTV[id], wv = WWV && WWV[id], cv = CUFFV && CUFFV[id], av = ABV && ABV[id], rv = ARMV && ARMV[id], qv = QUADV && QUADV[id] || CALFV && CALFV[id] || CITV && CITV[id], L = mv || fv || dv || wv || cv || av || rv || qv || TUT_VOICE && TUT_VOICE[id];
+    var fv = FIGHT_VOICE && FIGHT_VOICE[id], mv = LV.id === "mm" && MUSV && MUSV[id], dv = DENTV && DENTV[id], wv = WWV && WWV[id], pv = PKV && PKV[id], cv = CUFFV && CUFFV[id], av = ABV && ABV[id], rv = ARMV && ARMV[id], qv = QUADV && QUADV[id] || CALFV && CALFV[id] || CITV && CITV[id], L = mv || fv || dv || wv || pv || cv || av || rv || qv || TUT_VOICE && TUT_VOICE[id];
     if (!L || (optional && S.bark) || (S.tut && !tutLive())){ res(); return; }
     if (S.bark) barkEnd();
-    var gk = "f", seg = L[gk], buf = VO.buf[mv ? "mus" : fv ? "fight" : dv ? "dent" : wv ? "warden" : cv ? "cuff" : av ? "abwall" : rv ? "arm" : qv ? QUADV && QUADV[id] ? "quad" : CALFV && CALFV[id] ? "calf" : "citadel" : gk], d = seg ? seg[1] : 0, node = null;
+    var gk = "f", seg = L[gk], buf = VO.buf[mv ? "mus" : fv ? "fight" : dv ? "dent" : wv ? "warden" : pv ? "plexus" : cv ? "cuff" : av ? "abwall" : rv ? "arm" : qv ? QUADV && QUADV[id] ? "quad" : CALFV && CALFV[id] ? "calf" : "citadel" : gk], d = seg ? seg[1] : 0, node = null;
     if (buf && SFX.on && seg){
       node = SFX.ctx.createBufferSource(); node.buffer = buf; node.connect(SFX.ctx.destination);
       node.start(0, seg[0], seg[1]); MUS.duck(true);
     } else d = Math.max(1.6, L.text.length * .055);
     S.bark = { L:L, t:0, d:d, res:res, node:node, pf:-1, env:L["env_" + gk] || [], el:"dlgText" };
-    if (S.boss && (L.who === "kat" || L.who === "mm" || L.who === "warden" && !$("bossBar").hidden)){ S.bark.el = "bossText"; $("bossText").textContent = ""; $("bossBar").classList.add("say"); say_live(WHO[L.who].name + ": " + L.text); return; }      // a boss talks in its own bar, over the questions too
+    if (S.boss && (L.who === "kat" || L.who === "mm" || (L.who === "warden" || L.who === "keeper") && !$("bossBar").hidden)){ S.bark.el = "bossText"; $("bossText").textContent = ""; $("bossBar").classList.add("say"); say_live(WHO[L.who].name + ": " + L.text); return; }      // a boss talks in its own bar, over the questions too
     var w = WHO[L.who], dl = $("dlg");
-    $("dlgPort").src = L.who === "jasper" ? (ASSETS.jas_port0 || "") : L.who === "warden" ? ASSETS.ww_port : L.who === "tomlin" ? ASSETS.tom_port0 : heroPort();
+    $("dlgPort").src = L.who === "jasper" ? (ASSETS.jas_port0 || "") : L.who === "warden" ? ASSETS.ww_port : L.who === "keeper" ? ASSETS.pk_port : L.who === "tomlin" ? ASSETS.tom_port0 : heroPort();
     $("dlgName").textContent = w.name; $("dlgName").style.color = w.col; $("dlgText").textContent = "";
     dl.classList.remove("done", "top"); dl.classList.add("on", "bark"); if (QZ && QZ.q.mus) barkHost();
     say_live(w.name + ": " + L.text);
@@ -3825,7 +3829,7 @@ function endTutorial(){
 function loadLevel(id){ S.chart = S.warp = S.next = null; S.turns = 0;
   buildLevel(id); buildLevelArt();
   S.doorK = 0; S.doorT = -1; S.bridgeN = 0; S.bridgeT = -1; S.cp = null; S.parts = []; S.bones = []; S.arrows = []; S.pages = {}; S.rocks = []; S.rolls = []; S.falls = []; S.rum = 0; S.rumT = 6;
-  resetPlayer(LV.start); S.cam = 0; hud();
+  S.reflexUsed = false; S.firm = null; resetPlayer(LV.start); S.cam = 0; hud(); reflexHud();
 }
 
 /* ======================================================================
@@ -4657,6 +4661,7 @@ var MARKERS = [
   { id:"femur", title:"Femur the Merrier", sub:"Cleared Fossil Falls: Femur Falls", img:"mFem" },
   { id:"foramen", title:"Hole in One", sub:"Cleared Fossil Falls: Foramen Fortress", img:"mFora" },
   { id:"nerve", title:"What a Nerve!", sub:"Beat the Wild Warden and won the Acorn of Revelation", img:"mNerve", hide:true },
+  { id:"plexus", title:"Nerves of Steel", sub:"Beat the Plexus Keeper and won the Reflex", img:"mPlexus", hide:true },
   { id:"marrow", title:"A Marrow Victory", sub:"Beat Katrina Stone and the Marrow Master", img:"mMarrow" },
   { id:"muscle", title:"Muscle Memory", sub:"Finished the Muscle Mayhem tutorial: What’s in a Name?", img:"mMuscle" },
   { id:"cuff", title:"Off the Cuff", sub:"Cleared Muscle Mayhem: Rotator Cuff Chaos", img:"mCuff" },
@@ -4777,7 +4782,7 @@ function bossHud(pop){
 function bossOff(){ S.boss = null; S.trick = null; $("stage").classList.remove("boss"); $("bossBar").hidden = true; wpOff(); gatePanel(false); S.trick = null; AC.fly = null; AC.cd = 0; acornHud(); }
 function bossRound(){                                      // start, or start again after a knock-out
   var b = S.boss, set = b.F.sets[b.round]; b.hp = b.roundHp; b.queue = set.steps.map(function(_, i){ return i; }); b.moves = set.moves.slice(); b.haz = []; b.fist = null; b.bash = null; b.hurt = 0;
-  b.st = "idle"; b.t = 0; b.y = GY; if (b.who === "kat"){ b.x = P.x < W / 2 ? b.R - 46 : b.L + 46; b.dir = P.x < b.x ? -1 : 1; } if (b.who === "ww") wwRound(b); bossHud();
+  b.st = "idle"; b.t = 0; b.y = GY; if (b.who === "kat"){ b.x = P.x < W / 2 ? b.R - 46 : b.L + 46; b.dir = P.x < b.x ? -1 : 1; } if (b.who === "ww") wwRound(b); if (b.who === "pk") pkRound(b); bossHud();
 }
 function shake(b, k){ b.shake = Math.max(b.shake, k); }
 function hitBox(x, y0, y1, r){ return Math.abs(P.x - x) < r + 4 && y1 > P.y - ph() && y0 < P.y; }          // y0 top, y1 bottom
@@ -4788,7 +4793,7 @@ function bossStep(dt){
   var b = S.boss; P.x = clamp(P.x, b.L + 9, b.R - 9);
   b.t += dt;
   if (b.st === "open"){ if (Math.abs(P.x - (b.who === "mm" ? b.fist.x : b.x)) < 24 && P.y > GY - 26 && P.ground){ P.vx = 0; P.roll = 0; bossAsk(); } return; }
-  if (b.who === "ww"){ wwStep(b, dt); return; }
+  if (b.who === "ww"){ wwStep(b, dt); return; } if (b.who === "pk"){ pkStep(b, dt); return; }
   if (b.who === "kat") katStep(b, dt); else mmStep(b, dt);
   hazStep(b, dt);
 }
@@ -4839,7 +4844,7 @@ function hazStep(b, dt){
 // ---- the questions
 function bossAsk(){
   var b = S.boss, set = b.F.sets[b.round], n = set.steps.length, q = Object.assign({}, set, set.steps[b.queue[0]], { steps:null });
-  q.kick = set.kick + " · " + (n - b.queue.length + 1) + " OF " + n; q.go = b.queue.length > 1 ? b.who === "ww" ? "Next nerve" : "Next bone" : b.round < b.F.sets.length - 1 ? "Back to the fight" : "Finish it";
+  q.kick = set.kick + " · " + (n - b.queue.length + 1) + " OF " + n; q.go = b.queue.length > 1 ? b.who === "ww" || b.who === "pk" ? "Next nerve" : "Next bone" : b.round < b.F.sets.length - 1 ? "Back to the fight" : "Finish it";
   if (b.queue.length === 1) S.boss.st = "open"; openQuiz(q, { kind:"boss" }); if (b.who === "ww") wwTabs(q);
 }
 function bossRight(){
@@ -4854,7 +4859,7 @@ function bossAfter(right){
   bossWon();
 }
 function bossWon(){                                        // a round is over
-  var b = S.boss; if (b.hp <= 0){ b.st = "beaten"; b.t = 0; b.haz = []; return; } if (b.who === "ww"){ wwWon(b); return; }
+  var b = S.boss; if (b.hp <= 0){ b.st = "beaten"; b.t = 0; b.haz = []; return; } if (b.who === "ww"){ wwWon(b); return; } if (b.who === "pk"){ pkWon(b); return; }
   b.round++; b.roundHp = b.hp; S.cp = null; if (S.hearts < 3){ S.hearts++; hud(true); }
   bossRound(); P.inv = 1.2; if (b.who === "mm") b.fist = null; banner("ROUND " + (b.round + 1), "Of " + b.F.sets.length);
 }
@@ -4874,7 +4879,7 @@ function bashStep(dt){
   }
 }
 function bossPay(){ SFX.play("hurt"); if (!S.god) S.hearts--; hud(true); if (S.hearts <= 0){ setTimeout(function(){ if (S.boss && S.mode === "bash"){ P.flat = 0; knockOut(); } }, 1100); } }
-function bossSkip(){ var b = S.boss; if (!b || S.mode !== "play" || b.st === "beaten") return; if (b.who === "ww"){ wwSkip(b); return; } b.hp -= b.F.sets[b.round].steps.length; bossHud(true); bossWon(); }      // editor
+function bossSkip(){ var b = S.boss; if (!b || S.mode !== "play" || b.st === "beaten") return; if (b.who === "ww"){ wwSkip(b); return; } if (b.who === "pk"){ pkSkip(b); return; } b.hp -= b.F.sets[b.round].steps.length; bossHud(true); bossWon(); }      // editor
 
 // ---- the whole level, in order
 async function bossLevel(from){
@@ -4919,11 +4924,11 @@ function bossEnd(){
   secretCheck();
   bossOff(); S.mode = "end"; $("end").classList.add("on"); setTimeout(function(){ $("eAgain").focus({ preventScroll:true }); }, 30);
 }
-function bossHint(){ var b = S.boss; return S.mode !== "play" ? "" : b.who === "ww" ? wwHint(b) : b.st === "open" ? (b.who === "kat" ? "Katrina is out of breath: touch her!" : "His fist is stuck: touch it!") : b.st === "sweepW" ? "Roll under it!" : ""; }
+function bossHint(){ var b = S.boss; return S.mode !== "play" ? "" : b.who === "ww" ? wwHint(b) : b.who === "pk" ? pkHint(b) : b.st === "open" ? (b.who === "kat" ? "Katrina is out of breath: touch her!" : "His fist is stuck: touch it!") : b.st === "sweepW" ? "Roll under it!" : ""; }
 
 // ---- drawing
 function drawArena(){
-  var b = S.boss, z = b ? b.z : 1; if (b) S.arena = b.who === "ww" ? 2 : b.who === "mm" ? 1 : 0;
+  var b = S.boss, z = b ? b.z : 1; if (b) S.arena = b.who === "pk" ? 3 : b.who === "ww" ? 2 : b.who === "mm" ? 1 : 0;
   g.imageSmoothingEnabled = true; g.drawImage(SPR.arena[S.arena || 0], (W - W / z) / 2 * RS, (H - H / z) * RS, W / z * RS, H / z * RS, 0, 0, W, H); g.imageSmoothingEnabled = false;
 }
 function boneShape(x, y, a, s, glow1){
@@ -4933,7 +4938,7 @@ function boneShape(x, y, a, s, glow1){
   g.fillStyle = "#b89c70"; g.fillRect(-4, .5, 8, .8); g.restore();
 }
 function drawBossBack(){
-  var b = S.boss; if (!b) return; if (b.who === "ww"){ drawWardenBack(b); return; } var q = Math.floor(S.t * 5);
+  var b = S.boss; if (!b) return; if (b.who === "ww"){ drawWardenBack(b); return; } if (b.who === "pk"){ drawKeeperBack(b); return; } var q = Math.floor(S.t * 5);
   if (b.who === "kat"){
     var K = SPR.bk, im = K["idle" + Math.floor(S.t * 1.8) % 2], yb = b.y + 1, x = b.x + (b.hurt > 0 ? Math.sin(S.t * 60) : 0);
     if (b.st === "beaten" || b.st === "open") im = b.hurt > 0 ? K.hurt : K.kneel; else if (b.st === "wind") im = K.throw0; else if (b.st === "throw") im = K.throw1; else if (b.st === "crouch" || b.st === "squat" || b.st === "land") im = K.tuck; else if (b.st === "leap") im = K.jump; else if (b.st === "back") im = K["run" + Math.floor((b.run || 0) / 5) % 8]; else if (b.st === "roll") im = K.tuck;
@@ -4956,7 +4961,7 @@ function drawBossBack(){
 function spot(x, r){ var k = .35 + .25 * Math.sin(S.t * 18); g.fillStyle = "rgba(255,70,50," + k + ")"; g.beginPath(); g.ellipse(x, GY + 1, r, 3, 0, 0, 7); g.fill(); g.strokeStyle = "rgba(255,190,120,.9)"; g.lineWidth = .7; g.stroke(); }
 function marker(x, y){ var o = Math.sin(S.t * 6) * 2; g.fillStyle = "#2a1404"; g.beginPath(); g.moveTo(x - 6, y - 6 + o); g.lineTo(x + 6, y - 6 + o); g.lineTo(x, y + 3 + o); g.fill(); g.fillStyle = "#ffcf3a"; g.beginPath(); g.moveTo(x - 4, y - 5 + o); g.lineTo(x + 4, y - 5 + o); g.lineTo(x, y + 1 + o); g.fill(); }
 function drawBossFront(){
-  var b = S.boss; if (!b) return; if (b.who === "ww"){ drawWardenFront(b); return; } var F = SPR.bm.fist, fw = F.width / RS, fh = F.height / RS;
+  var b = S.boss; if (!b) return; if (b.who === "ww"){ drawWardenFront(b); return; } if (b.who === "pk"){ drawKeeperFront(b); return; } var F = SPR.bm.fist, fw = F.width / RS, fh = F.height / RS;
   if (b.st === "raise") spot(b.tx, 22);
   if (b.bash && b.who === "mm" && !b.bash.hit && b.bash.t > .15) spot(b.bash.x, 22);
   if (b.bash && b.bash.bone) boneShape(b.bash.bone.x, b.bash.bone.y, S.t * 16, 1, true);
@@ -5034,6 +5039,7 @@ async function finishLevel(){
   await after(1.4);
   var id = LV.id, lv = LEVELS[id], nx = lv.next;
   if (id === "1-3"){ await fade(1); await visitorCutscene(); S.fadeTo = .2; }             // then on to 1-4
+  if (id === "2-5"){ S.reached[nx] = S.plexMet = true; save("reached", S.reached); save("plexMet", true); await fade(1); if (await gateCutscene("pg") === "quit" || LV.id !== id) return; S.fadeTo = .2; }          // the second optional boss, or on to 2-6
   if (id === "1-10"){ S.reached["1-11"] = S.gateMet = true; save("reached", S.reached); save("gate", true); if (!gateShut()){ await fade(1); if (await gateCutscene() === "quit" || LV.id !== id) return; S.fadeTo = .2; } }               // the optional boss, or on to 1-11
   if (nx && !(S.reached[nx])){ S.reached[nx] = true; save("reached", S.reached); }
   unlock(lv.mark); if (S.first === LV.films) unlock("picture"); if (!S.wrong && S.asked) unlock("correct");
@@ -5060,6 +5066,7 @@ function levelPicker(){
     var b = document.createElement("button"), prev = LEVELS[Object.keys(LEVELS)[i - 1]], open = !i || !!LEVELS[id].world || !!S.reached[id] || !!S.unlocked[prev.mark]; b.textContent = id; b.disabled = !open; b.title = open ? LEVELS[id].name + ": " + LEVELS[id].about + (LEVELS[id].world || LEVELS[id].boss ? "" : ". Atlas pages: " + ["p1", "p2"].filter(function(p){ return S.book[id + p]; }).length + "/2") : "Clear the level before it first";
     b.setAttribute("aria-label", "Level " + id + ", " + b.title); b.onclick = function(){ startGame(id); }; $("tLv").appendChild(b); });
   if (S.gateMet){ var wb = document.createElement("button"); wb.textContent = "The Nerve Gate"; wb.disabled = gateShut(); wb.title = wb.disabled ? "Closed: Katrina has been beaten" : S.warden ? "Fight the Wild Warden again" : "Challenge the optional boss"; wb.setAttribute("aria-label", "The Nerve Gate: " + wb.title); wb.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); wardenAlone(); } }; $("tLv").appendChild(wb); }
+  if (S.plexMet){ var pb = document.createElement("button"); pb.textContent = "The Plexus Gate"; pb.title = S.plexus ? "Fight the Plexus Keeper again" : "Challenge the optional boss"; pb.setAttribute("aria-label", "The Plexus Gate: " + pb.title); pb.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); keeperAlone(); } }; $("tLv").appendChild(pb); }
   if (S.unlocked.marrow || S.reached.w2){ var w = document.createElement("button"); w.textContent = "World 2"; w.title = "Muscle Mayhem: What’s in a Name?"; w.setAttribute("aria-label", w.title); w.onclick = function(){ startGame("w2"); }; $("tLv").appendChild(w); }
   if (S.unlockedSecret && FP_TIMING && ASSETS.fp_video){ var f = document.createElement("button"); f.textContent = "The Fine Print"; f.title = "Secret scene"; f.setAttribute("aria-label", "Secret scene: The Fine Print"); f.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); edRun(playSecret); } }; $("tLv").appendChild(f); }
   if (S.lieutSeen && LT_TIMING && ASSETS.lt_video){ var lb = document.createElement("button"); lb.textContent = "Next in Line"; lb.title = "Secret scene"; lb.setAttribute("aria-label", "Secret scene: Next in Line"); lb.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); edRun(playLieut); } }; $("tLv").appendChild(lb); }
@@ -5106,14 +5113,18 @@ function edMenu(){
   film("The Fine Print", "Secret, after Katrina’s defeat and all 20 World 1 pages", FP_TIMING, ASSETS.fp_video);
   film("What's in a Name?", "World 2 opening, before its tutorial", M1_TIMING, ASSETS.m1_video);
   add("edFilms", "What's in a Name? + tutorial", "The World 2 opening running on into its tutorial, as in the game", function(){ return edRun(async function(){ await startWorld2(true); return false; }); });
+  add("edFilms", "The Plexus Gate", "At the end of 2-5, with the choice", function(){ return edRun(function(){ return gateCutscene("pg"); }); });
   add("edLevels", "The Vault", "Tutorial", edVault);
   Object.keys(LEVELS).forEach(function(id){ add("edLevels", id + " " + LEVELS[id].name, LEVELS[id].about, function(){ startGame(id); }); });
   add("edLevels", "The Wild Warden", "Secret boss, through the Nerve Gate", wardenAlone);
   add("edLevels", "The Twelve Pathways", "Straight to his ultimate", function(){ ED4 = true; wardenAlone(); });
+  add("edLevels", "The Plexus Keeper", "Secret boss, through the Plexus Gate", keeperAlone);
+  add("edLevels", "The Great Weave", "Straight to the Keeper’s ultimate", function(){ EDW = true; keeperAlone(); });
   add("edLevels", "1-11 Marrow Master", "Straight to the second half", function(){ startGame("1-11", "mm"); });
   add("edLevels", "World 2 tutorial", "Ten muscle names, with Jasper", function(){ return edRun(async function(){ await startWorld2(false); return false; }); });
   $("edNext").onclick = function(){ this.blur(); edNext(); };
   $("edAcorn").onclick = function(){ this.blur(); S.acorn = !S.acorn; this.setAttribute("aria-pressed", S.acorn); this.textContent = "Acorn: " + (S.acorn ? "on" : "off"); acornHud(); };
+  $("edReflex").onclick = function(){ this.blur(); S.reflex = !S.reflex; S.reflexUsed = false; this.setAttribute("aria-pressed", S.reflex); this.textContent = "Reflex: " + (S.reflex ? "on" : "off"); reflexHud(); };
   $("edGod").onclick = function(){ this.blur(); S.god = !S.god; this.setAttribute("aria-pressed", S.god); this.textContent = "No damage: " + (S.god ? "on" : "off"); };
 }
 window.addEventListener("hashchange", function(){ if (ED !== (location.hash === "#editor")) location.reload(); });
@@ -5136,6 +5147,7 @@ $("bMenu").onclick = function(){ if (S.mode === "quiz" || S.dlg || CINE || VIDC)
 /*__CITADEL_JS__*/
 /*__GATE_JS__*/
 /*__WARDEN_JS__*/
+/*__PLEXUS_JS__*/
 /*__ACORN_JS__*/
 
 /* ======================================================================
@@ -5295,13 +5307,13 @@ function footer(){
     "</p><p><b>Medical images</b> (each one resized or cropped, with the outlines, labels and markers added by Rad-Lad)</p><ul>" +
     IMAGE_CREDITS.map(function(c){ return "<li><b>" + c[0] + ":</b> " + c[1] + " <a href=\"" + c[2] + "\" target=\"_blank\" rel=\"noopener\">" + c[3] + "</a>. Licence: <a href=\"" + c[5] + "\" target=\"_blank\" rel=\"noopener\">" + c[4] + "</a>.</li>"; }).join("") + "</ul>" +
     "<p><b>3D muscle models (World 2: tutorial, 2-1 with its attachment questions, 2-2 with its giant arm bones, 2-3, 2-4 with its giant leg bones, 2-5, and the giant arms and legs of 2-6)</b>: rendered by Rad-Lad, with colours and labels added and some parts hidden, moved apart or turned, from <a href=\"https://github.com/Z-Anatomy/Models-of-human-anatomy\" target=\"_blank\" rel=\"noopener\">Z-Anatomy, the libre 3D atlas of anatomy</a> (CC BY-SA 4.0), which is based on <a href=\"https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html\" target=\"_blank\" rel=\"noopener\">BodyParts3D, The Database Center for Life Science</a> (CC BY-SA 2.1 Japan). These model pictures (assets/muscles/turn_*.webp, cuff_*.webp, ab_hl.webp and arm_*.webp except arm_mri.webp, th_*.webp except th_ax.webp and th_mri.webp, ca_*.webp except ca_ax.webp and ca_mri.webp, and assets/xray/ff_at_*.jpg and ff_am_*.jpg) are shared under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</p>" +
-    "<p><b>3D skull, vertebra and nerve models (1-10 and the Wild Warden)</b>: adapted from the same Z-Anatomy and BodyParts3D models. Rendered by Rad-Lad, with colours and rings added, some parts hidden, cut away or made see-through, and some nerves and arteries cut short; the skull views were also recoloured as the walls of the level, and the skull is built into the Warden's burrow. These pictures (assets/foramen/*.webp, assets/sprites/fow_*.png, assets/boss/arena3.jpg and the model stills in assets/xray) are shared under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</p></details>";
+    "<p><b>3D skull, vertebra and nerve models (1-10, the Wild Warden and the Plexus Keeper)</b>: adapted from the same Z-Anatomy and BodyParts3D models. Rendered by Rad-Lad, with colours and rings added, some parts hidden, cut away or made see-through, and some nerves and arteries cut short; the skull views were also recoloured as the walls of the level, and the skull is built into the Warden's burrow; for the Plexus Keeper, the muscles a nerve works are coloured, and one vertebra is repeated through the Loom and the Plexus Gate film. These pictures (assets/foramen/*.webp, assets/sprites/fow_*.png, assets/boss/arena3.jpg, assets/boss/arena4.jpg and the model stills in assets/xray) are shared under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</p></details>";
 }
 (async function boot(){
   try { await Promise.race([document.fonts.load("700 20px 'Pixelify Sans'"), new Promise(function(r){ setTimeout(r, 1500); })]); } catch (e){}
   await buildSprites(); buildBackdrop(); buildThemes(); buildGiant(); buildDental(); buildPelvis(); buildFemur(); buildForamen(); buildAtmos(); buildCineArt(); buildLevel(); buildLevelArt();
   MARKERS.forEach(function(m){ MARKIMG[m.id] = spriteURL(SPR[m.img], 4); });
-  $("hTokImg").src = SPR.token.toDataURL(); $("hAcornI").src = $("padCI").src = ASSETS.ww_acorn || "";
+  $("hTokImg").src = SPR.token.toDataURL(); $("hReflexI").src = MARKIMG.plexus; $("hAcornI").src = $("padCI").src = ASSETS.ww_acorn || "";
   $("hLogo").src = ASSETS.logo_mark || ""; $("achLogo").src = ASSETS.logo_mark || "";
   footer(); layout(); if (ED) edMenu(); showTitle(); hud();
   READY = true; $("tStart").disabled = false; $("tStart").textContent = "Start adventure";

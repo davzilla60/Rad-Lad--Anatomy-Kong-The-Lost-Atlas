@@ -218,9 +218,9 @@ async function wardenScene(){
   var r = await playLieut(); if (r === "ended" || r === "skipped"){ S.lieutSeen = true; save("lieutSeen", true); }
 }
 // from the gate at the end of 1-10: the level is put back afterwards, so its results are still its own
-async function gateFight(){
+async function gateFight(fn){
   var lv = Object.assign({}, LV), art = LVC, keep = {}, p = P; ["tokens", "pages", "hearts", "kos", "asked", "beaten", "wrong", "named", "first", "time", "turns", "cp"].forEach(function(k){ keep[k] = S[k]; });
-  S.kos = S.asked = S.beaten = S.wrong = 0; var r = await wardenFight(); if (r === "quit") return r;
+  S.kos = S.asked = S.beaten = S.wrong = 0; var r = await (fn || wardenFight)(); if (r === "quit") return r;
   Object.keys(LV).forEach(function(k){ delete LV[k]; }); Object.assign(LV, lv); LVC = art; Object.assign(S, keep); P = p; S.mode = "intro"; S.fade = S.fadeTo = 1; S.parts = []; S.jas = null; hud(); return r;
 }
 // from the title screen or the editor
