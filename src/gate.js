@@ -4,12 +4,15 @@
    repeats its last few seconds while the player decides. Skipping it goes to the choice.
    ====================================================================== */
 // The optional boss is the Wild Warden: gateFight() is in src/warden.js.
+// The gate closes when Katrina is beaten: the scene after the Warden is set before her fight. If that scene has been seen, it stays open for rematches.
+// The editor always has it open.
+function gateShut(){ return !ED && !!S.unlocked.marrow && !S.lieutSeen; }
 function gatePanel(on){ $("gate").classList.toggle("on", !!on); }
 // the choice on its own: resolves "fight" or "walk"
 function gateChoice(){
   return new Promise(function(res){
     var yes = $("gYes"), no = $("gNo");
-    $("gT").textContent = "Challenge the optional boss?"; $("gP").textContent = "It is a harder fight, all about the nerves of the skull. You can leave it and carry on.";
+    $("gT").textContent = "Challenge the optional boss?"; $("gP").innerHTML = "<span>It is a harder fight, all about the nerves of the skull. You can leave it and carry on. </span>" + (S.lieutSeen ? "" : "The gate closes for good once Katrina is beaten.");
     yes.textContent = "Challenge the boss"; no.textContent = "Not now"; no.hidden = false; $("gate").classList.add("ask");
     gatePanel(true); say_live($("gT").textContent + " " + $("gP").textContent);
     setTimeout(function(){ yes.focus({ preventScroll:true }); }, 30);

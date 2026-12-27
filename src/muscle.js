@@ -321,11 +321,11 @@ async function startWorld2(film){
   if (ED){ $("edBar").hidden = false; $("edNext").textContent = "Next muscle ▶"; }
   if (!await runMuscleTutorial()) return false;
   var done = S.named, first = S.first; S.mode = "intro"; barkEnd(); hidePrompt(); SFX.play("clear"); await fade(1, 1.6);
-  endTutorial(); $("edBar").hidden = true; if (!S.reached.w2){ S.reached.w2 = true; save("reached", S.reached); }
+  endTutorial(); $("edBar").hidden = true; if (!S.reached.w2 || !S.reached["2-1"]){ S.reached.w2 = S.reached["2-1"] = true; save("reached", S.reached); }
   $("endT").textContent = done >= 10 ? "Tutorial complete!" : "Tutorial skipped"; $("eSub").textContent = "MUSCLE MAYHEM · WHAT’S IN A NAME?";
   $("eStats").innerHTML = [["MUSCLES NAMED", done + "/10"], ["FIRST TIME", first + "/10"], ["TOKENS", S.tokens + "/" + LV.totalTok]].map(function(s){ return "<div><span>" + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
   $("eMarks").innerHTML = MARKERS.filter(function(m){ return S.unlocked[m.id]; }).map(function(m){ return '<div class="on"><img alt="" src="' + MARKIMG[m.id] + '">' + m.title + "</div>"; }).join("");
-  $("eNext").textContent = "Muscle Mayhem’s first level is still being charted."; $("eAgain").innerHTML = "Play again &#9654;"; S.after = "w2";
+  $("eNext").textContent = "Next: 2-1 " + LEVELS["2-1"].name + ". " + LEVELS["2-1"].about + "."; $("eAgain").innerHTML = "Next level &#9654;"; S.after = "2-1";
   S.mode = "end"; S.fadeTo = .2; $("end").classList.add("on"); setTimeout(function(){ $("eAgain").focus({ preventScroll:true }); }, 30);
   return true;
 }
@@ -411,12 +411,15 @@ function drawMusFront(cam){                               // the far platform th
   var t = LV.tower; if (!t) return; if (t.act){ if (!t.t0) t.t0 = S.t; t.k = Math.min(1, (S.t - t.t0) / 2.2); } var u = musEase(t.k), x = 334.6 * T - cam; if (x > W + 60) return;
   var y = 250 - u * 178; [0, 26, 52].forEach(function(d, i){ drawBelly(g, x + d, -10, x + d, y, 20, u); }); g.fillStyle = "#6b4a42"; g.fillRect(x - 17, y - 1, 86, 14); padSlab(g, x - 16, y, 84); g.fillStyle = "#e8bd98"; g.fillRect(x - 12, y + 8, 76, 5); g.fillStyle = "#58b8a4"; g.fillRect(x - 16, y - 2, 84, 2.4);
 }
-function musArt(){
+function musNear(){                                       // the near hills, shared with 2-1
   if (!BG.muNear) BG.muNear = layer(512, H, function(x){
     var rnd = mulberry(77); for (var n = 0; n < 2; n++){ var base = n ? 186 : 170, cA = n ? "#d98a72" : "#e9a98a", cB = n ? "#c06a62" : "#d58f78"; x.beginPath(); x.moveTo(0, H); for (var i = 0; i <= 512; i += 4) x.lineTo(i, base + Math.sin(i / 512 * 6.283 * (n + 2) + n * 2) * 9 + Math.sin(i / 512 * 6.283 * 5) * 3); x.lineTo(512, H); x.fillStyle = lin(x, 0, base - 10, 0, H, [[0, cA], [1, cB]]); x.fill();
       x.save(); x.clip(); for (var j = 0; j < 9; j++){ x.beginPath(); for (i = 0; i <= 512; i += 6) x[i ? "lineTo" : "moveTo"](i, base + 3 + j * 7 + Math.sin(i / 512 * 6.283 * (n + 2) + n * 2) * (9 - j * .5) + Math.sin(i / 512 * 6.283 * 5) * 3); x.strokeStyle = "rgba(150,60,66,.2)"; x.lineWidth = 1.4; x.stroke(); } x.restore(); }
     for (i = 0; i < 90; i++){ var px = rnd() * 500 + 6, py = 190 + rnd() * 22; for (j = -1; j <= 1; j++) strokeP(x, [[px, py], [px + j * 2.4, py - 4 - rnd() * 4]], rnd() < .7 ? "#5fb4a2" : "#d8606a", .8); }
   });
+}
+function musArt(){
+  musNear();
   var c = mk(LV.cols * T * RS, H * RS), x = c.getContext("2d"), rnd = mulberry(91), tx, ty, i; x.scale(RS, RS); x.lineCap = "round"; x.lineJoin = "round";
   function st(a, b){ return a < 0 || a >= LV.cols || b >= LV.rows || (b >= 0 && LV.g[b * LV.cols + a] === 1); }
   function top(a){ for (var b = LV.rows - 1; b >= 0; b--) if (!st(a, b)) return b + 1; return 0; }

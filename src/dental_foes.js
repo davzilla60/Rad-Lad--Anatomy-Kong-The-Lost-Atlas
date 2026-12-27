@@ -70,10 +70,10 @@ function dfoeStep(e, dt){
 function debStep(e, dt){ for (var i = e.deb.length - 1; i >= 0; i--){ var q = e.deb[i]; q.t += dt; var u = q.t / q.d; q.x = q.a + (q.b - q.a) * u; q.y = e.y - 22 * (1 - u) - Math.sin(Math.min(1, u) * Math.PI) * 78;
   if (u > .55 && dfoeHit(q.x, q.y, 9, 9)){ hurt(q.x); q.t = 9; } if (u >= 1){ for (var k = 0; k < 6; k++) puff(q.x, e.y, "#f2d9ae"); if (q.t < 9) SFX.play("clack"); e.deb.splice(i, 1); } } }
 function dfoeBreak(e){                                          // the right answer: it comes apart, and the film flutters down
-  e.alive = false; SFX.play("crumble"); var pl = e.form === "plaque", n = pl ? 0 : e.form === "wrecker" ? 12 : 7, i;
+  e.alive = false; SFX.play("crumble"); var pl = e.form === "plaque", n = pl || DFOE[e.form].soft ? 0 : e.form === "wrecker" ? 12 : 7, i;
   for (i = 0; i < n; i++){ var im = DFOE[e.form].bone ? SPR.pshard[i % 3] : SPR.shard[(e.form === "raider" ? 3 : e.form === "creeper" ? 6 : 0) + i % 3]; S.bones.push({ img:im, x:e.x + (Math.random() - .5) * DFOE[e.form].w, y:e.y - 6 - Math.random() * 20, floor:e.y - 1.8, vx:(Math.random() - .5) * 90, vy:-60 - Math.random() * 90, a:Math.random() * 3, va:(Math.random() - .5) * 14, rest:(Math.random() - .5) * .5, wait:.05 + Math.random() * .2, still:false }); }
   S.bones.push({ img:SPR.film[e.film], x:e.x + e.dir * 6, y:e.y - 18, floor:e.y - SPR.film[e.film].height / RS / 2, fl:0, vx:e.dir * 8, vy:-60, a:0, va:0, rest:0, wait:.1, still:false, flat:true });
-  for (i = 0; i < 26; i++) puff(e.x + (Math.random() - .5) * DFOE[e.form].w, e.y - Math.random() * 22, pl ? (i % 2 ? "#d8e86a" : "#8fae3a") : i % 2 ? "#ffffff" : "#dcd6d8");
+  for (i = 0; i < 26; i++) puff(e.x + (Math.random() - .5) * DFOE[e.form].w, e.y - Math.random() * 22, pl ? (i % 2 ? "#d8e86a" : "#8fae3a") : DFOE[e.form].soft ? (e.form === "major" ? ["#7d8fa2", "#a5b6c6"] : ["#e8786e", "#f8e6d2"])[i % 2] : i % 2 ? "#ffffff" : "#dcd6d8");
 }
 /* --- the art --- */
 var ROTTEN = ["#2e2030", "#54403e", "#7a6250", "#9c8664", "#b8a67c", "#cfc296", "#e4dcb6", "#f8f4da"], SLIME = ["#38481e", "#5a7428", "#7d9a34", "#a2bc44", "#c4d65a", "#deea80", "#f2f7b4", "#ffffee"];

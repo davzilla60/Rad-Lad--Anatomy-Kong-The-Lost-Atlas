@@ -166,7 +166,7 @@ function wwWon(b){
 }
 function wwRetry(){                                        // knocked out in an optional fight: she can always walk away
   var b = S.boss; S.mode = "intro"; b.st = "wait"; b.haz = [];
-  wwPanel("Knocked out!", "The Warden still has " + b.roundHp + (b.roundHp === 1 ? " heart." : " hearts.") + " Try again from here, or leave the burrow and come back another day.", "Try again", "Leave").then(function(r){
+  wwPanel("Knocked out!", "The Warden still has " + b.roundHp + (b.roundHp === 1 ? " heart." : " hearts.") + " Try again from here, or leave the burrow and come back " + (S.lieutSeen ? "another day." : "before you beat Katrina."), "Try again", "Leave").then(function(r){
     if (S.boss !== b) return; if (r){ S.hearts = 3; respawn(); return; } b.quit = true;
   });
 }

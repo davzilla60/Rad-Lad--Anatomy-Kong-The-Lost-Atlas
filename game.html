@@ -27,7 +27,7 @@ html,body{background:#0d0a14;height:100%}
 #ak .hud{flex:none;display:flex;align-items:center;gap:16px;padding:7px 14px;font-family:var(--pix);
   background:linear-gradient(#4a2c16,#2e1a0c);border-bottom:3px solid #1a0e06;box-shadow:inset 0 2px 0 #6a4220,inset 0 -2px 0 #24140a}
 #ak .hud img{width:28px;height:28px;border-radius:5px;background:#d3d5d3;padding:2px}
-#ak .brand{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1}
+#ak .brand{flex:none;display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1}
 #ak .brand b{font-size:18px;color:var(--gold);font-weight:700;text-shadow:2px 2px 0 #1a0e06;white-space:nowrap;letter-spacing:.5px}
 #ak .brand small{font-size:11px;color:#e8c890;white-space:nowrap;letter-spacing:2px}
 #ak .cell{display:flex;flex-direction:column;gap:2px;align-items:flex-start;line-height:1}
@@ -107,7 +107,7 @@ html,body{background:#0d0a14;height:100%}
 @media (prefers-reduced-motion:reduce){#ak .gate.on{animation:none}}
 #ak .gate h2{margin:0;font-family:var(--pix);font-size:max(17px,calc(var(--u)*9.5));color:var(--gold);line-height:1.15}
 #ak .gate p{margin:calc(var(--u)*2) 0 0;font-size:max(14px,calc(var(--u)*6));color:#e6f7f8;line-height:1.35}
-@media (max-width:600px){#ak .gate{padding:7px 9px} #ak .gate.ask p{display:none} #ak .gate h2{font-size:15px} #ak .gate .row{flex-wrap:nowrap;gap:6px;margin-top:6px} #ak .gate .btn{font-size:12px !important;padding:7px 4px !important}}
+@media (max-width:600px){#ak .gate{padding:7px 9px} #ak .gate.ask p{font-size:12px;margin-top:3px} #ak .gate.ask p span{display:none} #ak .gate h2{font-size:15px} #ak .gate .row{flex-wrap:nowrap;gap:6px;margin-top:6px} #ak .gate .btn{font-size:12px !important;padding:7px 4px !important}}
 #ak .cinevid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;background:#000;display:none;z-index:4}
 #ak .cinevid.on{display:block}
 #ak .cinetitle{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:5;background:#000;font-family:var(--pix);text-align:center;opacity:0;transition:opacity .8s}
@@ -231,7 +231,7 @@ html,body{background:#0d0a14;height:100%}
 #ak #foot details[open]{max-height:34vh;overflow:auto}
 /* plain type for the answers: in the pixel face a 5 reads as an S, so L5 and C5 were unclear */
 #ak .q-opts button,#ak .q-fb b{font-family:var(--sans)}
-@media (max-width:980px){#ak .marks{display:none}}
+@media (max-width:1240px){#ak .marks{display:none}}
 @media (max-width:640px){#ak .marks{display:none}#ak .hud .cell span{font-size:9px;letter-spacing:0}#ak .hb{padding:5px 7px;font-size:12px}}
 @media (max-width:520px){#ak #hLogo{display:none}}
 @media (max-width:620px) and (orientation:portrait){          /* phones held upright: the question gets the whole screen */
@@ -1103,7 +1103,7 @@ async function buildSprites(){
   SPR.crab = [crabSpr(0), crabSpr(1)]; SPR.bat = [batSpr(0), batSpr(1)]; SPR.spiky = [spikySpr(0), spikySpr(1)];
   SPR.marksman = [marksmanSpr(0), marksmanSpr(1)]; SPR.bonebat = [boneBatSpr(0), boneBatSpr(1), boneBatSpr(2)]; SPR.ribguard = [ribGuardSpr(0), ribGuardSpr(1)]; SPR.arrow = arrowSpr();
   SPR.token = tokenSpr(); SPR.page = pageSpr(); SPR.lbOff = lightboxSpr(false); SPR.lbOn = lightboxSpr(true); SPR.plinth = plinthSpr(); SPR.plank = plankSpr();
-  SPR.mMuscle = markMuscle(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs(); SPR.mTooth = markTooth(); SPR.mHip = markHip(); SPR.mFem = markFem(); SPR.mFora = markFora(); SPR.fow = {}; for (var fw of ["fow_out", "fow_in", "fow_orb"]) SPR.fow[fw] = await loadImg(ASSETS[fw]); SPR.fmb = [await loadImg(ASSETS.fmb_femur), await loadImg(ASSETS.fmb_all)]; SPR.pvb = [await loadImg(ASSETS.pvb_in), await loadImg(ASSETS.pvb_out), await loadImg(ASSETS.pvb_sac)];
+  SPR.mMuscle = markMuscle(); SPR.mPick = markPick(); SPR.mAtlas = markAtlas(); SPR.mCorrect = markCorrect(); SPR.mFoot = markFoot(); SPR.mSpine = markSpine(); SPR.mFilm = markFilm(); SPR.mDisc = markDisc(); SPR.mHand = markHand(); SPR.mRibs = markRibs(); SPR.mTooth = markTooth(); SPR.mHip = markHip(); SPR.mFem = markFem(); SPR.mFora = markFora(); SPR.mCuff = markCuff(); SPR.mSix = markSix(); SPR.fow = {}; for (var fw of ["fow_out", "fow_in", "fow_orb"]) SPR.fow[fw] = await loadImg(ASSETS[fw]); SPR.fmb = [await loadImg(ASSETS.fmb_femur), await loadImg(ASSETS.fmb_all)]; SPR.pvb = [await loadImg(ASSETS.pvb_in), await loadImg(ASSETS.pvb_out), await loadImg(ASSETS.pvb_sac)];
   SPR.skel = [0, 1, 2, 3].map(function(f){ return skelSpr(f); });
   SPR.skelX = [0, 1, 2, 3].map(function(f){ return skelSpr(f, true); });
   SPR.mMarrow = markMarrow(); SPR.mNerve = markNerve(); SPR.ww = {}; for (var wn in ASSETS) if (/^ww_(?!port)/.test(wn)) SPR.ww[wn.slice(3)] = await loadImg(ASSETS[wn]); SPR.bk = {}; SPR.bm = {}; for (var bn in ASSETS) if (/^b[km]_(?!port)/.test(bn)) SPR[bn.slice(0, 2)][bn.slice(3)] = await loadImg(ASSETS[bn]);
@@ -1136,13 +1136,17 @@ var LEVELS = {
   "1-8":{ name:"Pelvic Peril", about:"Across the giant's pelvis", theme:"pelvis", rows:24, mark:"hip", next:"1-9" },
   "1-9":{ name:"Femur Falls", about:"Over the giant's thigh bone, before it falls", theme:"femur", rows:24, mark:"femur", next:"1-10" },
   "1-10":{ name:"Foramen Fortress", about:"Through the openings in the giant’s skull", theme:"foramen", rows:30, mark:"foramen", next:"1-11" },
-  "1-11":{ name:"Heart of the Island", about:"Boss: Katrina, then the Marrow Master", theme:"boss", mark:"marrow", next:null, boss:true }
+  "1-11":{ name:"Heart of the Island", about:"Boss: Katrina, then the Marrow Master", theme:"boss", mark:"marrow", next:null, boss:true },
+  // World 2, Muscle Mayhem (after its tutorial, src/muscle.js)
+  "2-1":{ name:"Rotator Cuff Chaos", about:"Across the giant shoulders, one muscle at a time", theme:"cuff", rows:24, mark:"cuff", next:"2-2", world:2 },
+  "2-2":{ name:"Six-Pack Attack", about:"Through the layers of the abdominal wall", theme:"abwall", rows:24, mark:"six", next:null, world:2 }
 };
+function world2(){ return LV.id === "mm" || !!(LEVELS[LV.id] || {}).world; }
 function lvSet(x, y, v){ if (x >= 0 && x < LV.cols && y >= 0 && y < LV.rows) LV.g[y * LV.cols + x] = v; }
 function lvEnt(kind, tx, ty, o){ var e = { kind:kind, x:tx * T + 8, y:ty * T + 16, alive:true, home:tx * T + 8, dir:-1, t:Math.random() * 6 }; for (var k in o || {}) e[k] = o[k]; LV.ents.push(e); return e; }
 // the kit keeps a cursor, k.c (column). run() lays ground h tiles deep, gap() leaves a pit, skel() is a stretch of ground with a skeleton on it.
 function kit(rows){
-  var N = LV.rows = rows || 14; LV.cols = 680; LV.g = new Uint8Array(LV.cols * LV.rows); LV.ents = []; LV.pits = []; LV.teeth = []; LV.taught = LV.ended = false; LV.bx0 = 0; LV.bn = 0;
+  var N = LV.rows = rows || 14; LV.cols = 1200; LV.g = new Uint8Array(LV.cols * LV.rows); LV.ents = []; LV.pits = []; LV.teeth = []; LV.taught = LV.ended = false; LV.bx0 = 0; LV.bn = 0;
   var k = { c:0, h:3, tile:1, thick:99, z:"lum" };                            // tile 8: giant bone. thick: how many tiles deep the ground is
   k.run = function(n, h){ var x0 = k.c; if (h) k.h = h; for (var x = x0; x < x0 + n; x++) for (var y = N - k.h; y < Math.min(N, N - k.h + k.thick); y++) lvSet(x, y, k.tile);
     if (LV.theme === "spine" && k.tile === 8){ var la = LV.verts[LV.verts.length - 1]; if (la && la.x + la.n === x0 && la.row === N - k.h && la.z === k.z) la.n += n; else LV.verts.push({ x:x0, n:n, row:N - k.h, z:k.z }); }
@@ -1314,19 +1318,19 @@ var BUILD = {
   }
 };
 function buildLevel(id){
-  id = id || "1-1"; LV.theme = "jungle"; LV.films = 0; LV.pits = []; LV.rows = 14; LV.joints = []; LV.verts = []; LV.spins = []; LV.fingers = []; LV.zones = []; LV.hi = []; LV.fallen = []; LV.arch = []; LV.skullX = 0; LV.soil = null; LV.rumble = false; LV.curves = []; LV.foram = []; LV.stones = []; LV.chase = []; LV.bugs = []; LV.spurs = []; LV.lows = []; LV.fem = null; LV.secs = []; LV.opens = []; LV.halls = []; LV.lamps = [];
+  id = id || "1-1"; LV.theme = "jungle"; LV.films = 0; LV.pits = []; LV.rows = 14; LV.joints = []; LV.verts = []; LV.spins = []; LV.fingers = []; LV.zones = []; LV.hi = []; LV.fallen = []; LV.arch = []; LV.skullX = 0; LV.soil = null; LV.fibs = []; LV.lay = LV.old = 0; LV.rect = null; LV.read = LV.mirr = LV.minor = LV.big = false; LV.rumble = false; LV.curves = []; LV.foram = []; LV.stones = []; LV.chase = []; LV.bugs = []; LV.spurs = []; LV.lows = []; LV.fem = null; LV.secs = []; LV.opens = []; LV.halls = []; LV.lamps = [];
   if (id === "tut"){ buildTut(); return; }
   if (id === "vault"){ buildVault(); return; }
   if (id === "mm"){ buildMuscle(); return; }
   if (LEVELS[id].boss){ buildArena(); return; }
   LV.theme = LEVELS[id].theme; var k = kit(LEVELS[id].rows); LV.id = id; LV.name = LEVELS[id].name; LV.pageTotal = 2;
-  if (LV.theme === "foramen") loadForam(); BUILD[id](k); k.end();
+  if (LV.theme === "foramen") loadForam(); if (cuff()) loadCuff(); if (abw()) loadAb(); BUILD[id](k); k.end();
 }
 // moving logs and crumbling slabs: things the player can stand on that aren't tiles
 function floats(dt){
   LV.ents.forEach(function(e){
     if (e.kind === "mover" && e.m){ musMove(e, dt);
-    } else if (e.kind === "hub"){ hubStep(e, dt);
+    } else if (e.kind === "hub"){ (e.cuff ? cuffHub : hubStep)(e, dt);
     } else if (e.hub){ hubCarry(e);
     } else if (e.kind === "mover"){
       var ox = e.x, oy = e.y, u; e.t += dt; u = (1 - Math.cos(e.t / e.per * 6.283)) / 2; e.x = e.bx + e.mx * u; e.y = e.by + e.my * u;
@@ -1339,7 +1343,7 @@ function floats(dt){
   });
 }
 // a rib bridge's top edge at world x
-function ribY(e, x){ return e.pts ? curveY(e, x) : e.y - Math.sin(clamp((x - e.x) / e.w, 0, 1) * Math.PI) * e.hgt; }
+function ribY(e, x){ return e.fib ? fibY(e, x) : e.pts ? curveY(e, x) : e.y - Math.sin(clamp((x - e.x) / e.w, 0, 1) * Math.PI) * e.hgt; }
 function onDisc(){
   var ty = Math.floor((P.y + 2) / T), a = tileAt(Math.floor((P.x - 4) / T), ty) === 9, b = tileAt(Math.floor((P.x + 4) / T), ty) === 9;
   if (!a && !b) return null;
@@ -1347,10 +1351,10 @@ function onDisc(){
 }
 function boing(e){ P.vy = -SPRING; P.ground = false; P.coy = 0; P.jbuf = 0; e.sq = 1; SFX.play("boing"); for (var i = 0; i < 6; i++) puff(P.x, P.y, "#9fe8f4"); }
 function landFloat(oldB, l, r, was){
-  for (var q = 0; q < LV.ents.length; q++){ var b = LV.ents[q]; if (b.kind !== "rib" || (b.cut && P.x < b.cut) || P.x < b.x || P.x > b.x + b.w || (b.under && P.roll > 0 && was !== b)) continue;
+  for (var q = 0; q < LV.ents.length; q++){ var b = LV.ents[q]; if (b.kind !== "rib" || b.off || (b.cut && P.x < b.cut) || P.x < b.x || P.x > b.x + b.w || (b.under && P.roll > 0 && was !== b)) continue;
     var sy = ribY(b, P.x); if (P.y >= sy - (was === b ? 6 : 0) && oldB <= sy + 6){ P.y = sy; P.vy = 0; P.ground = true; P.on = b; return true; } }
   for (var i = 0; i < LV.ents.length; i++){ var e = LV.ents[i];
-    if ((e.kind !== "mover" && e.kind !== "slab") || e.gone > 0 || r < e.x || l > e.x + e.n * T || oldB > e.y + 3 || P.y < e.y) continue;
+    if ((e.kind !== "mover" && e.kind !== "slab") || e.gone > 0 || e.off || r < e.x || l > e.x + e.n * T || oldB > e.y + 3 || P.y < e.y) continue;
     P.y = e.y; P.vy = 0; P.ground = true; P.on = e;
     if (e.kind === "slab" && !e.shake){ e.shake = .75; SFX.play("clack"); }
     if (e.m === "spring" && e.k >= 1){ boing(e); P.sprung = true; }
@@ -1415,6 +1419,7 @@ function tileAt(tx, ty){
   if (tx < 0 || tx >= LV.cols) return 1;
   if (ty < 0 || ty >= LV.rows) return 0;
   var v = LV.g[ty * LV.cols + tx];
+  if (v >= 32) return abTile(v);                          // 2-2: solid in some layers of the wall only
   if (v === 5) return tx - LV.bx0 < S.bridgeN ? 5 : 0;
   if (v === 6) return S.doorK >= .999 ? 0 : 6;
   return v;
@@ -1656,7 +1661,7 @@ function drawPools(cam){                                         // plunge pools
   });
 }
 function drawFloat(e, cam){
-  if (e.m){ drawMus(e, cam); return; } if (e.hub){ drawPelvWalk(e, cam); return; }
+  if (e.m){ drawMus(e, cam); return; } if (e.hub){ if (!e.hub.cuff) drawPelvWalk(e, cam); return; }
   var x = snap(e.x - cam), y = snap(e.y), w = e.n * T;
   if (e.kind === "mover" && dental()){ drawBrush(e, x, y, w); return; }
   if (femur()){ drawFemPiece(e, x, y); return; } if (fora()){ drawForaLedge(e, x, y); return; }
@@ -1983,7 +1988,7 @@ function drawMotes(){
 function shadow(x, y, r){ g.fillStyle = "rgba(10,24,10,.32)"; g.beginPath(); g.ellipse(x, y, r, 1.6, 0, 0, 7); g.fill(); }
 function buildLevelArt(){
   if (LV.id === "vault"){ LVC = vaultArt(); return; }
-  if (LV.id === "mm"){ LVC = musArt(); return; }
+  if (LV.id === "mm"){ LVC = musArt(); return; } if (cuff()){ LVC = cuffArt(); return; } if (abw()){ LVC = mk(4, 4); ABC = { t:0, map:{} }; LV.rect = null; ["ab0", "ab1", "ab2", "ab0m", "ab1m", "ab2m", "abF0", "abF1", "abF2", "abF0m", "abF1m", "abF2m"].forEach(function(k){ BG[k] = null; }); return; }
   if (LV.theme === "boss"){ LVC = mk(W * RS, H * RS); return; }
   var rnd = mulberry(42), c = mk(LV.cols * T * RS, LV.rows * T * RS), x = c.getContext("2d");
   x.scale(RS, RS); x.lineCap = "round"; x.lineJoin = "round";
@@ -2503,7 +2508,7 @@ function step(dt){
   if (P.rollCD > 0) P.rollCD -= dt;
   P.jbuf = pressed("jump") ? .12 : Math.max(0, P.jbuf - dt);
   P.rbuf = pressed("roll") ? .1 : Math.max(0, P.rbuf - dt);
-  var upTap = pressed("up");
+  var upTap = pressed("up"); if (abw()){ if (upTap) abSwitch(-1); if (pressed("down")) abSwitch(1); }
   P.prevBottom = P.y; if (P.slow > 0) P.slow -= dt; if (S.quake > 0) S.quake -= dt;
   floats(dt); if (LV.rumble) rumbleStep(dt); if (LV.stones.length) stoneStep(dt); if (LV.chase.length) chaseStep(dt);
 
@@ -2572,6 +2577,7 @@ function moveY(dt){
       }
     }
     if (!P.ground) landFloat(oldB, l, r, was);
+    if (abw()) fibSnap(oldB);
   } else {
     var ty2 = Math.floor((P.y - ph()) / T);
     for (tx = Math.floor(l / T); tx <= Math.floor(r / T); tx++) if (solidAt(tx, ty2)){ P.y = (ty2 + 1) * T + ph(); P.vy = 0; break; }
@@ -2645,7 +2651,7 @@ function ribGuardStep(e, dt){
 function afterMove(dt){
   if (S.boss) bossStep(dt);
   if (S.arrows.length) arrowsStep(dt);
-  if (dental()) dentStep(); if (fora()) foraStep();
+  if (dental()) dentStep(); if (cuff()) cuffStep(dt); if (abw()) abStep(dt); if (fora()) foraStep();
   LV.zones.forEach(function(z){ if (!z.on && P.x > z.x * T && S.mode === "play" && S.bannerT <= 0){ z.on = true; banner(z.t, z.s); S.bannerT = 2.8; } });
   LV.ents.forEach(function(e){
     if (!e.alive){ if (e.dead){ e.dvy += GRAV * dt; e.y += e.dvy * dt; e.x += e.dvx * dt; } return; }
@@ -2717,7 +2723,7 @@ function afterMove(dt){
     }
   });
   var pl = S.mode === "play" && nearPlinth(), nd = S.mode === "play" && nearDoor();
-  hint(pl && S.bridgeN === 0 && S.bridgeT < 0 ? "Press " + actKeys("up") + " to read the plinth" : nd ? "Press " + actKeys("up") + " to read the door" : pelvis() && S.mode === "play" && nearLever() ? "Press " + actKeys("up") + " to turn the joint" : fora() && nearOpen() ? "Press " + actKeys("up") + " to go in" : S.boss ? bossHint() : "");
+  hint(pl && S.bridgeN === 0 && S.bridgeT < 0 ? "Press " + actKeys("up") + " to read the plinth" : nd ? "Press " + actKeys("up") + " to read the door" : pelvis() && S.mode === "play" && nearLever() ? "Press " + actKeys("up") + " to turn the joint" : cuff() && S.mode === "play" && nearLever() ? cuffHint() : fora() && nearOpen() ? "Press " + actKeys("up") + " to go in" : S.boss ? bossHint() : "");
   if (S.promptK && (nd || S.hintT)) $("prompt").classList.remove("on"); else if (S.promptK) $("prompt").classList.add("on");
   if (P.y > LV.rows * T + 30) pitfall();
   if (P.x >= LV.exitX && P.ground && S.mode === "play"){ S.mode = "exit"; S.exitT = 0; P.vx = 0; P.roll = 0; finishLevel(); }
@@ -2816,6 +2822,8 @@ function render(){
   else if (dental()) drawDentBack();
   else if (pelvis()) drawPelvBack();
   else if (femur()) drawFemBack();
+  else if (cuff()) drawCuffBack(cam);
+  else if (abw()) drawAbBack(cam);
   else if (fora()) drawForaBack();
   else if (LV.theme === "ribs"){ tileBg(BG.rFar, .15); drawHeart(); tileBg(BG.rMid, .4); drawShafts(); tileBg(BG.rNear, .7); }
   else { g.drawImage(BG.sky, 0, 0, W, H); tileBg(BG.far, .15); tileBg(BG.mid, .4); drawShafts(); tileBg(BG.near, .7); }
@@ -2826,8 +2834,8 @@ function render(){
   if (S.boss && S.boss.z > 1){ var bz = S.boss.z; g.setTransform(RS * bz, 0, 0, RS * bz, (shx - S.boss.L * bz) * RS, (shy - (H * bz - H)) * RS); }
   else g.setTransform(RS, 0, 0, RS, shx * RS, (shy - camY) * RS);                                       // from here the level itself
   if (S.jas && S.jas.behind > 0) drawJasper(cam);   // on the hidden path behind the tree line
-  if (LV.theme === "muscle") drawMusFront(cam); if (pelvis()) drawPelvFront(cam); if (femur()) drawFemFront(cam); if (fora()) drawForaFront(cam);
-  g.drawImage(LVC, cam * RS, camY * RS, W * RS, H * RS, 0, camY, W, H); if (LV.chase.length) drawSecs(cam); if (fora()) drawForaWorld(cam);
+  if (LV.theme === "muscle") drawMusFront(cam); if (pelvis()) drawPelvFront(cam); if (cuff()) drawCuffFront(cam); if (femur()) drawFemFront(cam); if (fora()) drawForaFront(cam);
+  if (abw()) drawAbWall(cam, camY); else g.drawImage(LVC, cam * RS, camY * RS, W * RS, H * RS, 0, camY, W, H); if (LV.chase.length) drawSecs(cam); if (fora()) drawForaWorld(cam);
   if (LV.id === "tut") drawDoor(cam);
   if (inVault){
     drawVaultDoor(cam);
@@ -2857,10 +2865,10 @@ function render(){
     if (e.m && e.kind === "mover"){ if (sx < W + 60 && sx > -(e.nn + 6) * T) drawFloat(e, cam); return; }
     if (e.kind === "mover" || e.kind === "slab"){ if (sx < W && sx > -80) drawFloat(e, cam); return; }
     if (e.kind === "mdisp" || e.kind === "mgate"){ if (sx > -110 && sx < W + 70) drawMusEnt(e, cam); return; }
-    if (e.kind === "hub" || e.kind === "lever"){ drawPelvEnt(e, cam); return; }
+    if (e.kind === "hub" || e.kind === "lever"){ (cuff() ? drawCuffEnt : drawPelvEnt)(e, cam); return; }
     if (e.kind === "disc"){ if (sx < W && sx > -80) drawDisc(e, cam); return; }
     if (e.kind === "chomp"){ if (sx < W + 30 && sx > -30) (fora() ? drawBoneGate : drawChomp)(e, cam); return; }
-    if (e.kind === "rib"){ if (sx < W && sx > -e.w) drawRib(e, cam); return; }
+    if (e.kind === "rib"){ if (e.fib) return; if (sx < W && sx > -e.w) drawRib(e, cam); return; }
     if (e.form){ if (sx > -190 && sx < W + 120) drawDfoe(e, cam); return; }
     if (e.lv && e.up < 1){ if (sx > -30 && sx < W + 30) drawRise(e, sx); return; }
     if (sx < -30 || sx > W + 30) return;
@@ -2915,8 +2923,8 @@ function render(){
   if (S.rocks.length) drawRocks(cam);
   drawBossFront();
   g.setTransform(RS, 0, 0, RS, 0, 0);
-  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (dental()){ drawDentFront(cam); tileBg(BG.dTop, 1.15, 0); } else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle" && !pelvis() && !femur() && !fora()){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
-  if (S.chart) drawDentChart(); if (fora()) drawForaTop(cam);
+  drawMotes(); if (LV.theme === "cave" && !inVault) tileBg(BG.cTop, 1.1, 0); else if (LV.theme === "ribs") tileBg(BG.rTop, 1.15, 0); else if (dental()){ drawDentFront(cam); tileBg(BG.dTop, 1.15, 0); } else if (!inVault && LV.theme !== "spine" && LV.theme !== "peaks" && LV.theme !== "boss" && LV.theme !== "muscle" && !pelvis() && !femur() && !fora() && !cuff() && !abw()){ tileBg(BG.fg, 1.3); tileBg(BG.canopy, 1.1, -2); } g.drawImage(BG.vig, 0, 0, W, H);
+  if (S.chart) (cuff() ? drawCuffChart : abw() ? drawAbChart : drawDentChart)(); if (cuff()) drawSits(); if (abw()) drawAbHud(cam); if (fora()) drawForaTop(cam);
   if (S.portal > 0){ // the rift the radiographer falls through
     var pr = S.portal, px0 = LV.start.x - cam;
     g.fillStyle = "rgba(160,230,255," + pr * .35 + ")"; g.beginPath(); g.ellipse(px0, 28, 26 * pr + 4, 9 * pr + 2, 0, 0, 7); g.fill();
@@ -3491,8 +3499,8 @@ function drawDoor(cam){
 var VO = { buf:{}, loading:false };
 function loadVO(){
   if (VO.loading || !TUT_VOICE || !SFX.ensure() || !window.fetch) return; VO.loading = true;
-  ["f", "fight", "mus", "dent", "warden"].forEach(function(gk){
-    var u = gk === "fight" ? ASSETS.fight_voice : gk === "mus" ? ASSETS.muscle_voice : gk === "dent" ? ASSETS.dent_voice : gk === "warden" ? ASSETS.warden_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
+  ["f", "fight", "mus", "dent", "warden", "cuff", "abwall"].forEach(function(gk){
+    var u = gk === "fight" ? ASSETS.fight_voice : gk === "mus" ? ASSETS.muscle_voice : gk === "dent" ? ASSETS.dent_voice : gk === "cuff" ? ASSETS.cuff_voice : gk === "abwall" ? ASSETS.abwall_voice : gk === "warden" ? ASSETS.warden_voice : ASSETS["tut_voice_" + gk]; if (!u) return;
     fetchMedia(u)
       .then(function(b){ return new Promise(function(ok, no){ SFX.ctx.decodeAudioData(b, ok, no); }); })
       .then(function(buf){ VO.buf[gk] = buf; }).catch(function(){});
@@ -3502,10 +3510,10 @@ function heroPort(){ return ASSETS.port_hero || ""; }
 // bark(id): play one line; resolves when it is done. An "optional" line is dropped if another is playing.
 function bark(id, optional){
   return new Promise(function(res){
-    var fv = FIGHT_VOICE && FIGHT_VOICE[id], mv = LV.id === "mm" && MUSV && MUSV[id], dv = DENTV && DENTV[id], wv = WWV && WWV[id], L = mv || fv || dv || wv || TUT_VOICE && TUT_VOICE[id];
+    var fv = FIGHT_VOICE && FIGHT_VOICE[id], mv = LV.id === "mm" && MUSV && MUSV[id], dv = DENTV && DENTV[id], wv = WWV && WWV[id], cv = CUFFV && CUFFV[id], av = ABV && ABV[id], L = mv || fv || dv || wv || cv || av || TUT_VOICE && TUT_VOICE[id];
     if (!L || (optional && S.bark) || (S.tut && !tutLive())){ res(); return; }
     if (S.bark) barkEnd();
-    var gk = "f", seg = L[gk], buf = VO.buf[mv ? "mus" : fv ? "fight" : dv ? "dent" : wv ? "warden" : gk], d = seg ? seg[1] : 0, node = null;
+    var gk = "f", seg = L[gk], buf = VO.buf[mv ? "mus" : fv ? "fight" : dv ? "dent" : wv ? "warden" : cv ? "cuff" : av ? "abwall" : gk], d = seg ? seg[1] : 0, node = null;
     if (buf && SFX.on && seg){
       node = SFX.ctx.createBufferSource(); node.buffer = buf; node.connect(SFX.ctx.destination);
       node.start(0, seg[0], seg[1]); MUS.duck(true);
@@ -4158,6 +4166,87 @@ var FOSSIL = {
   dn_condyle:["OPG", "OPG, close up: the patient’s left jaw joint. The front is on the left.", "An OPG shows the jaw joint too. Which part of the mandible is glowing?", ["Condyle", "Coronoid process", "Angle of the mandible", "Body of the mandible"],
     { "Coronoid process":"the thinner point of bone in front of it", "Angle of the mandible":"the corner at the bottom of the jaw, near the ear", "Body of the mandible":"the part that holds the lower teeth" }, "It’s the rounded top that sits in the joint.",
     ["The condyle fits under the skull at the temporomandibular joint (TMJ), just in front of the ear.", "When you open wide, it turns and then slides forward."]],
+  // 2-1 the rotator cuff (World 2: muscles)
+  cf_ss1:["MRI", "MRI: left shoulder, one coronal slice. The outside of the arm is on the right.", "Its tendon runs over the top of the ball. Which muscle is glowing?", ["Supraspinatus", "Infraspinatus", "Subscapularis", "Deltoid"],
+    { Infraspinatus:"on the back of the scapula, below its spine", Subscapularis:"on the front of the scapula", Deltoid:"the outer muscle, just under the skin" }, "The glowing one is the first S of SITS, and it sits above the spine of the scapula.",
+    ["Supraspinatus passes under the acromion to the greater tubercle of the humerus.", "It helps raise the arm out to the side. Its tendon is the one in the cuff that tears most often."]],
+  cf_sc1:["MRI", "MRI: left shoulder of a child, one sagittal slice through the scapula. The front is on the left.", "The scapula makes a Y shape here. Which muscle is glowing, in front of it?", ["Subscapularis", "Infraspinatus", "Supraspinatus", "Teres minor"],
+    { Infraspinatus:"behind the scapula, on the right of this image", Supraspinatus:"on top, sitting in the arms of the Y", "Teres minor":"at the back, along the lateral border" }, "Sub means under. This one is hidden on the front of the scapula.",
+    ["Subscapularis fills the front surface of the scapula, facing the ribs.", "It’s the only rotator cuff muscle at the front, and it turns the arm inward."]],
+  cf_is1:["MRI", "MRI: shoulder, one sagittal slice through the scapula. The front is on the left.", "This muscle is behind the scapula, just below its spine. Which one is it?", ["Infraspinatus", "Supraspinatus", "Subscapularis", "Teres major"],
+    { Supraspinatus:"above the spine of the scapula", Subscapularis:"in front of the scapula", "Teres major":"much lower down, below teres minor" }, "Infra means below.",
+    ["Infraspinatus fills the hollow below the spine of the scapula.", "It turns the arm outward and helps hold the ball in the socket."]],
+  cf_ss2:["MRI", "MRI: right shoulder, one axial slice near the top. The front is at the top.", "This slice is high up, above the joint. Which muscle fills the space in front of the scapular spine?", ["Supraspinatus", "Subscapularis", "Infraspinatus", "Teres minor"],
+    { Subscapularis:"in front of the scapula, nearer the ribs", Infraspinatus:"behind the scapular spine, and lower down", "Teres minor":"well below this slice" }, "The glowing one is the highest of the four.",
+    ["Supraspinatus lies in the supraspinous fossa, between the coracoid process and the spine of the scapula here.", "On axial slices it’s the first of the four you meet, scrolling down from the top."]],
+  cf_sc2:["MRI", "MRI: right shoulder, one axial slice through the ball and socket. The front is at the top.", "One big muscle runs across the front of the scapula to the ball. Which is it?", ["Subscapularis", "Infraspinatus", "Teres minor", "Deltoid"],
+    { Infraspinatus:"behind the scapula, lower in this image", "Teres minor":"at the back too, and a little lower down", Deltoid:"the outer layer, wrapped round the ball" }, "Only one of the four is at the front.",
+    ["Subscapularis attaches to the lesser tubercle, at the front of the humerus.", "It pulls the front of the ball towards the middle of the body, so the arm turns inward."]],
+  cf_tm1:["MRI", "MRI: shoulder, one sagittal slice through the scapula. The front is on the left.", "Behind the edge of the scapula, just under infraspinatus. Which small muscle is glowing?", ["Teres minor", "Teres major", "Supraspinatus", "Subscapularis"],
+    { "Teres major":"the bigger one below it, under the bright line", Supraspinatus:"on top, above the spine of the scapula", Subscapularis:"in front of the scapula" }, "The glowing one is the T of SITS.",
+    ["Teres minor lies along the lateral border of the scapula, right beside infraspinatus.", "Its tendon goes to the greater tubercle and blends with the joint capsule."]],
+  cf_tmaj:["MRI", "MRI: shoulder, one sagittal slice through the scapula. The front is on the left.", "Careful! This one is below teres minor, and it is not in the rotator cuff. What is it?", ["Teres major", "Teres minor", "Infraspinatus", "Subscapularis"],
+    { "Teres minor":"the smaller one above, on the other side of the bright line", Infraspinatus:"higher up, just below the spine of the scapula", Subscapularis:"in front of the scapula" }, "The glowing one is the bigger of a pair with the same name.",
+    ["Teres major attaches to the front of the humeral shaft, below the joint.", "Its tendon doesn’t blend with the capsule, so it isn’t in the rotator cuff. It turns the arm inward."]],
+  cf_is2:["MRI", "MRI: right shoulder, one axial slice through the ball and socket. The front is at the top.", "This one runs behind the scapula, under the deltoid. Which rotator cuff muscle is it?", ["Infraspinatus", "Subscapularis", "Supraspinatus", "Teres major"],
+    { Subscapularis:"in front of the scapula, higher in this image", Supraspinatus:"above this slice", "Teres major":"lower down, and not in the cuff" }, "The glowing one covers most of the back of the scapula.",
+    ["Infraspinatus pulls the back of the greater tubercle towards the scapula.", "That turns the arm outward: the opposite of subscapularis."]],
+  cf_tm2:["MRI", "MRI: left shoulder, one coronal slice, towards the back. The outside of the arm is on the right.", "A narrow muscle running up to the back of the ball, along the bottom of the cuff. Which one is it?", ["Teres minor", "Infraspinatus", "Teres major", "Subscapularis"],
+    { Infraspinatus:"the bigger one just above it", "Teres major":"below it, heading for the shaft", Subscapularis:"at the front, so not on this slice" }, "The glowing one is the smallest of the four.",
+    ["Teres minor attaches to the lowest part of the greater tubercle, just below infraspinatus.", "Both turn the arm outward."]],
+  cf_ss3:["MRI", "MRI: left shoulder of a child, one sagittal slice through the scapula. The front is on the left.", "Last one! Which muscle sits in the top of the Y?", ["Supraspinatus", "Subscapularis", "Infraspinatus", "Trapezius"],
+    { Subscapularis:"in front of the Y, on the left of this image", Infraspinatus:"behind the Y, on the right", Trapezius:"the thin layer above it, under the skin" }, "Supra means above.",
+    ["On this slice, the spine and coracoid process make the arms of the Y, with supraspinatus between them.", "Radiographers use this view to see all four rotator cuff muscles at once."]],
+  // 2-1, the last stretch: the other muscles round the shoulder (each also asks where it attaches: CATT in src/cuff.js)
+  cg_delt:["MRI", "MRI: right shoulder, one axial slice near the top. The front is at the top.", "This muscle caps the shoulder, just under the skin. The front part is glowing. What is it called?", ["Deltoid", "Pectoralis major", "Supraspinatus", "Trapezius"],
+    { "Pectoralis major":"further in, on the right of this image, across a thin dark gap", Supraspinatus:"deeper, behind the ball", Trapezius:"nearer the neck, so not on this slice" }, "It’s named after a triangle, the Greek letter delta.",
+    ["The deltoid wraps round the front, side and back of the shoulder.", "It takes over from supraspinatus to raise the arm out to the side."]],
+  cg_trap:["MRI", "MRI: shoulder, one sagittal slice through the scapula. The front is on the left.", "This flat muscle lies above supraspinatus and runs down to the spine of the scapula. What is it?", ["Trapezius", "Deltoid", "Levator scapulae", "Infraspinatus"],
+    { Deltoid:"below the spine of the scapula at the back, near the outside", "Levator scapulae":"deeper, running from the neck to the top corner of the scapula", Infraspinatus:"behind the scapula, below its spine" }, "Left and right together, they make a kite shape called a trapezium.",
+    ["Trapezius is the outermost muscle of the upper back and neck.", "It shrugs, steadies and turns the scapula."]],
+  cg_pmaj:["MRI", "MRI: chest, one axial slice, right side. The front is at the top.", "This thick muscle covers the front of the chest. Which is it?", ["Pectoralis major", "Pectoralis minor", "Serratus anterior", "Deltoid"],
+    { "Pectoralis minor":"the thinner layer hidden underneath", "Serratus anterior":"wrapped round the side of the ribs", Deltoid:"on the shoulder, above this slice" }, "It’s the bigger of two with the same first name.",
+    ["Pectoralis major is the outer of the two pectoral muscles.", "It pulls the arm across the chest and turns it inward."]],
+  cg_pmin:["MRI", "MRI: chest, one axial slice, right side. The front is at the top.", "This thin muscle hides underneath the big chest muscle, against the ribs. What is it?", ["Pectoralis minor", "Pectoralis major", "Subscapularis", "Latissimus dorsi"],
+    { "Pectoralis major":"the thicker layer on top of it, nearer the skin", Subscapularis:"at the back, in front of the scapula", "Latissimus dorsi":"at the back, under the armpit" }, "It’s the smaller of two with the same first name.",
+    ["Pectoralis minor pulls the scapula forwards and down.", "The axillary vessels run behind it, so it’s a useful landmark on chest and breast scans."]],
+  cg_serr:["MRI", "MRI: chest, one axial slice, right side. The front is at the top.", "This muscle wraps round the side of the ribs, towards the scapula. Which one is it?", ["Serratus anterior", "Latissimus dorsi", "Pectoralis major", "Subscapularis"],
+    { "Latissimus dorsi":"outside it at the back, nearer the skin", "Pectoralis major":"on the front of the chest", Subscapularis:"on the scapula, above this slice" }, "Serratus means toothed like a saw, from the way it starts on the ribs.",
+    ["Serratus anterior lies between the ribs and the scapula.", "It pulls the scapula forwards, as in a punch or a push-up."]],
+  cg_lat:["MRI", "MRI: chest, one axial slice, right side. The front is at the top.", "This one lies just under the skin at the back and side. Which broad back muscle is it?", ["Latissimus dorsi", "Serratus anterior", "Trapezius", "Teres minor"],
+    { "Serratus anterior":"deeper, against the ribs", Trapezius:"nearer the midline of the back", "Teres minor":"up on the scapula, above this slice" }, "Its name means the broadest muscle of the back.",
+    ["Latissimus dorsi sweeps up from the lower back to the humerus.", "It pulls the arm down and back, as in climbing or swimming."]],
+  // 2-2 the abdominal wall
+  ab_ra:["CT", "CT: abdomen, one axial slice. The front is at the top, the patient’s right is on the left.", "This flat strap is at the front, beside the midline. Which muscle is it?", ["Rectus abdominis", "External oblique", "Transversus abdominis", "Psoas major"],
+    {"External oblique": "round at the side, just under the skin fat", "Transversus abdominis": "round at the side, the deepest layer", "Psoas major": "at the back, beside the spine"}, "Its name means the straight muscle of the abdomen.",
+    ["There’s one rectus abdominis each side of the linea alba.", "It bends the trunk forwards, as in a sit-up."]],
+  ab_ta:["CT", "CT: abdomen, one axial slice. The front is at the top, the patient’s right is on the left.", "This is the innermost of the three layers in the flank. What is it?", ["Transversus abdominis", "Internal oblique", "External oblique", "Quadratus lumborum"],
+    {"Internal oblique": "the next layer out, in the middle", "External oblique": "the outermost layer, nearest the skin", "Quadratus lumborum": "at the back, beside the spine"}, "Its fibres run straight across.",
+    ["Transversus abdominis is the deepest of the three flank muscles.", "Only a thin layer of fascia and fat separates it from the peritoneum."]],
+  ab_eo:["CT", "CT: abdomen, one axial slice. The front is at the top, the patient’s right is on the left.", "This is the outermost layer in the flank. Which muscle is it?", ["External oblique", "Internal oblique", "Transversus abdominis", "Rectus abdominis"],
+    {"Internal oblique": "one layer further in", "Transversus abdominis": "two layers further in", "Rectus abdominis": "at the front, beside the midline"}, "The clue is in the first word of its name.",
+    ["External oblique is the layer nearest the skin.", "Its fibres run down and in, like hands in your front pockets."]],
+  ab_io:["CT", "CT: abdomen, one axial slice. The front is at the top, the patient’s right is on the left.", "This is the middle of the three layers in the flank. What is it?", ["Internal oblique", "External oblique", "Transversus abdominis", "Latissimus dorsi"],
+    {"External oblique": "further out, nearest the skin", "Transversus abdominis": "further in, the deepest", "Latissimus dorsi": "on the back, higher up"}, "It lies just inside the external one.",
+    ["Internal oblique is sandwiched between the other two.", "Its fibres run up and in, crossing external oblique’s nearly at right angles."]],
+  ab_la:["CT", "CT: abdomen, one axial slice. The front is at the top, the patient’s right is on the left.", "This thin band joins the two sides at the front. What is it called?", ["Linea alba", "Inguinal ligament", "Rectus abdominis", "Linea aspera"],
+    {"Inguinal ligament": "down in the groin", "Rectus abdominis": "the thick strap on each side of it", "Linea aspera": "a ridge on the back of the femur"}, "It’s Latin for white line.",
+    ["The linea alba is where the flat tendons of both sides meet.", "It has few blood vessels, so surgeons often cut along it."]],
+  ab_ra2:["MRI", "MRI: abdomen, one axial T2 slice. The front is at the top, the patient’s right is on the left.", "Now on MRI: muscle is dark here and fat is bright. Which muscle is glowing?", ["Rectus abdominis", "External oblique", "Internal oblique", "Erector spinae"],
+    {"External oblique": "at the side, the outermost layer", "Internal oblique": "at the side, the middle layer", "Erector spinae": "at the back, beside the spine"}, "It’s the six-pack muscle.",
+    ["Rectus abdominis lies inside a sleeve called the rectus sheath.", "The sheath is made from the flat tendons of the flank muscles."]],
+  ab_eo2:["MRI", "MRI: abdomen, one axial T2 slice. The front is at the top, the patient’s right is on the left.", "Which layer of the flank is this, on the outside?", ["External oblique", "Internal oblique", "Transversus abdominis", "Psoas major"],
+    {"Internal oblique": "the thick layer just inside it", "Transversus abdominis": "the thin layer furthest in", "Psoas major": "at the back, beside the spine"}, "Count inwards from the skin: this is number one.",
+    ["The bright streaks in it are fat between the muscle fibres.", "It comes from the lower eight ribs."]],
+  ab_io2:["MRI", "MRI: abdomen, one axial T2 slice. The front is at the top, the patient’s right is on the left.", "This is the thickest of the three layers here. Which is it?", ["Internal oblique", "External oblique", "Transversus abdominis", "Rectus abdominis"],
+    {"External oblique": "the thinner layer outside it", "Transversus abdominis": "the thinner layer inside it", "Rectus abdominis": "at the front, beside the midline"}, "Count inwards from the skin: this is number two.",
+    ["Internal oblique is often the thickest of the three flank muscles.", "Bright lines of fat mark it off on both sides."]],
+  ab_ta2:["MRI", "MRI: abdomen, one axial T2 slice. The front is at the top, the patient’s right is on the left.", "The last layer in, thin and dark. Which muscle is it?", ["Transversus abdominis", "Internal oblique", "External oblique", "Iliacus"],
+    {"Internal oblique": "the thick layer just outside it", "External oblique": "the outermost layer", "Iliacus": "on the inside of the pelvis, lower down"}, "Count inwards from the skin: this is number three.",
+    ["Nerves run between transversus abdominis and internal oblique.", "A TAP block numbs them by putting local anaesthetic into that plane."]],
+  ab_all:["MRI", "MRI: abdomen, one axial T2 slice. The front is at the top, and this is the patient’s left side.", "All three layers are glowing. What are they, from the skin inwards?", ["External oblique, internal oblique, transversus abdominis", "Internal oblique, external oblique, transversus abdominis", "Transversus abdominis, internal oblique, external oblique", "External oblique, transversus abdominis, internal oblique"],
+    {}, "External on the outside, internal inside it, then the one that goes straight across.",
+    ["External, internal, transversus: the same order on both sides, on CT and on MRI.", "The muscles thin into flat tendons at the front, which wrap around rectus abdominis."]],
   // 1-8 the giant's pelvis
   pv_crest:["X-ray", "X-ray: pelvis, AP view, close up. The patient’s right is on the left.", "Which part of the ilium is glowing?", ["Iliac crest", "Iliac fossa", "Ischial spine", "Superior pubic ramus"],
     { "Iliac fossa":"the smooth hollow below the glowing edge", "Ischial spine":"much lower down, a small point beside the pelvic opening", "Superior pubic ramus":"the bar of bone at the front, near the midline" }, "It’s the ridge you’re about to climb. Put your hands on your hips and you’re touching it.",
@@ -4363,7 +4452,7 @@ function drawFoe(cx, kind){
 }
 var QZ = null, BAG = [];
 function nextQuestion(){
-  var bank = dental() ? DBANK : pelvis() ? PBANK : femur() ? FBANK : fora() ? FOBANK : QBANK; if (!BAG.length || BAG.of !== bank){ BAG = shuffle(bank); BAG.of = bank; }
+  var bank = dental() ? DBANK : pelvis() ? PBANK : femur() ? FBANK : fora() ? FOBANK : cuff() ? CBANK : abw() ? ABANK : QBANK; if (!BAG.length || BAG.of !== bank){ BAG = shuffle(bank); BAG.of = bank; }
   return BAG.pop();
 }
 // ctx.kind: "bridge" (retry until right) or "foe" (one answer: right defeats it, wrong costs a heart)
@@ -4371,8 +4460,8 @@ function openQuiz(q, ctx){
   if (q.mus){ openMus(q, ctx); return; }
   if (q.steps){                                          // several bones on one image, asked in turn
     ctx.set = q; ctx.i = ctx.i || 0; var last = ctx.i === q.steps.length - 1;
-    q = Object.assign({}, q, q.steps[ctx.i], { steps:null, kick:q.kick + " · BONE " + (ctx.i + 1) + " OF " + q.steps.length });
-    if (!last) q.go = "Next bone";
+    q = Object.assign({}, q, q.steps[ctx.i], { steps:null, kick:q.steps[ctx.i].kick || q.kick + " · BONE " + (ctx.i + 1) + " OF " + q.steps.length });
+    if (!last) q.go = ctx.set.steps[ctx.i].go || "Next bone";
   }
   QZ = { q:q, ctx:ctx, tries:0, done:false, right:false };
   S.mode = "quiz"; if (!S.tut) MUS.duck(true); hint(""); KEY = {}; PAD = {};
@@ -4394,7 +4483,7 @@ function openQuiz(q, ctx){
   setTimeout(function(){ box.firstChild.focus({ preventScroll:true }); }, 30);
 }
 function esc(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
-function theBone(o){                                     // "The femur", "A rib", "C5", "The axis (C2)"
+function theBone(o){ if (cuff() || abw()) return o;                                     // "The femur", "A rib", "C5", "The axis (C2)"
   if (/^[CTLS]\d/.test(o)) return o;
   if (/^\d\d/.test(o)) return "Tooth " + o; if (/^Quadrant/.test(o)) return o;
   return (/^rib$|vertebra$|^sesamoid|^thoracic/i.test(o) ? "A " : "The ") + o.charAt(0).toLowerCase() + o.slice(1);
@@ -4409,7 +4498,7 @@ function answer(b){
     all.forEach(function(x){ if (x !== b) x.disabled = true; });
     var ex = Array.isArray(q.explain) ? q.explain : [q.explain];
     $("qFb").innerHTML = '<b class="y">Correct: ' + esc(q.answer) + "</b><ul>" + ex.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
-    $("qGo").innerHTML = foe ? "Defeat the " + esc(FOES[QZ.ctx.e.skin || QZ.ctx.e.kind].name) + " &#9654;" : esc(QZ.ctx.e && QZ.ctx.e.form ? "Defeat the " + DFOE[QZ.ctx.e.form].name : q.go || "Rebuild the bridge") + " &#9654;";
+    $("qGo").innerHTML = foe ? "Defeat the " + esc(FOES[QZ.ctx.e.skin || QZ.ctx.e.kind].name) + " &#9654;" : esc(QZ.ctx.set && QZ.ctx.i < QZ.ctx.set.steps.length - 1 ? q.go : QZ.ctx.e && QZ.ctx.e.form ? "Defeat " + (/^(Flexing|Sit-Up|Major) /.test(DFOE[QZ.ctx.e.form].name) ? "" : "the ") + DFOE[QZ.ctx.e.form].name : q.go || "Rebuild the bridge") + " &#9654;";
     $("qGo").hidden = false; $("qGo").focus({ preventScroll:true }); if (boss) bossRight();
   } else if (boss){
     QZ.done = true; SFX.play("wrong"); bossWrong();
@@ -4434,7 +4523,7 @@ function closeQuiz(){
   if (z.ctx.set && z.ctx.i < z.ctx.set.steps.length - 1){ z.ctx.i++; openQuiz(z.ctx.set, z.ctx); return; }
   if (z.ctx.kind === "boss"){ if (S.boss) bossAfter(z.right); return; }
   if (z.ctx.kind === "door"){ S.doorT = 0; SFX.play("grind"); SFX.play("magic"); say_live("The carved door opens"); return; }
-  if (z.ctx.kind === "xskel"){ var frm = z.ctx.e.form; if (frm) dfoeBreak(z.ctx.e); else crumble(z.ctx.e); LV.ents.forEach(function(q){ if (q.kind === "gate" && q.quiz === z.ctx.e.quiz){ q.open = true; SFX.play("grind"); } }); if (z.ctx.e.lv){ S.named++; if (z.tries === 1) S.first++; S.cp = { x:P.x, y:P.y }; hud(); if (S.named === LV.films) banner("ALL IMAGES NAMED", S.first + " of " + LV.films + " first time"); } say_live(frm ? DFOE[frm].end : "The skeleton crumbles into a pile of bones"); if (dental() && z.ctx.e.quiz) bark(z.ctx.e.quiz.replace("ff_dn_", "dt_")); return; }
+  if (z.ctx.kind === "xskel"){ var frm = z.ctx.e.form; if (frm) dfoeBreak(z.ctx.e); else crumble(z.ctx.e); LV.ents.forEach(function(q){ if (q.kind === "gate" && q.quiz === z.ctx.e.quiz){ q.open = true; SFX.play("grind"); } }); if (z.ctx.e.lv){ S.named++; if (z.tries === 1) S.first++; S.cp = { x:P.x, y:P.y }; hud(); if (S.named === LV.films) banner("ALL IMAGES NAMED", S.first + " of " + LV.films + " first time"); } say_live(frm ? DFOE[frm].end : "The skeleton crumbles into a pile of bones"); if (dental() && z.ctx.e.quiz) bark(z.ctx.e.quiz.replace("ff_dn_", "dt_")); if (cuff() && z.ctx.e.quiz) cuffNamed(z.ctx.e.quiz); if (abw() && z.ctx.e.quiz) abNamed(z.ctx.e.quiz); return; }
   if (z.ctx.kind === "bridge"){
     S.bridgeT = 0; S.bridgeN = 0;
     if (z.tries === 1) unlock("pick");
@@ -4472,6 +4561,8 @@ var MARKERS = [
   { id:"nerve", title:"What a Nerve!", sub:"Beat the Wild Warden and won the Acorn of Revelation", img:"mNerve", hide:true },
   { id:"marrow", title:"A Marrow Victory", sub:"Beat Katrina Stone and the Marrow Master", img:"mMarrow" },
   { id:"muscle", title:"Muscle Memory", sub:"Finished the Muscle Mayhem tutorial: What’s in a Name?", img:"mMuscle" },
+  { id:"cuff", title:"Off the Cuff", sub:"Cleared Muscle Mayhem: Rotator Cuff Chaos", img:"mCuff" },
+  { id:"six", title:"Gut Feeling", sub:"Cleared Muscle Mayhem: Six-Pack Attack", img:"mSix" },
   { id:"picture", title:"Picture Perfect", sub:"Named every image in a level first time", img:"mFilm" }
 ];
 var MARKIMG = {};
@@ -4479,7 +4570,7 @@ function marks(){ return MARKERS.filter(function(m){ return !m.hide || S.unlocke
 function hud(pop){ acornHud();
   $("hTok").lastChild.textContent = S.tokens;
   $("hImgCell").hidden = !LV.films; $("hImg").textContent = (S.named || 0) + "/" + LV.films;
-  $("hPage").parentNode.hidden = $("hTok").parentNode.hidden = LV.theme === "boss"; if (LV.id === "mm") $("hPage").parentNode.hidden = true; $("hWorld").textContent = LV.id === "mm" ? "MUSCLE MAYHEM" : "FOSSIL FALLS"; $("hImgCell").firstChild.textContent = LV.id === "mm" ? "MUSCLES" : "IMAGES"; $("hPage").textContent = Object.keys(S.pages).length + "/" + LV.pageTotal;
+  $("hPage").parentNode.hidden = $("hTok").parentNode.hidden = LV.theme === "boss"; if (LV.id === "mm") $("hPage").parentNode.hidden = true; $("hWorld").textContent = world2() ? "MUSCLE MAYHEM" : "FOSSIL FALLS"; $("hImgCell").firstChild.textContent = LV.id === "mm" ? "MUSCLES" : "IMAGES"; $("hPage").textContent = Object.keys(S.pages).length + "/" + LV.pageTotal;
   var h = $("hHearts"); h.innerHTML = "";
   for (var i = 0; i < 3; i++){ var e = document.createElement("i"); if (i >= S.hearts) e.className = "off"; else if (pop) e.className = "pop"; h.appendChild(e); }
   h.setAttribute("aria-label", S.hearts + " of 3 hearts");
@@ -4820,8 +4911,10 @@ async function startGame(id, from){
     newRun(); S.mode = "intro";
   }
   if (LEVELS[LV.id].boss){ bossLevel(from); return; }
+  if (cuff()){ await Promise.race([Promise.all([loadCuff(), loadMuscles()]), new Promise(function(r){ setTimeout(r, 12000); })]); if (!cuff() || S.mode !== "intro") return; buildLevelArt(); }        // the muscles are painted into the ground
+  if (abw()){ await Promise.race([loadAb(), new Promise(function(r){ setTimeout(r, 12000); })]); if (!abw() || S.mode !== "intro") return; buildLevelArt(); }
   P.ground = true; await fade(0);
-  S.portal = 0; S.mode = "play"; banner("FOSSIL FALLS", LV.id + "  " + LV.name); MUS.track(LV.theme); if (dental()) loadVO();
+  S.portal = 0; S.mode = "play"; banner(world2() ? "MUSCLE MAYHEM" : "FOSSIL FALLS", LV.id + "  " + LV.name); MUS.track(LV.theme); if (dental() || cuff() || abw()) loadVO();
 }
 // "An Unwelcome Visitor": Katrina on her crag, Dr Dissection through a portal (after Fossil Falls 1-3)
 async function visitorCutscene(){
@@ -4836,15 +4929,15 @@ async function finishLevel(){
   await after(1.4);
   var id = LV.id, lv = LEVELS[id], nx = lv.next;
   if (id === "1-3"){ await fade(1); await visitorCutscene(); S.fadeTo = .2; }             // then on to 1-4
-  if (id === "1-10"){ S.reached["1-11"] = S.gateMet = true; save("reached", S.reached); save("gate", true); await fade(1); if (await gateCutscene() === "quit" || LV.id !== id) return; S.fadeTo = .2; }               // the optional boss, or on to 1-11
+  if (id === "1-10"){ S.reached["1-11"] = S.gateMet = true; save("reached", S.reached); save("gate", true); if (!gateShut()){ await fade(1); if (await gateCutscene() === "quit" || LV.id !== id) return; S.fadeTo = .2; } }               // the optional boss, or on to 1-11
   if (nx && !(S.reached[nx])){ S.reached[nx] = true; save("reached", S.reached); }
   unlock(lv.mark); if (S.first === LV.films) unlock("picture"); if (!S.wrong && S.asked) unlock("correct");
   var t = Math.round(S.time), mm = Math.floor(t / 60), ss = ("0" + t % 60).slice(-2);
-  $("endT").textContent = "Level cleared!"; $("eSub").textContent = "FOSSIL FALLS · " + id + " " + LV.name.toUpperCase();
+  $("endT").textContent = "Level cleared!"; $("eSub").textContent = (lv.world ? "MUSCLE MAYHEM · " : "FOSSIL FALLS · ") + id + " " + LV.name.toUpperCase();
   $("eStats").innerHTML = [["IMAGES FIRST TIME", S.first + "/" + LV.films], ["TOKENS", S.tokens + "/" + LV.totalTok], ["ATLAS PAGES", Object.keys(S.pages).length + "/2"], ["ENEMY QUIZZES", S.beaten + "/" + S.asked], ["KNOCK-OUTS", S.kos]].concat(id === "1-10" ? [["WRONG TURNS", S.turns]] : [], [["TIME", mm + ":" + ss]])
     .map(function(s){ return "<div><span>" + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
   $("eMarks").innerHTML = marks().map(function(m){ return '<div class="' + (S.unlocked[m.id] ? "on" : "") + '"><img alt="" src="' + MARKIMG[m.id] + '">' + m.title + "</div>"; }).join("");
-  $("eNext").textContent = nx ? "Next: " + nx + " " + LEVELS[nx].name + ". " + LEVELS[nx].about + "." : "That's all of Fossil Falls. The next world is still being charted.";
+  $("eNext").textContent = nx ? "Next: " + nx + " " + LEVELS[nx].name + ". " + LEVELS[nx].about + "." : lv.world ? "The rest of Muscle Mayhem is still being charted." : "That's all of Fossil Falls. The next world is still being charted.";
   $("eAgain").innerHTML = nx ? "Next level &#9654;" : "Play again &#9654;"; S.after = nx || id;
   S.mode = "end"; $("end").classList.add("on");
   setTimeout(function(){ $("eAgain").focus({ preventScroll:true }); }, 30);
@@ -4858,10 +4951,10 @@ function showTitle(){
 // levels already reached can be started straight from the title screen
 function levelPicker(){
   $("tLv").innerHTML = ""; Object.keys(LEVELS).forEach(function(id, i){
-    if (LEVELS[id].boss && !S.unlocked.marrow && !S.reached[id]) return;
-    var b = document.createElement("button"), prev = LEVELS[Object.keys(LEVELS)[i - 1]], open = !i || !!S.reached[id] || !!S.unlocked[prev.mark]; b.textContent = id; b.disabled = !open; b.title = open ? LEVELS[id].name + ": " + LEVELS[id].about : "Clear the level before it first";
+    if (LEVELS[id].world ? !S.reached[id] && !(id === "2-1" && S.reached.w2) : LEVELS[id].boss && !S.unlocked.marrow && !S.reached[id]) return;
+    var b = document.createElement("button"), prev = LEVELS[Object.keys(LEVELS)[i - 1]], open = !i || !!LEVELS[id].world || !!S.reached[id] || !!S.unlocked[prev.mark]; b.textContent = id; b.disabled = !open; b.title = open ? LEVELS[id].name + ": " + LEVELS[id].about : "Clear the level before it first";
     b.setAttribute("aria-label", "Level " + id + ", " + b.title); b.onclick = function(){ startGame(id); }; $("tLv").appendChild(b); });
-  if (S.gateMet){ var wb = document.createElement("button"); wb.textContent = "The Nerve Gate"; wb.title = S.warden ? "Fight the Wild Warden again" : "Challenge the optional boss"; wb.setAttribute("aria-label", "The Nerve Gate: " + wb.title); wb.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); wardenAlone(); } }; $("tLv").appendChild(wb); }
+  if (S.gateMet){ var wb = document.createElement("button"); wb.textContent = "The Nerve Gate"; wb.disabled = gateShut(); wb.title = wb.disabled ? "Closed: Katrina has been beaten" : S.warden ? "Fight the Wild Warden again" : "Challenge the optional boss"; wb.setAttribute("aria-label", "The Nerve Gate: " + wb.title); wb.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); wardenAlone(); } }; $("tLv").appendChild(wb); }
   if (S.unlocked.marrow || S.reached.w2){ var w = document.createElement("button"); w.textContent = "World 2"; w.title = "Muscle Mayhem: What’s in a Name?"; w.setAttribute("aria-label", w.title); w.onclick = function(){ startGame("w2"); }; $("tLv").appendChild(w); }
   if (S.unlockedSecret && FP_TIMING && ASSETS.fp_video){ var f = document.createElement("button"); f.textContent = "The Fine Print"; f.title = "Secret scene"; f.setAttribute("aria-label", "Secret scene: The Fine Print"); f.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); edRun(playSecret); } }; $("tLv").appendChild(f); }
   if (S.lieutSeen && LT_TIMING && ASSETS.lt_video){ var lb = document.createElement("button"); lb.textContent = "Next in Line"; lb.title = "Secret scene"; lb.setAttribute("aria-label", "Secret scene: Next in Line"); lb.onclick = function(){ if (READY && S.mode === "title"){ $("title").classList.remove("on"); edRun(playLieut); } }; $("tLv").appendChild(lb); }
@@ -4927,6 +5020,8 @@ $("bMenu").onclick = function(){ if (S.mode === "quiz" || S.dlg || CINE || VIDC)
 /*__PELVIS_JS__*/
 /*__FEMUR_JS__*/
 /*__FORAMEN_JS__*/
+/*__CUFF_JS__*/
+/*__ABWALL_JS__*/
 /*__GATE_JS__*/
 /*__WARDEN_JS__*/
 /*__ACORN_JS__*/
@@ -5055,6 +5150,11 @@ var IMAGE_CREDITS = [
   ["CT: spine and chest (1-4, 1-6 and 1-11)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0145 (single slices, and combined slices for the ribs, clavicle and T12), case s0329 (coccyx) and case s0790 (C7 and axis). Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   ["X-ray: wrist and hand bones (1-5)", "Adapted from: Häggström M. X-ray of normal hand by dorsoplantar projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["X-ray: trapezium", "Adapted from: Häggström M. X-ray of normal hand by oblique projection.", "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_oblique_projection.jpg", "Wikimedia Commons", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  // Muscle Mayhem 2-2
+  ["CT: abdominal wall muscles and linea alba (2-2)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), cases s0204 and s0275, one axial slice each. Zenodo. Windowed, cropped, enlarged, outlined by eye.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  ["MRI: abdominal wall muscles (2-2)", "Adapted from: Wasserthal J, Akinci D’Antonoli T (2026). TotalSegmentator MRI dataset (v3.0.0), case s0256: two axial slices. Zenodo. Reoriented, windowed, cropped, enlarged, outlined by eye.", "https://doi.org/10.5281/zenodo.22688334", "doi:10.5281/zenodo.22688334", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  // Muscle Mayhem 2-1
+  ["MRI: rotator cuff, teres major and shoulder girdle muscles (2-1)", "Adapted from: Wasserthal J, Akinci D’Antonoli T (2026). TotalSegmentator MRI dataset (v3.0.0), cases s0119, s0205, s0274, s0443 and s0952: single coronal, axial and sagittal slices. Zenodo. Reoriented, windowed, cropped, enlarged, outlined by eye.", "https://doi.org/10.5281/zenodo.22688334", "doi:10.5281/zenodo.22688334", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   // World 2 tutorial
   ["CT: gluteus maximus (World 2)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s0204, one axial slice; the outline is the dataset’s own segmentation. Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   ["CT: biceps and triceps brachii (World 2)", "Adapted from: Wasserthal J (2023). Dataset with segmentations of 117 important anatomical structures in 1228 CT images (TotalSegmentator v2.0.1), case s1045, one axial slice. Zenodo.", "https://doi.org/10.5281/zenodo.10047292", "doi:10.5281/zenodo.10047292", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
@@ -5073,7 +5173,7 @@ function footer(){
     "<li><b>Font:</b> <a href=\"https://github.com/eifetx/Pixelify-Sans\" target=\"_blank\" rel=\"noopener\">Pixelify Sans</a>, copyright 2021 The Pixelify Sans Project Authors. Licence: <a href=\"https://openfontlicense.org\" target=\"_blank\" rel=\"noopener\">SIL Open Font License 1.1</a>.</li></ul><p>" +
     "</p><p><b>Medical images</b> (each one resized or cropped, with the outlines, labels and markers added by Rad-Lad)</p><ul>" +
     IMAGE_CREDITS.map(function(c){ return "<li><b>" + c[0] + ":</b> " + c[1] + " <a href=\"" + c[2] + "\" target=\"_blank\" rel=\"noopener\">" + c[3] + "</a>. Licence: <a href=\"" + c[5] + "\" target=\"_blank\" rel=\"noopener\">" + c[4] + "</a>.</li>"; }).join("") + "</ul>" +
-    "<p><b>3D muscle models (World 2)</b>: rendered by Rad-Lad, with colours and labels added and some parts hidden or moved apart, from <a href=\"https://github.com/Z-Anatomy/Models-of-human-anatomy\" target=\"_blank\" rel=\"noopener\">Z-Anatomy, the libre 3D atlas of anatomy</a> (CC BY-SA 4.0), which is based on <a href=\"https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html\" target=\"_blank\" rel=\"noopener\">BodyParts3D, The Database Center for Life Science</a> (CC BY-SA 2.1 Japan). These model pictures (assets/muscles/turn_*.webp) are shared under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</p>" +
+    "<p><b>3D muscle models (World 2: tutorial, 2-1 with its attachment questions, and 2-2)</b>: rendered by Rad-Lad, with colours and labels added and some parts hidden or moved apart, from <a href=\"https://github.com/Z-Anatomy/Models-of-human-anatomy\" target=\"_blank\" rel=\"noopener\">Z-Anatomy, the libre 3D atlas of anatomy</a> (CC BY-SA 4.0), which is based on <a href=\"https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html\" target=\"_blank\" rel=\"noopener\">BodyParts3D, The Database Center for Life Science</a> (CC BY-SA 2.1 Japan). These model pictures (assets/muscles/turn_*.webp, cuff_*.webp and ab_hl.webp, and assets/xray/ff_at_*.jpg) are shared under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</p>" +
     "<p><b>3D skull, vertebra and nerve models (1-10 and the Wild Warden)</b>: adapted from the same Z-Anatomy and BodyParts3D models. Rendered by Rad-Lad, with colours and rings added, some parts hidden, cut away or made see-through, and some nerves and arteries cut short; the skull views were also recoloured as the walls of the level, and the skull is built into the Warden's burrow. These pictures (assets/foramen/*.webp, assets/sprites/fow_*.png, assets/boss/arena3.jpg and the model stills in assets/xray) are shared under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.</p></details>";
 }
 (async function boot(){

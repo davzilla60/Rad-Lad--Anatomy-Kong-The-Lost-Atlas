@@ -76,7 +76,7 @@ function hubStep(h, dt){
 }
 function hubCarry(m){ var h = m.hub, ox = m.x, oy = m.y, t = (m.ang + h.a) * Math.PI / 180; m.x = h.x + Math.cos(t) * h.L - m.n * T / 2; m.y = h.y + Math.sin(t) * h.L - 10; if (P.on === m && P.ground){ P.x += m.x - ox; P.y = m.y; } }
 function nearLever(){ for (var i = 0; i < LV.ents.length; i++){ var e = LV.ents[i]; if (e.kind === "lever" && Math.abs(P.x - e.x) < 15 && Math.abs(P.y - e.y) < 6 && P.ground) return e; } return null; }
-function pullLever(){ var e = nearLever(); if (!e || S.mode !== "play") return false; if (e.hubs.some(function(h){ return h.u < 1; })) return true;
+function pullLever(){ if (cuff()) return pullTendon(); var e = nearLever(); if (!e || S.mode !== "play") return false; if (e.hubs.some(function(h){ return h.u < 1; })) return true;
   e.hubs.forEach(hubTurn); LV.ents.forEach(function(q){ if (q.kind === "lever" && q.hubs[0] === e.hubs[0]){ q.k = q.k ? 0 : 1; } }); SFX.play("clack"); return true; }
 function stoneStep(dt){                                        // stones roll down the crest while someone is climbing it
   LV.stones.forEach(function(s){ var c = s.c, on = P.x > c.x + 30 && P.x < c.x + c.w - 90 && S.mode === "play"; s.t -= dt; if (!on) s.t = Math.max(s.t, .5); if (s.t <= 0){ s.t = 2.9; S.rolls.push({ c:c, x:c.x + c.w - 26, v:30, a:0 }); tipOnce("stones", "LOOK OUT ABOVE!", "Jump the rolling stones"); SFX.play("rumble"); } });

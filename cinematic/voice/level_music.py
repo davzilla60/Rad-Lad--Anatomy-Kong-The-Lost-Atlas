@@ -84,6 +84,15 @@ BRIEF = {
                'low wordless male choir swells, soft hand drums, hammered dulcimer and warm 16-bit synth bass. Curious, grand and a little '
                'spooky in a playful way, building towards triumph, never frightening. Minor key with a bright lift in the second half, '
                'about 108 BPM. No heartbeat sound. ' + COMMON,
+    # 2-1 Rotator Cuff Chaos
+    'cuff': 'Big, bouncy, swinging adventure music for a platform level built around gigantic turning wheels and living, springy muscles in a warm '
+            'fantasy canyon. A cheeky clarinet and trombone melody that seems to swing round and round, elastic slide bass, marimba, clockwork '
+            'percussion, brushed drums, hand claps and rubbery plucked strings, with punchy 16-bit synth touches. Playful, strong and a little '
+            'chaotic, always moving. Major key with a swung groove, about 116 BPM. No heartbeat sound. ' + COMMON,
+    'abwall': 'Sneaky, curious, groovy music for a platform maze level inside a gigantic wall made of layers of woven, living muscle fibres. A low, prowling '
+              'bass clarinet and plucked double bass groove, muted vibraphone, layered interlocking marimba patterns that weave across each other, soft '
+              'finger clicks, brushed drums, warm analogue synth pads and small bright 16-bit synth surprises, as if discovering a hidden door. Mysterious '
+              'but warm, playful and moving. Minor key with a jazzy feel, about 108 BPM. No heartbeat sound. ' + COMMON,
     # the Wild Warden, the secret boss after 1-10, and his Twelve Pathways
     'warden': 'Mischievous, lightning-quick boss battle music for a duel with a cocky little squirrel guardian in a burrow full of roots and '
               'acorns. Scampering pizzicato strings and mandolin, a cheeky tin whistle and clarinet melody, hand drums, bodhran and wooden '
