@@ -1,0 +1,122 @@
+{
+ "length": 90.528,
+ "beats": {
+  "path": 4.2,
+  "front": 8.6,
+  "steps": 13.403,
+  "top": 17.31,
+  "spin": 20.36,
+  "turned": 21.11,
+  "keeper": 20.96,
+  "step_out": 25.46,
+  "stepped": 27.16,
+  "atlas": 35.18,
+  "bone": 47.14,
+  "muscle": 48.44,
+  "nerve": 49.78,
+  "all": 51.3,
+  "tourist": 60.601,
+  "dark": 61.693,
+  "plain": 71.585,
+  "what": 73.026,
+  "public": 75.015,
+  "stare": 78.228,
+  "hush": 78.928,
+  "push": 79.628,
+  "wait": 84.628,
+  "last": 87.028,
+  "black": 89.428
+ },
+ "lines": [
+  {
+   "n": 0,
+   "who": "kat",
+   "mood": "doubt",
+   "id": "vk_00",
+   "start": 11.0,
+   "end": 13.103,
+   "text": "So this is where it all started."
+  },
+  {
+   "n": 1,
+   "who": "kat",
+   "mood": "neutral",
+   "id": "vk_01",
+   "start": 15.703,
+   "end": 17.61,
+   "text": "Hello? Anybody home?"
+  },
+  {
+   "n": 2,
+   "who": "keeper",
+   "mood": "mask",
+   "id": "vk_02",
+   "start": 19.61,
+   "end": 21.412,
+   "text": "The vault is closed."
+  },
+  {
+   "n": 3,
+   "who": "kat",
+   "mood": "shocked",
+   "id": "vk_03",
+   "start": 21.762,
+   "end": 24.96,
+   "text": "Jeez! How long you been standin' there?"
+  },
+  {
+   "n": 4,
+   "who": "keeper",
+   "mood": "mask",
+   "id": "vk_04",
+   "start": 25.96,
+   "end": 28.185,
+   "text": "I have been standing here longer than the door."
+  },
+  {
+   "n": 5,
+   "who": "kat",
+   "mood": "serious",
+   "id": "vk_05",
+   "start": 29.085,
+   "end": 33.099,
+   "text": "Right. So you're the keeper. I got some questions about the Atlas."
+  },
+  {
+   "n": 6,
+   "who": "keeper",
+   "mood": "mask",
+   "id": "vk_06",
+   "start": 33.999,
+   "end": 55.504,
+   "text": "Ah. The Atlas. It is the first record of anatomy ever made. Before there were hospitals, before there were schools, somebody looked at the human body... and began to write it down. Every bone. Every muscle. Every nerve. Each detail, just as it was recorded in the earliest days of history."
+  },
+  {
+   "n": 7,
+   "who": "kat",
+   "mood": "wry",
+   "id": "vk_07",
+   "start": 56.804,
+   "end": 61.443,
+   "text": "Uh-huh. Real pretty. Now how 'bout the version that ain't for tourists?"
+  },
+  {
+   "n": 8,
+   "who": "keeper",
+   "mood": "mask",
+   "id": "vk_08",
+   "start": 62.943,
+   "end": 66.43,
+   "text": "I am afraid... I do not know what you mean."
+  },
+  {
+   "n": 9,
+   "who": "kat",
+   "mood": "serious",
+   "id": "vk_09",
+   "start": 67.73,
+   "end": 78.028,
+   "text": "Folks don't go to that much trouble to steal a book of bones. So I'll ask you plain. What else is in it? What's in there that the public don't get told about?"
+  }
+ ]
+}

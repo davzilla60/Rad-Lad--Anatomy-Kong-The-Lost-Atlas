@@ -1,0 +1,92 @@
+{
+ "fps": 24,
+ "length": 140.496,
+ "captions": [],
+ "cues": [],
+ "lines": [
+  {
+   "t0": 3.4,
+   "t1": 10.874,
+   "who": "vkeeper",
+   "text": "There is nothing else. There are the bones, the muscles, the nerves. That is the whole of the Atlas."
+  },
+  {
+   "t0": 11.774,
+   "t1": 14.473,
+   "who": "kat",
+   "text": "See... I'm pretty sure you do know."
+  },
+  {
+   "t0": 15.173,
+   "t1": 18.958,
+   "who": "vkeeper",
+   "text": "You are mistaken. Go home, Miss Stone."
+  },
+  {
+   "t0": 25.958,
+   "t1": 34.449,
+   "who": "kat",
+   "text": "Y'know, last time I had to fight for somethin', I lost. To a radiographer. I've had the chance to refine my skills since then."
+  },
+  {
+   "t0": 45.449,
+   "t1": 46.884,
+   "who": "kat",
+   "text": "Say hello, boys."
+  },
+  {
+   "t0": 47.884,
+   "t1": 49.151,
+   "who": "vkeeper",
+   "text": "I have seen better."
+  },
+  {
+   "t0": 50.151,
+   "t1": 50.746,
+   "who": "kat",
+   "text": "Get her!"
+  },
+  {
+   "t0": 69.371,
+   "t1": 70.331,
+   "who": "vkeeper",
+   "text": "Is that all?"
+  },
+  {
+   "t0": 71.131,
+   "t1": 72.88,
+   "who": "kat",
+   "text": "Oh, I'm just warmin' up."
+  },
+  {
+   "t0": 86.43,
+   "t1": 88.703,
+   "who": "kat",
+   "text": "Oh, now that is just rude!"
+  },
+  {
+   "t0": 109.743,
+   "t1": 114.446,
+   "who": "vkeeper",
+   "text": "You are very quick. But I have all the time in the world."
+  },
+  {
+   "t0": 118.496,
+   "t1": 120.76,
+   "who": "kat",
+   "text": "Then you shoulda watched where you were standin'."
+  },
+  {
+   "t0": 126.06,
+   "t1": 128.112,
+   "who": "kat",
+   "text": "Now. What else is in the book?"
+  },
+  {
+   "t0": 132.312,
+   "t1": 134.996,
+   "who": "vkeeper",
+   "text": "There is... something."
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "length": 140.496,
+ "beats": {
+  "leave": 19.458,
+  "halt": 25.458,
+  "turn": 32.849,
+  "palm": 34.949,
+  "eyes": 37.549,
+  "pack": 39.749,
+  "charge": 50.701,
+  "leap": 52.801,
+  "freeze": 53.221,
+  "thaw": 57.221,
+  "land": 57.671,
+  "pair": 58.971,
+  "ghost": 60.121,
+  "crash": 60.971,
+  "boom": 61.031,
+  "boomend": 62.631,
+  "back": 63.971,
+  "touch": 65.871,
+  "heap": 68.771,
+  "rib1": 73.63,
+  "rib2": 74.48,
+  "slow": 75.03,
+  "slowend": 78.03,
+  "rib3": 78.58,
+  "ribend": 80.28,
+  "staff": 80.38,
+  "run1": 81.38,
+  "jump": 83.28,
+  "rewind": 83.78,
+  "rewound": 86.08,
+  "run2": 88.853,
+  "melee": 90.653,
+  "blows": 90.753,
+  "catch": 96.153,
+  "dust": 96.853,
+  "wave": 98.353,
+  "hit": 98.903,
+  "spine": 100.803,
+  "locked": 103.403,
+  "lash1": 104.303,
+  "lash2": 105.653,
+  "lash3": 107.003,
+  "stop": 107.343,
+  "reach": 114.646,
+  "see": 115.946,
+  "start": 118.246,
+  "cage": 120.66,
+  "shut": 121.86,
+  "crack": 123.56,
+  "calm": 125.16,
+  "birds": 129.712,
+  "lean": 135.596,
+  "drown": 135.996,
+  "fade": 137.996,
+  "black": 139.696
+ },
+ "warp": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   53.221,
+   53.221
+  ],
+  [
+   57.221,
+   53.221
+  ],
+  [
+   61.031,
+   57.031
+  ],
+  [
+   62.631,
+   57.271
+  ],
+  [
+   75.03,
+   69.67
+  ],
+  [
+   78.03,
+   70.15
+  ],
+  [
+   83.78,
+   75.9
+  ],
+  [
+   86.08,
+   73.485
+  ],
+  [
+   107.343,
+   94.748
+  ],
+  [
+   118.246,
+   94.748
+  ],
+  [
+   150.496,
+   126.998
+  ]
+ ],
+ "lines": [
+  {
+   "n": 0,
+   "who": "keeper",
+   "mood": "mask",
+   "start": 3.4,
+   "end": 10.874,
+   "text": "There is nothing else. There are the bones, the muscles, the nerves. That is the whole of the Atlas.",
+   "effort": false
+  },
+  {
+   "n": 1,
+   "who": "kat",
+   "mood": "wry",
+   "start": 11.774,
+   "end": 14.473,
+   "text": "See... I'm pretty sure you do know.",
+   "effort": false
+  },
+  {
+   "n": 2,
+   "who": "keeper",
+   "mood": "mask",
+   "start": 15.173,
+   "end": 18.958,
+   "text": "You are mistaken. Go home, Miss Stone.",
+   "effort": false
+  },
+  {
+   "n": 3,
+   "who": "kat",
+   "mood": "serious",
+   "start": 25.958,
+   "end": 34.449,
+   "text": "Y'know, last time I had to fight for somethin', I lost. To a radiographer. I've had the chance to refine my skills since then.",
+   "effort": false
+  },
+  {
+   "n": 4,
+   "who": "kat",
+   "mood": "amused",
+   "start": 45.449,
+   "end": 46.884,
+   "text": "Say hello, boys.",
+   "effort": false
+  },
+  {
+   "n": 5,
+   "who": "keeper",
+   "mood": "mask",
+   "start": 47.884,
+   "end": 49.151,
+   "text": "I have seen better.",
+   "effort": false
+  },
+  {
+   "n": 6,
+   "who": "kat",
+   "mood": "angry",
+   "start": 50.151,
+   "end": 50.746,
+   "text": "Get her!",
+   "effort": false
+  },
+  {
+   "n": 7,
+   "who": "keeper",
+   "mood": "mask",
+   "start": 69.371,
+   "end": 70.331,
+   "text": "Is that all?",
+   "effort": false
+  },
+  {
+   "n": 8,
+   "who": "kat",
+   "mood": "angry",
+   "start": 71.131,
+   "end": 72.88,
+   "text": "Oh, I'm just warmin' up.",
+   "effort": false
+  },
+  {
+   "n": 14,
+   "who": "kat",
+   "mood": "angry",
+   "start": 73.51,
+   "end": 74.04,
+   "text": "Hah!",
+   "effort": true
+  },
+  {
+   "n": 19,
+   "who": "kat",
+   "mood": "angry",
+   "start": 78.43,
+   "end": 78.96,
+   "text": "Hah!",
+   "effort": true
+  },
+  {
+   "n": 17,
+   "who": "kat",
+   "mood": "angry",
+   "start": 82.73,
+   "end": 83.93,
+   "text": "Hraaah!",
+   "effort": true
+  },
+  {
+   "n": 16,
+   "who": "kat",
+   "mood": "shocked",
+   "start": 84.03,
+   "end": 86.16,
+   "text": "Whoa! Hey!",
+   "effort": true
+  },
+  {
+   "n": 9,
+   "who": "kat",
+   "mood": "angry",
+   "start": 86.43,
+   "end": 88.703,
+   "text": "Oh, now that is just rude!",
+   "effort": false
+  },
+  {
+   "n": 15,
+   "who": "kat",
+   "mood": "angry",
+   "start": 93.953,
+   "end": 94.923,
+   "text": "Hyah!",
+   "effort": true
+  },
+  {
+   "n": 20,
+   "who": "kat",
+   "mood": "angry",
+   "start": 106.453,
+   "end": 107.653,
+   "text": "Hraaah!",
+   "effort": true
+  },
+  {
+   "n": 10,
+   "who": "keeper",
+   "mood": "mask",
+   "start": 109.743,
+   "end": 114.446,
+   "text": "You are very quick. But I have all the time in the world.",
+   "effort": false
+  },
+  {
+   "n": 11,
+   "who": "kat",
+   "mood": "amused",
+   "start": 118.496,
+   "end": 120.76,
+   "text": "Then you shoulda watched where you were standin'.",
+   "effort": false
+  },
+  {
+   "n": 18,
+   "who": "keeper",
+   "mood": "mask",
+   "start": 120.91,
+   "end": 122.141,
+   "text": "Ah!",
+   "effort": true
+  },
+  {
+   "n": 12,
+   "who": "kat",
+   "mood": "serious",
+   "start": 126.06,
+   "end": 128.112,
+   "text": "Now. What else is in the book?",
+   "effort": false
+  },
+  {
+   "n": 13,
+   "who": "keeper",
+   "mood": "mask",
+   "start": 132.312,
+   "end": 134.996,
+   "text": "There is... something.",
+   "effort": false
+  }
+ ]
+}

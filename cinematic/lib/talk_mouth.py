@@ -242,3 +242,47 @@ def upgrade(fc, rig, folder):
         sk.value = o * .8
     fc.set = set_
     return fc
+
+
+def cling(fc, rig):
+    """Let the lips move with the skin under them, not with the head bone alone: the corners of the mouth are pulled a little by the neck too,
+    so when she lifts her chin or turns, the painted mouth would slide out from behind the drawn one. Call it after upgrade()."""
+    arm, mesh, ob = rig.arm, rig.mesh, fc.mouth_obj
+    me = mesh.data
+    M = arm.matrix_world.inverted() @ mesh.matrix_world
+    src = me.shape_keys.key_blocks['Basis'].data if me.shape_keys else me.vertices
+    co = [M @ v.co for v in src]
+    bvh = BVHTree.FromPolygons(co, [tuple(p.vertices) for p in me.polygons])
+    names = {g.index: g.name for g in mesh.vertex_groups}
+    n = len(ob.data.vertices)
+    W = [dict() for _ in range(n)]
+    base = ob.data.shape_keys.key_blocks['Basis'].data
+    for i in range(n):
+        at, _, k, _ = bvh.find_nearest(base[i].co)
+        tot = 0.0
+        for v in me.polygons[k].vertices:
+            q = 1 / ((co[v] - at).length + 1e-5)
+            for g in me.vertices[v].groups:
+                if names.get(g.group) in arm.data.bones:
+                    W[i][names[g.group]] = W[i].get(names[g.group], 0) + g.weight * q
+                    tot += g.weight * q
+        W[i] = {b: w / tot for b, w in W[i].items()}
+    E = [(e.vertices[0], e.vertices[1]) for e in ob.data.edges]                     # even them out a little, so that the lips stay smooth
+    for _ in range(3):
+        nb = [[] for _ in range(n)]
+        for a, b in E:
+            nb[a].append(b)
+            nb[b].append(a)
+        W = [{k: .5 * W[i].get(k, 0) + .5 * sum(W[j].get(k, 0) for j in nb[i]) / len(nb[i]) for k in set(W[i]).union(*(W[j] for j in nb[i]))} if nb[i] else W[i] for i in range(n)]
+    ob.parent_type = 'OBJECT'
+    ob.parent_bone = ''
+    ob.matrix_parent_inverse = Matrix.Identity(4)
+    ob.matrix_basis = Matrix.Identity(4)
+    for i, w in enumerate(W):
+        for b, k in w.items():
+            (ob.vertex_groups.get(b) or ob.vertex_groups.new(name=b)).add([i], k, 'REPLACE')
+    m = ob.modifiers.new('Armature', 'ARMATURE')
+    m.object = arm
+    own = next((x for x in mesh.modifiers if x.type == 'ARMATURE'), None)
+    if own:
+        m.use_deform_preserve_volume = own.use_deform_preserve_volume

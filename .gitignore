@@ -114,3 +114,19 @@ cinematic/anim/stills_pg/
 cinematic/anim/plexus_gate_draft.mp4
 cinematic/voice/plexus_boss_out/*.wav
 cinematic/voice/plexus_boss_out/*.mkv
+
+# voice auditions and design options for the vault keeper
+cinematic/voice/keeper_audition/
+
+# the Vault Keeper film: working files
+cinematic/tripo/vault_keeper/mesh/
+cinematic/anim/stills_vk/
+cinematic/anim/vault_keeper_draft.mp4
+cinematic/sets/renders/vault_gate/
+cinematic/voice/vault_out/*.wav
+cinematic/voice/vault_out/*.mkv
+cinematic/voice/duel_out/*.wav
+cinematic/voice/duel_out/*.mkv
+cinematic/anim/stills_dl/
+cinematic/anim/vault_duel_draft.mp4
+cinematic/anim/vault_fight_draft.mp4

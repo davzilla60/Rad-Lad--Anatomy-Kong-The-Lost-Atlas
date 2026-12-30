@@ -1,0 +1,68 @@
+{
+ "fps": 24,
+ "length": 90.528,
+ "captions": [],
+ "cues": [],
+ "lines": [
+  {
+   "t0": 11.0,
+   "t1": 13.103,
+   "who": "kat",
+   "text": "So this is where it all started."
+  },
+  {
+   "t0": 15.703,
+   "t1": 17.61,
+   "who": "kat",
+   "text": "Hello? Anybody home?"
+  },
+  {
+   "t0": 19.61,
+   "t1": 21.412,
+   "who": "vkeeper",
+   "text": "The vault is closed."
+  },
+  {
+   "t0": 21.762,
+   "t1": 24.96,
+   "who": "kat",
+   "text": "Jeez! How long you been standin' there?"
+  },
+  {
+   "t0": 25.96,
+   "t1": 28.185,
+   "who": "vkeeper",
+   "text": "I have been standing here longer than the door."
+  },
+  {
+   "t0": 29.085,
+   "t1": 33.099,
+   "who": "kat",
+   "text": "Right. So you're the keeper. I got some questions about the Atlas."
+  },
+  {
+   "t0": 33.999,
+   "t1": 55.504,
+   "who": "vkeeper",
+   "text": "Ah. The Atlas. It is the first record of anatomy ever made. Before there were hospitals, before there were schools, somebody looked at the human body... and began to write it down. Every bone. Every muscle. Every nerve. Each detail, just as it was recorded in the earliest days of history."
+  },
+  {
+   "t0": 56.804,
+   "t1": 61.443,
+   "who": "kat",
+   "text": "Uh-huh. Real pretty. Now how 'bout the version that ain't for tourists?"
+  },
+  {
+   "t0": 62.943,
+   "t1": 66.43,
+   "who": "vkeeper",
+   "text": "I am afraid... I do not know what you mean."
+  },
+  {
+   "t0": 67.73,
+   "t1": 78.028,
+   "who": "kat",
+   "text": "Folks don't go to that much trouble to steal a book of bones. So I'll ask you plain. What else is in it? What's in there that the public don't get told about?"
+  }
+ ]
+}

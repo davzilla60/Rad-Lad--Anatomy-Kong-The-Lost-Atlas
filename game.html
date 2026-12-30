@@ -479,6 +479,8 @@ var B2_TIMING = /*__B2_TIMING__*/null;         // "The Heart of the Island" (aft
 var M1_TIMING = /*__M1_TIMING__*/null;         // "What's in a Name?" (World 2, Muscle Mayhem, opening), cinematic/anim/timing_m1.json
 var FP_TIMING = /*__FP_TIMING__*/null;         // "The Fine Print" (secret, after Katrina's defeat), cinematic/anim/timing_fp.json
 var PG_TIMING = /*__PG_TIMING__*/null;         // "The Plexus Gate" (end of 2-5, ends on a choice), cinematic/anim/timing_pg.json
+var DL_TIMING = /*__DL_TIMING__*/null;         // the Vault Keeper's fight, cinematic/anim/timing_dl.json (editor only, until it has a place)
+var VK_TIMING = /*__VK_TIMING__*/null;         // "The Vault Keeper" (Muscle Mayhem, after 2-3), cinematic/anim/timing_vk.json
 var NG_TIMING = /*__NG_TIMING__*/null;         // "The Nerve Gate" (end of 1-10, ends on a choice), cinematic/anim/timing_ng.json
 var LT_TIMING = /*__LT_TIMING__*/null;         // the lieutenants watch: secret, after the Wild Warden is beaten, cinematic/anim/timing_lt.json
 var UV_TIMING = /*__UV_TIMING__*/null;         // "An Unwelcome Visitor" (Fossil Falls, after 1-3), cinematic/anim/timing_uv.json
@@ -3835,7 +3837,7 @@ function loadLevel(id){ S.chart = S.warp = S.next = null; S.turns = 0;
 /* ======================================================================
    DIALOGUE (portraits come from the concept sheet)
    ====================================================================== */
-var WHO = { doc:{ name:"Dr Dissection", col:"#d8c8ff" }, hero:{ name:"You", col:"#8fd0ff" }, kat:{ name:"Katrina Stone", col:"#ffc27a" }, jasper:{ name:"Jasper", col:"#f4d59a" }, tomlin:{ name:"Major Tomlin", col:"#ff8a86" }, mm:{ name:"Marrow Master", col:"#ff9a5a" }, shadow:{ name:"???", col:"#c9b6ff" } };
+var WHO = { vkeeper:{ name:"The Vault Keeper", col:"#9fe0c4" }, doc:{ name:"Dr Dissection", col:"#d8c8ff" }, hero:{ name:"You", col:"#8fd0ff" }, kat:{ name:"Katrina Stone", col:"#ffc27a" }, jasper:{ name:"Jasper", col:"#f4d59a" }, tomlin:{ name:"Major Tomlin", col:"#ff8a86" }, mm:{ name:"Marrow Master", col:"#ff9a5a" }, shadow:{ name:"???", col:"#c9b6ff" } };
 function say(who, text, expr){
   return new Promise(function(res){
     var w = WHO[who];
@@ -5034,11 +5036,19 @@ async function visitorCutscene(){
   await videoCutscene(UV_TIMING, film, false);
   return true;
 }
+// "The Vault Keeper": Katrina asks about the Atlas outside the vault (after Muscle Mayhem 2-3)
+async function vaultCutscene(){
+  if (!ASSETS.vk_video || !VK_TIMING) return false;
+  S.mode = "intro"; P.vx = 0; hidePrompt(); if (SFX.ctx) MUS.track(false);
+  await videoCutscene(VK_TIMING, ASSETS.vk_video, false);
+  return true;
+}
 async function finishLevel(){
   MUS.track(false); SFX.play("clear");
   await after(1.4);
   var id = LV.id, lv = LEVELS[id], nx = lv.next;
   if (id === "1-3"){ await fade(1); await visitorCutscene(); S.fadeTo = .2; }             // then on to 1-4
+  if (id === "2-3"){ await fade(1); await vaultCutscene(); S.fadeTo = .2; }               // then on to 2-4
   if (id === "2-5"){ S.reached[nx] = S.plexMet = true; save("reached", S.reached); save("plexMet", true); await fade(1); if (await gateCutscene("pg") === "quit" || LV.id !== id) return; S.fadeTo = .2; }          // the second optional boss, or on to 2-6
   if (id === "1-10"){ S.reached["1-11"] = S.gateMet = true; save("reached", S.reached); save("gate", true); if (!gateShut()){ await fade(1); if (await gateCutscene() === "quit" || LV.id !== id) return; S.fadeTo = .2; } }               // the optional boss, or on to 1-11
   if (nx && !(S.reached[nx])){ S.reached[nx] = true; save("reached", S.reached); }
@@ -5113,6 +5123,8 @@ function edMenu(){
   film("The Fine Print", "Secret, after Katrina’s defeat and all 20 World 1 pages", FP_TIMING, ASSETS.fp_video);
   film("What's in a Name?", "World 2 opening, before its tutorial", M1_TIMING, ASSETS.m1_video);
   add("edFilms", "What's in a Name? + tutorial", "The World 2 opening running on into its tutorial, as in the game", function(){ return edRun(async function(){ await startWorld2(true); return false; }); });
+  film("The Vault Keeper", "After 2-3", VK_TIMING, ASSETS.vk_video);
+  if (DL_TIMING) film("The Vault Keeper: the fight", "Not placed in the story yet", DL_TIMING, ASSETS.dl_video);
   add("edFilms", "The Plexus Gate", "At the end of 2-5, with the choice", function(){ return edRun(function(){ return gateCutscene("pg"); }); });
   add("edLevels", "The Vault", "Tutorial", edVault);
   Object.keys(LEVELS).forEach(function(id){ add("edLevels", id + " " + LEVELS[id].name, LEVELS[id].about, function(){ startGame(id); }); });
